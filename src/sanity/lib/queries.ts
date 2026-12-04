@@ -56,7 +56,9 @@ export const homepageAtlasQuery = groq`*[_type == "homepageAtlas"][0]{
 // Latest N blog posts for the Atlas homepage's blog section — always the
 // most recently published, never curated.
 export const latestBlogPostsQuery = groq`*[_type == "blog"] | order(publishedAt desc)[0...$count]{
-  _id, title, slug, excerpt, coverImage, tag, readTime, publishedAt
+  _id, title, slug, excerpt, tag, readTime, publishedAt,
+  "coverImageUrl": coverImage.asset->url,
+  "coverImageAlt": coverImage.alt
 }`;
 
 export const blogListQuery = groq`*[_type == "blog"] | order(publishedAt desc){
