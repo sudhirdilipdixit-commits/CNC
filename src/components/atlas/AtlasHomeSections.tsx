@@ -31,28 +31,34 @@ export default function AtlasHomeSections({
   posts: AtlasBlogPost[];
   markersOff?: boolean;
 }) {
-  const mainRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
   const { trailRef, underRef, inkRef, routeSvgRef } = useScrollRoute(mainRef);
   const d = data ?? {};
 
   return (
-    <div id="atlas-main" className={`atlas-theme${markersOff ? " markers-off" : ""}`} ref={mainRef}>
-      <svg className="route" ref={routeSvgRef} aria-hidden="true" focusable="false">
-        <path className="trail" ref={trailRef} />
-        <path className="ink-under" ref={underRef} />
-        <path className="ink" ref={inkRef} />
-      </svg>
+    // The atlas-theme stylesheet positions .stop markers and the header's
+    // top progress bar relative to `.atlas-theme main > section > .wrap`
+    // specifically (see atlas-theme.css) — that selector needs .atlas-theme
+    // on an ancestor of a real <main>, not merged onto the same element.
+    <div className={`atlas-theme${markersOff ? " markers-off" : ""}`}>
+      <main id="atlas-main" ref={mainRef}>
+        <svg className="route" ref={routeSvgRef} aria-hidden="true" focusable="false">
+          <path className="trail" ref={trailRef} />
+          <path className="ink-under" ref={underRef} />
+          <path className="ink" ref={inkRef} />
+        </svg>
 
-      <Hero hero={d.hero} paths={d.paths} />
-      <Promise data={d.promise} stopNumber={1} />
-      <Programmes data={d.programmes} stopNumber={2} />
-      <Budget data={d.budget} stopNumber={3} />
-      <AiCounsellor data={d.aiCounsellor} stopNumber={4} />
-      <Testimonials data={d.testimonials} stopNumber={5} />
-      <Blog data={d.blog} posts={posts} stopNumber={6} />
-      <WhyUs data={d.whyUs} stopNumber={7} />
-      <Faq data={d.faq} stopNumber={8} />
-      <FinalCta data={d.finalCta} stopNumber={9} />
+        <Hero hero={d.hero} paths={d.paths} />
+        <Promise data={d.promise} stopNumber={1} />
+        <Programmes data={d.programmes} stopNumber={2} />
+        <Budget data={d.budget} stopNumber={3} />
+        <AiCounsellor data={d.aiCounsellor} stopNumber={4} />
+        <Testimonials data={d.testimonials} stopNumber={5} />
+        <Blog data={d.blog} posts={posts} stopNumber={6} />
+        <WhyUs data={d.whyUs} stopNumber={7} />
+        <Faq data={d.faq} stopNumber={8} />
+        <FinalCta data={d.finalCta} stopNumber={9} />
+      </main>
     </div>
   );
 }
