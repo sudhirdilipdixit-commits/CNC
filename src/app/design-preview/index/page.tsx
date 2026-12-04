@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 };
 
 const PAGES = [
-  { href: "/design-preview/home.html", label: "Home (The Compass / Atlas)" },
+  { href: "/design-preview/home", label: "Home (The Compass / Atlas)" },
 ];
 
 export default function DesignPreviewIndexPage() {
