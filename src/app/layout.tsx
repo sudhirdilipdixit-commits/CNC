@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { CookieConsentProvider } from "@/components/cookie-consent/CookieConsentContext";
 import CookieConsentBanner from "@/components/cookie-consent/CookieConsentBanner";
@@ -10,6 +10,15 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const inter = Inter({
   weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+// Used by the Atlas-theme header/footer (src/components/atlas) now shared
+// site-wide; see src/components/atlas/atlas-theme.css.
+const bricolage = Bricolage_Grotesque({
+  weight: ["200", "400", "500", "600", "700", "800"],
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
@@ -44,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={inter.variable}
+      className={`${inter.variable} ${bricolage.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://cdn.sanity.io" />

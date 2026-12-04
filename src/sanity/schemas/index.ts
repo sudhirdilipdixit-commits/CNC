@@ -1,4 +1,6 @@
 import homepage from "./homepage";
+import homepageAtlas from "./homepageAtlas";
+import testimonial from "./testimonial";
 import blog from "./blog";
 import author from "./author";
 import blogCategory from "./blogCategory";
@@ -20,6 +22,8 @@ import {
 
 export const schemaTypes = [
   homepage,
+  homepageAtlas,
+  testimonial,
   blog,
   author,
   blogCategory,
