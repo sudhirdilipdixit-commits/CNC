@@ -50,7 +50,7 @@ export const homepageAtlasQuery = groq`*[_type == "homepageAtlas"][0]{
     "items": items[]->{_id, question, answer}
   },
   finalCta,
-  seo
+  seo { title, description, "ogImageUrl": ogImage.asset->url }
 }`;
 
 // Latest N blog posts for the Atlas homepage's blog section — always the

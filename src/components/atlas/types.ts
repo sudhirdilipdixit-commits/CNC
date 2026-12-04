@@ -85,7 +85,7 @@ export interface HomepageAtlasData {
     ctaLabel?: string;
     counsellorNote?: string;
   };
-  seo?: { title?: string; description?: string };
+  seo?: { title?: string; description?: string; ogImageUrl?: string };
 }
 
 export interface AtlasCourseCard {

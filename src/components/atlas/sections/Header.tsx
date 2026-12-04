@@ -3,10 +3,32 @@
 import { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "../defaults";
 
-export default function Header({ scrollProgress }: { scrollProgress: number }) {
+export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const openerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    let ticking = false;
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      ticking = false;
+    }
+    function onScrollThrottled() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScrollThrottled, { passive: true });
+    window.addEventListener("resize", onScrollThrottled);
+    return () => {
+      window.removeEventListener("scroll", onScrollThrottled);
+      window.removeEventListener("resize", onScrollThrottled);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;

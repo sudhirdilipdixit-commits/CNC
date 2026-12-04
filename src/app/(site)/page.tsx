@@ -1,21 +1,32 @@
 import type { Metadata } from "next";
-import HomePageClient from "@/components/home/HomePageClient";
 import { sanityFetch } from "@/sanity/lib/client";
-import { homepageQuery } from "@/sanity/lib/queries";
+import { homepageAtlasQuery, latestBlogPostsQuery } from "@/sanity/lib/queries";
+import AtlasHomeSections from "@/components/atlas/AtlasHomeSections";
+import type { HomepageAtlasData, AtlasBlogPost } from "@/components/atlas/types";
 
-export const revalidate = 60;
+const DEFAULT_TITLE =
+  "CollegeNCourses | Study in India and Abroad - Compare. Choose. Begin.";
+const DEFAULT_DESCRIPTION =
+  "Compare Online MBA, Distance MBA, Executive MBA, and Study Abroad programmes from 150+ UGC-DEB approved universities and top global institutions. AI-powered guidance and transparent fees.";
 
-export const metadata: Metadata = {
-  title:
-    "CollegeNCourses | Study in India and Abroad - Compare. Choose. Begin.",
-  description:
-    "Compare Online MBA, Distance MBA, Executive MBA, and Study Abroad programmes from 150+ UGC-DEB approved universities and top global institutions. AI-powered guidance and transparent fees.",
-  alternates: { canonical: "https://collegencourses.com/" },
-  openGraph: {
-    url: "https://collegencourses.com/",
-    title: "CollegeNCourses | India's Trusted Higher-Education Compass",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await sanityFetch<HomepageAtlasData | null>({
+    query: homepageAtlasQuery,
+    revalidate: 60,
+  }).catch(() => null);
+
+  return {
+    title: data?.seo?.title || DEFAULT_TITLE,
+    description: data?.seo?.description || DEFAULT_DESCRIPTION,
+    alternates: { canonical: "https://collegencourses.com/" },
+    openGraph: {
+      url: "https://collegencourses.com/",
+      title: data?.seo?.title || "CollegeNCourses | India's Trusted Higher-Education Compass",
+      description: data?.seo?.description || DEFAULT_DESCRIPTION,
+      images: data?.seo?.ogImageUrl ? [{ url: data.seo.ogImageUrl }] : undefined,
+    },
+  };
+}
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -98,8 +109,14 @@ const websiteSchema = {
 };
 
 export default async function HomePage() {
-  const cmsData = await sanityFetch<Record<string, unknown> | null>({
-    query: homepageQuery,
+  const data = await sanityFetch<HomepageAtlasData | null>({
+    query: homepageAtlasQuery,
+    revalidate: 60,
+  });
+  const count = data?.blog?.postCount ?? 3;
+  const posts = await sanityFetch<AtlasBlogPost[]>({
+    query: latestBlogPostsQuery,
+    params: { count },
     revalidate: 60,
   });
 
@@ -117,7 +134,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
-      <HomePageClient cmsData={cmsData} />
+      <AtlasHomeSections data={data} posts={posts ?? []} />
     </>
   );
 }

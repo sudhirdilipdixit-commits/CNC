@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
  * that changes whenever content (FAQ accordions, fonts, markers toggle)
  * reflows the page.
  */
-export function useScrollRoute(mainRef: React.RefObject<HTMLElement | null>) {
+export function useScrollRoute<T extends HTMLElement>(mainRef: React.RefObject<T | null>) {
   const trailRef = useRef<SVGPathElement>(null);
   const underRef = useRef<SVGPathElement>(null);
   const inkRef = useRef<SVGPathElement>(null);
