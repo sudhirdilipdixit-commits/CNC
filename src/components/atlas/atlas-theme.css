@@ -235,7 +235,7 @@
 .atlas-theme .compare-toggle .box svg { width: .7rem; height: .7rem; stroke-width: 4; opacity: 0; }
 .atlas-theme .compare-toggle[aria-pressed="true"] .box svg { opacity: 1; }
 .atlas-theme .prog__body { padding: 1.25rem 1.25rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
-.atlas-theme .prog h3 { font-size: clamp(1.375rem, 1.2rem + .6vw, 1.6875rem); font-weight: 800; letter-spacing: -0.03em; }
+.atlas-theme .prog h3 { font-size: clamp(1.0625rem, .95rem + .4vw, 1.3125rem); font-weight: 800; letter-spacing: -0.03em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .atlas-theme .prog .uni { margin-top: .25rem; color: var(--charcoal); }
 .atlas-theme .rating { margin-top: .9rem; display: flex; align-items: center; gap: .45rem; font-size: .875rem; }
 .atlas-theme .rating strong { color: var(--navy); }
