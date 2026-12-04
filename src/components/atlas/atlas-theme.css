@@ -158,6 +158,9 @@
 .atlas-theme .hero__sub { margin-top: 1.75rem; max-width: 33rem; font-size: var(--fs-lead); color: var(--charcoal); }
 .atlas-theme .hero__ctas { margin-top: 2rem; display: flex; flex-direction: column; gap: .75rem; }
 @media (min-width: 380px) { .atlas-theme .hero__ctas { flex-direction: row; flex-wrap: wrap; } }
+.atlas-theme .wa-line { margin-top: 1rem; display: flex; align-items: center; gap: .5rem; font-size: .9375rem; color: var(--charcoal); }
+.atlas-theme .wa-line a { font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--yellow-2); }
+.atlas-theme .wa-line svg { width: 1.125rem; height: 1.125rem; color: var(--navy); }
 .atlas-theme .trust { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem; }
 .atlas-theme .trust li { display: inline-flex; align-items: center; gap: .45rem; border: var(--line); border-radius: 999px; background: var(--paper); padding: .3rem .5rem .3rem .8rem; font-size: .875rem; font-weight: 600; color: var(--navy); }
 .atlas-theme .stars { display: inline-flex; gap: 1px; }
