@@ -240,12 +240,14 @@
 .atlas-theme .rating { margin-top: .9rem; display: flex; align-items: center; gap: .45rem; font-size: .875rem; }
 .atlas-theme .rating strong { color: var(--navy); }
 .atlas-theme .rating span { color: var(--muted); }
-.atlas-theme .facts { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.atlas-theme .facts { margin-top: 1rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
 .atlas-theme .facts div { border: var(--line); border-radius: var(--r-sm); padding: .5rem .6rem; background: var(--ivory); }
 .atlas-theme .facts dt { font-size: .75rem; color: var(--muted); }
 .atlas-theme .facts dd { margin-top: .15rem; font-size: .875rem; line-height: 1.25; font-weight: 700; color: var(--navy); }
 .atlas-theme .approvals { margin-top: .9rem; font-size: .8125rem; color: var(--muted); }
 .atlas-theme .approvals b { color: var(--charcoal); }
+.atlas-theme .eligibility { margin-top: .9rem; font-size: .875rem; line-height: 1.4; color: var(--charcoal); }
+.atlas-theme .eligibility b { font-weight: 700; }
 .atlas-theme .prog .flag { margin-top: .6rem; align-self: flex-start; }
 .atlas-theme .prog .btn { margin-top: auto; }
 .atlas-theme .prog__cta { margin-top: 1.5rem; }

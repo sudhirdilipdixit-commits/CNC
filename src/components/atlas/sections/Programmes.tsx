@@ -60,8 +60,8 @@ export default function Programmes({ data, stopNumber }: { data: HomepageAtlasDa
                     <dl className="facts">
                       <div><dt>Duration</dt><dd>{c.duration || "—"}</dd></div>
                       <div><dt>Fees</dt><dd>{c.fees || "—"}</dd></div>
-                      <div><dt>Eligibility</dt><dd>{c.eligibility || "—"}</dd></div>
                     </dl>
+                    {c.eligibility && <p className="eligibility"><b>Eligibility:</b> {c.eligibility}</p>}
                     {usingDefaults && <span className="flag" title="Placeholder data — pick a real course card in Sanity.">Programme data pending verification</span>}
                     <a className="btn btn--primary prog__cta" href="/contact/#enquiry">Get Details <svg className="ico"><use href="#i-arrow" /></svg></a>
                   </div>
