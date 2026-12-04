@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import MobileBar from "@/components/layout/MobileBar";
 import LeadModal from "@/components/forms/LeadModal";
 import PopupManager from "@/components/forms/PopupManager";
+import AtlasIcons from "@/components/atlas/AtlasIcons";
 
 // Suppressed on Contact and Thank You pages per brand spec.
 const MOBILE_BAR_HIDDEN_PATHS = ["/contact-us", "/thank-you"];
@@ -32,6 +33,7 @@ export default function SiteLayout({
 
   return (
     <>
+      <AtlasIcons />
       <Header onOpenLeadForm={() => openLeadForm("header")} />
       <main id="main" className={hideMobileBar ? "" : "pb-[var(--mobile-bar-h)] lg:pb-0"}>
         {children}

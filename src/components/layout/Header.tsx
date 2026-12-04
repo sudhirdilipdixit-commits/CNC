@@ -3,186 +3,150 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import "@/components/atlas/atlas-theme.css";
 
 interface HeaderProps {
   onOpenLeadForm: () => void;
 }
 
-const CHEVRON = (
-  <svg className="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-    <path d="M6 9l6 6 6-6" />
-  </svg>
-);
-
+// Site-wide nav, in the density of the original Atlas homepage nav (6 items
+// + CTA). About/Contact are reached via the footer and the CTA respectively.
 const NAV_ITEMS = [
-  {
-    label: "Programs",
-    href: "/study-in-india",
-    children: [
-      { label: "Online MBA", href: "/online-mba" },
-      { label: "Distance MBA", href: "/distance-mba" },
-      { label: "Executive MBA", href: "/executive-mba" },
-      { label: "Universities and Courses", href: "#" },
-    ],
-  },
-  { label: "Specializations", href: "/specializations-guide" },
-  {
-    label: "Resources",
-    href: null,
-    children: [
-      { label: "Blog", href: "/blog" },
-      { label: "Tools and Calculator", href: "/resources/tools-and-calculators" },
-    ],
-  },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact-us" },
+  { href: "/", label: "Home" },
+  { href: "/study-in-india", label: "Study in India" },
+  { href: "/specializations-guide", label: "Specializations" },
+  { href: "/ai-counsellor", label: "AI Counsellor" },
+  { href: "/resources", label: "Resources" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export default function Header({ onOpenLeadForm }: HeaderProps) {
-  const headerRef = useRef<HTMLElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [openMobileSub, setOpenMobileSub] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const pathname = usePathname();
 
-  const isActive = (href: string | null) => {
-    if (!href || href === "#" || href.startsWith("/#")) return false;
-    return pathname.startsWith(href);
-  };
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    const onScroll = () => el.classList.toggle("scrolled", window.scrollY > 16);
+    let ticking = false;
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      ticking = false;
+    }
+    function onScrollThrottled() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScrollThrottled, { passive: true });
+    window.addEventListener("resize", onScrollThrottled);
+    return () => {
+      window.removeEventListener("scroll", onScrollThrottled);
+      window.removeEventListener("resize", onScrollThrottled);
+    };
   }, []);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-    setOpenMobileSub(null);
-    document.body.style.overflow = "";
-  };
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    firstLinkRef.current?.focus();
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
-  const toggleMenu = () => {
-    const next = !menuOpen;
-    setMenuOpen(next);
-    if (!next) setOpenMobileSub(null);
-    document.body.style.overflow = next ? "hidden" : "";
-  };
-
-  const toggleMobileSub = (label: string) =>
-    setOpenMobileSub(prev => (prev === label ? null : label));
+  // Drawer closes on route change (e.g. a link was clicked).
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
-    <>
-      <a href="#main" className="skip-link">Skip to main content</a>
+    <div className="atlas-theme">
+      <a href="#main" className="skip">Skip to main content</a>
 
-      <header ref={headerRef} className="site-header" id="siteHeader">
-        <div className="container header-inner">
-          <a href="/" className="logo" aria-label="CollegeNCourses Home">
-            <Image src="/logo.webp" alt="CollegeNCourses logo" width={360} height={90} priority style={{ height: "100%", width: "auto" }} />
+      <header className="site-header">
+        <div className="wrap">
+          <a href="/" className="logo" aria-label="CollegeNCourses home">
+            <Image src="/logo.webp" alt="CollegeNCourses" width={472} height={165} priority style={{ height: "3rem", width: "auto" }} />
           </a>
-
-          {/* Desktop nav */}
-          <nav className="primary-nav" aria-label="Primary">
-            {NAV_ITEMS.map(item => {
-              if (item.children) {
-                return (
-                  <div key={item.label} className="nav-has-dropdown">
-                    {item.href ? (
-                      <a href={item.href} className={`nav-dropdown-label${isActive(item.href) ? " cur" : ""}`}>
-                        {item.label} {CHEVRON}
-                      </a>
-                    ) : (
-                      <span className="nav-dropdown-label">
-                        {item.label} {CHEVRON}
-                      </span>
-                    )}
-                    <div className="nav-dropdown" role="menu">
-                      {item.children.map(child => (
-                        <a key={child.label} href={child.href} role="menuitem" className={isActive(child.href) ? "cur" : ""}>
-                          {child.label}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                );
-              }
-              return (
-                <a
-                  key={item.label}
-                  href={item.href ?? "#"}
-                  className={isActive(item.href) ? "cur" : ""}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+          <nav className="nav" aria-label="Primary">
+            <ul>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
-
-          <div className="header-cta-group">
-            <button type="button" className="btn btn-primary btn-pill" onClick={onOpenLeadForm}>
+          <div className="header-actions">
+            <button type="button" className="btn btn--primary btn--sm header-cta" onClick={onOpenLeadForm}>
               Get Free Counselling
             </button>
             <button
+              ref={openerRef}
+              className="menu-btn"
               type="button"
-              className="nav-toggle"
-              aria-controls="mobileMenu"
-              aria-expanded={menuOpen}
-              aria-label="Toggle menu"
-              onClick={toggleMenu}
+              aria-expanded={open}
+              aria-controls="site-drawer"
+              aria-label="Open menu"
+              onClick={() => setOpen(true)}
             >
-              <span></span><span></span><span></span>
+              <svg className="ico"><use href="#i-menu" /></svg>
             </button>
           </div>
         </div>
-
-        {/* Mobile menu */}
-        <div className={`mobile-menu${menuOpen ? " open" : ""}`} id="mobileMenu" aria-hidden={!menuOpen}>
-          {NAV_ITEMS.map(item => {
-            if (item.children) {
-              const isOpen = openMobileSub === item.label;
-              return (
-                <div key={item.label}>
-                  <button
-                    type="button"
-                    className="mobile-submenu-toggle"
-                    onClick={() => toggleMobileSub(item.label)}
-                    aria-expanded={isOpen}
-                  >
-                    {item.label}
-                    <svg className={`nav-chevron${isOpen ? " open" : ""}`} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </button>
-                  {isOpen && (
-                    <div className="mobile-submenu">
-                      {item.children.map(child => (
-                        <a key={child.label} href={child.href} onClick={closeMenu}>
-                          {child.label}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            }
-            return (
-              <a key={item.label} href={item.href ?? "#"} onClick={closeMenu}>
-                {item.label}
-              </a>
-            );
-          })}
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => { closeMenu(); onOpenLeadForm(); }}
-          >
-            Get Free Counselling
-          </button>
+        <div className="trip" aria-hidden="true">
+          <i style={{ width: `${scrollProgress * 100}%` }} />
         </div>
       </header>
-    </>
+
+      <div className="drawer" id="site-drawer" hidden={!open}>
+        <div className="drawer__backdrop" onClick={() => setOpen(false)} />
+        <div className="drawer__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+          <div className="drawer__head">
+            Menu
+            <button type="button" className="menu-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
+              <svg className="ico"><use href="#i-x" /></svg>
+            </button>
+          </div>
+          <nav aria-label="Primary">
+            <ul>
+              {NAV_ITEMS.map((item, i) => (
+                <li key={item.label}>
+                  <a
+                    ref={i === 0 ? firstLinkRef : undefined}
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="drawer__foot">
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => { setOpen(false); onOpenLeadForm(); }}
+            >
+              Get Free Counselling
+            </button>
+            <a className="drawer__call" href="tel:+917350460393">Call +91 7350 460 393</a>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
