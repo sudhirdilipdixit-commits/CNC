@@ -132,7 +132,12 @@
 .atlas-theme .drawer__call { text-align: center; font-size: .875rem; padding: .5rem; }
 
 /* ---- Hero --------------------------------------------------------------- */
-.atlas-theme .hero { position: relative; border-bottom: var(--line); background:
+/* .hero and bare `section` also exist, unscoped, in the site's own
+   globals.css (the pre-Atlas homepage used the same class names), with
+   their own padding/overflow. Reset them explicitly here so that leak
+   can't add extra space above/below the hero on top of .hero .wrap's own
+   padding below. */
+.atlas-theme .hero { position: relative; padding: 0; overflow: visible; border-bottom: var(--line); background:
   linear-gradient(to right, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem,
   linear-gradient(to bottom, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem,
   var(--ivory); }
