@@ -24,6 +24,41 @@ export const homepageQuery = groq`*[_type == "homepage"][0]{
   seo
 }`;
 
+export const homepageAtlasQuery = groq`*[_type == "homepageAtlas"][0]{
+  hero,
+  paths,
+  promise,
+  programmes {
+    heading, subheading, caption, browseLinkLabel, browseLinkUrl,
+    "featuredCourses": featuredCourses[]->{
+      _id, courseName, universityName, duration, fees, eligibility, badge,
+      "universityLogoUrl": universityLogo.asset->url
+    }
+  },
+  budget,
+  aiCounsellor,
+  testimonials {
+    heading,
+    "items": items[]->{
+      _id, name, quote, role, city, programme, cohortYear, consentGiven
+    }
+  },
+  whyUs,
+  blog,
+  faq {
+    heading, introText,
+    "items": items[]->{_id, question, answer}
+  },
+  finalCta,
+  seo
+}`;
+
+// Latest N blog posts for the Atlas homepage's blog section — always the
+// most recently published, never curated.
+export const latestBlogPostsQuery = groq`*[_type == "blog"] | order(publishedAt desc)[0...$count]{
+  _id, title, slug, excerpt, coverImage, tag, readTime, publishedAt
+}`;
+
 export const blogListQuery = groq`*[_type == "blog"] | order(publishedAt desc){
   _id, title, slug, excerpt, coverImage, tag, readTime, publishedAt, updatedAt, author
 }`;
