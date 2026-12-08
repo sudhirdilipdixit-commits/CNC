@@ -26,8 +26,17 @@ export default function Header({ onOpenLeadForm }: HeaderProps) {
   const openerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const pathname = usePathname();
+  // Next.js 16: statically prerendered pages + a Proxy file (middleware.ts)
+  // can make usePathname()'s initial value not match the real browser URL,
+  // most visibly on "/" (see node_modules/next/dist/docs usePathname's
+  // "Avoid hydration mismatch with rewrites" note). Re-sync from an effect
+  // so the active nav state reflects the actual client-side route.
+  const [activePath, setActivePath] = useState("");
+  useEffect(() => {
+    setActivePath(pathname);
+  }, [pathname]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === "/" ? activePath === "/" : activePath.startsWith(href));
 
   useEffect(() => {
     let ticking = false;
@@ -70,13 +79,13 @@ export default function Header({ onOpenLeadForm }: HeaderProps) {
   }, [pathname]);
 
   return (
-    <div className="atlas-theme">
+    <div className="atlas-theme atlas-theme--header">
       <a href="#main" className="skip">Skip to main content</a>
 
       <header className="site-header">
         <div className="wrap">
           <a href="/" className="logo" aria-label="CollegeNCourses home">
-            <Image src="/logo.webp" alt="CollegeNCourses" width={472} height={165} priority style={{ height: "3rem", width: "auto" }} />
+            <Image src="/logo.webp" alt="CollegeNCourses" width={472} height={165} priority style={{ width: "auto" }} />
           </a>
           <nav className="nav" aria-label="Primary">
             <ul>

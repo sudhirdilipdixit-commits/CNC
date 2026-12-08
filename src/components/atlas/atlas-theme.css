@@ -103,9 +103,18 @@
 .atlas-theme.markers-off .flag { display: none; }
 
 /* ---- Header ------------------------------------------------------------- */
-.atlas-theme .site-header { position: sticky; top: 0; z-index: 40; background: var(--ivory); border-bottom: var(--line); }
-.atlas-theme .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4.25rem; }
+/* On the real site, this wrapper only contains the header (not the whole
+   page), so it's just as tall as the header itself. A sticky element can't
+   visually float past the bottom edge of its own containing block, so
+   putting position: sticky on <header> (whose containing block is this
+   same, header-sized wrapper) leaves it nowhere to "stick" to — it scrolls
+   away with the wrapper instead. Make the wrapper itself sticky instead:
+   its containing block is <body>, which spans the whole page. */
+.atlas-theme.atlas-theme--header { overflow-x: visible; position: sticky; top: 0; z-index: 40; }
+.atlas-theme .site-header { background: var(--ivory); border-bottom: var(--line); }
+.atlas-theme .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4.75rem; }
 .atlas-theme .logo { display: inline-flex; align-items: center; gap: .6rem; color: var(--navy); font: 800 1.3125rem/1 var(--display); letter-spacing: -0.035em; }
+.atlas-theme .site-header .logo img { height: 3.5rem; width: auto; }
 .atlas-theme .logo svg { width: 2.25rem; height: 2.25rem; }
 .atlas-theme .nav { display: none; }
 .atlas-theme .nav ul { display: flex; gap: .25rem; }
@@ -116,7 +125,7 @@
 .atlas-theme .header-cta { display: none; }
 .atlas-theme .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: var(--line); border-radius: .75rem; background: var(--paper); box-shadow: var(--hard-sm); color: var(--navy); }
 @media (min-width: 640px) { .atlas-theme .header-cta { display: inline-flex; } }
-@media (min-width: 1024px) { .atlas-theme .nav { display: block; } .atlas-theme .menu-btn { display: none; } .atlas-theme .site-header .wrap { height: 4.75rem; } }
+@media (min-width: 1024px) { .atlas-theme .nav { display: block; } .atlas-theme .menu-btn { display: none; } .atlas-theme .site-header .wrap { height: 5.5rem; } .atlas-theme .site-header .logo img { height: 4.25rem; } }
 
 /* Drawer */
 .atlas-theme .drawer { position: fixed; inset: 0; z-index: 60; }
@@ -456,7 +465,7 @@
 .atlas-theme .qa .flag { margin-top: .6rem; }
 
 /* ---- Final CTA ---------------------------------------------------------- */
-.atlas-theme .final { position: relative; background: var(--yellow); border-block: var(--line); }
+.atlas-theme .final { position: relative; padding: 0; background: var(--yellow); border-block: var(--line); }
 .atlas-theme .final .wrap { position: relative; display: grid; gap: 2rem; padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
 @media (min-width: 900px) { .atlas-theme .final .wrap { grid-template-columns: 1fr auto; align-items: center; } }
 .atlas-theme .final h2 { font-size: clamp(2.25rem, 1.2rem + 5vw, 5.5rem); line-height: .92; font-weight: 800; letter-spacing: -0.05em; }

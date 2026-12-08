@@ -56,6 +56,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 
+/* overflow-x lives on html, not body: when body alone has a non-visible
+   overflow axis, the browser propagates it to the viewport as the root
+   scroller and treats body as a clipping ancestor, which breaks
+   position: sticky for anything inside it (e.g. the sticky site header). */
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
@@ -65,7 +69,6 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 img, svg { max-width: 100%; height: auto; display: block; }
