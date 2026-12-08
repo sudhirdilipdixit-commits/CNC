@@ -13,7 +13,7 @@ interface HeaderProps {
 // + CTA). About/Contact are reached via the footer and the CTA respectively.
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
-  { href: "/study-in-india", label: "Study in India" },
+  { href: "/programs", label: "Programs" },
   { href: "/specializations-guide", label: "Specializations" },
   { href: "/ai-counsellor", label: "AI Counsellor" },
   { href: "/resources", label: "Resources" },

@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
         destination: "/ai-counsellor",
         permanent: true,
       },
+      {
+        source: "/study-in-india",
+        destination: "/programs",
+        permanent: true,
+      },
+      {
+        source: "/study-in-india/:path*",
+        destination: "/programs",
+        permanent: true,
+      },
     ];
   },
   images: {

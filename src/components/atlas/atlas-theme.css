@@ -48,6 +48,14 @@
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Study-mode "line" colours — shared by the Programs page's planner, route
+     cards, cost chart, compare table and universities map. Online = yellow,
+     Distance = peach, Executive = green; -t-* is the same colour's tint used
+     as a background fill. */
+  --l-online: var(--yellow);  --t-online: var(--p-pro);
+  --l-distance: #ffb995;      --t-distance: var(--peach);
+  --l-exec: #8fd6ad;          --t-exec: var(--p-biz);
+
   background: var(--ivory);
   color: var(--charcoal);
   font: 400 1rem/1.65 var(--body);
@@ -729,3 +737,317 @@
 .atlas-theme .bento__commit li .tick { flex: none; margin-top: .1rem; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border: 2px solid var(--ivory); border-radius: 50%; background: var(--yellow); color: var(--navy); }
 .atlas-theme .bento__commit li .tick svg { width: .85rem; height: .85rem; stroke-width: 3.5; }
 .atlas-theme .bento__commit .flag { margin-top: .4rem; display: flex; width: fit-content; }
+
+/* ==========================================================================
+   PROGRAMS PAGE (/programs/) — page layer on top of the Atlas system.
+   Every study mode is a "line" on a transit map: Online = yellow,
+   Distance = peach, Executive = green (see the --l- and --t- tokens above).
+   ========================================================================= */
+
+/* tighter vertical rhythm than the homepage on this page only */
+.atlas-theme.programs-page { --section: clamp(3rem, 2.25rem + 2.5vw, 4.75rem); }
+
+/* ==========================================================================
+   PROGRAMS — page layer on top of the Atlas system.
+   New idea for this page: every study mode is a "line" on a transit map.
+   Line colours mean the same thing everywhere on the page:
+     Online = yellow · Distance = peach · Executive = green
+   ======================================================================= */
+
+/* ---- Hero --------------------------------------------------------------- */
+.atlas-theme .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; font-size: .875rem; color: var(--muted); }
+.atlas-theme .crumbs li + li::before { content: "/"; margin-right: .35rem; color: rgb(20 43 74 / .4); }
+.atlas-theme .crumbs a { font-weight: 600; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--yellow-2); }
+.atlas-theme .crumbs [aria-current] { color: var(--charcoal); font-weight: 600; }
+.atlas-theme .hero--sii .hero__tag { margin-top: 1.25rem; }
+.atlas-theme .hero--sii h1 { padding-left: 0; font-size: clamp(3rem, 1.4rem + 6.4vw, 6.5rem); line-height: .9; letter-spacing: -0.055em; }
+.atlas-theme .hero--sii h1::before { content: none; }
+.atlas-theme .hero--sii h1 span { display: block; }
+.atlas-theme .hero--sii h1 .lined { position: relative; width: fit-content; padding-bottom: .22em; }
+/* four parallel transit lines under "Four routes." */
+.atlas-theme .hero--sii h1 .lined::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .17em; min-height: 12px; border: 2px solid var(--navy); border-radius: 999px;
+  background: linear-gradient(to bottom, var(--l-online) 0 33.4%, var(--l-distance) 0 66.7%, var(--l-exec) 0); }
+.atlas-theme .lines-legend { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.atlas-theme .lines-legend a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: .25rem .85rem .25rem .45rem; border: var(--line); border-radius: 999px; background: var(--paper); font-weight: 700; font-size: .875rem; color: var(--navy); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.atlas-theme .lines-legend a:hover { transform: translate(-1px, -1px); box-shadow: var(--hard-sm); }
+.atlas-theme .lines-legend i, .atlas-theme .swatch { display: inline-block; width: 1.75rem; height: .7rem; flex: none; border: 2px solid var(--navy); border-radius: 999px; background: var(--c); }
+.atlas-theme .hero--sii .hero__sub { margin-top: 1.5rem; }
+
+/* ---- Route planner (hero right) ---------------------------------------- */
+.atlas-theme .planner { overflow: hidden; box-shadow: var(--hard-lg); }
+.atlas-theme .planner__bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1.25rem; background: var(--navy); color: var(--ivory); font-size: .875rem; font-weight: 700; border-bottom: var(--line); }
+.atlas-theme .planner__bar > span:first-child { display: inline-flex; align-items: center; gap: .5rem; }
+.atlas-theme .planner__bar .ico { color: var(--yellow); }
+.atlas-theme .planner__body { padding: 1.25rem; display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .atlas-theme .planner__body { padding: 1.5rem; } }
+.atlas-theme .pl-legend { font: 700 1.0625rem/1.3 var(--display); color: var(--navy); letter-spacing: -0.01em; }
+.atlas-theme .pl-legend small { font: 500 .8125rem var(--body); color: var(--muted); margin-left: .35rem; letter-spacing: 0; }
+.atlas-theme .choices { margin-top: .65rem; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.atlas-theme .choices--3 { grid-template-columns: repeat(3, 1fr); }
+.atlas-theme .choice { display: flex; align-items: center; gap: .55rem; min-height: 3rem; padding: .45rem .7rem .45rem .45rem; border: var(--line); border-radius: var(--r-sm); background: var(--paper); text-align: left; font-weight: 700; font-size: .875rem; line-height: 1.2; color: var(--navy); transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s; }
+.atlas-theme .choices--3 .choice { justify-content: center; text-align: center; padding: .45rem .5rem; }
+.atlas-theme .choices--stack .choice { flex-direction: column; gap: .4rem; padding: .7rem .5rem; min-height: 5.25rem; }
+.atlas-theme .choice:hover { background: var(--ivory); }
+.atlas-theme .choice .dot { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex: none; border: var(--line); border-radius: 50%; background: var(--ivory); }
+.atlas-theme .choice .dot svg { width: 1rem; height: 1rem; }
+.atlas-theme .choice[aria-checked="true"] { background: var(--p-pro); box-shadow: var(--hard-sm); transform: translate(-2px, -2px); }
+.atlas-theme .choice[aria-checked="true"] .dot { background: var(--yellow); }
+
+/* the result is a ticket: line colour, perforation, two halves */
+.atlas-theme .ticket { position: relative; border: var(--line); border-radius: var(--r-lg); background: var(--t, var(--t-online)); transition: background-color .35s var(--ease); }
+.atlas-theme .ticket.swap { animation: verdict .45s var(--ease); }
+.atlas-theme .ticket__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem .9rem; }
+.atlas-theme .ticket__k { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); opacity: .75; }
+.atlas-theme .ticket h3 { margin-top: .15rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); font-weight: 800; letter-spacing: -0.03em; }
+.atlas-theme .roundel { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; flex: none; border: var(--line); border-radius: 50%; background: var(--c, var(--l-online)); font: 800 1.125rem var(--display); color: var(--navy); box-shadow: inset 0 0 0 4px var(--paper); }
+.atlas-theme .ticket__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; padding: 0 1.25rem 1.1rem; }
+.atlas-theme .ticket__facts div { border: var(--line); border-radius: var(--r-sm); padding: .45rem .6rem; background: var(--paper); }
+.atlas-theme .ticket__facts dt { font-size: .75rem; color: var(--muted); }
+.atlas-theme .ticket__facts dd { margin-top: .1rem; font-size: .875rem; line-height: 1.25; font-weight: 700; color: var(--navy); }
+.atlas-theme .ticket__foot { position: relative; padding: 1.1rem 1.25rem 1.25rem; border-top: 2px dashed var(--navy); display: grid; gap: .6rem; }
+.atlas-theme .ticket__foot::before, .atlas-theme .ticket__foot::after { content: ""; position: absolute; top: -.8rem; width: 1.5rem; height: 1.5rem; border: var(--line); border-radius: 50%; background: var(--paper); }
+.atlas-theme .ticket__foot::before { left: -.8rem; clip-path: inset(0 0 0 50%); }
+.atlas-theme .ticket__foot::after { right: -.8rem; clip-path: inset(0 50% 0 0); }
+.atlas-theme .ticket__why { font-size: .9375rem; color: var(--charcoal); }
+.atlas-theme .ticket__alt { font-size: .875rem; color: var(--charcoal); }
+.atlas-theme .ticket__alt a { font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.atlas-theme .ticket__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .25rem; }
+.atlas-theme .ticket__ctas .text-link { min-height: 2.75rem; font-size: .9375rem; }
+
+/* ---- Routes (mode cards) ------------------------------------------------ */
+.atlas-theme .mode-grid { margin-top: 2.75rem; display: grid; gap: 1.5rem; }
+@media (min-width: 640px) { .atlas-theme .mode-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .atlas-theme .mode-grid { grid-template-columns: repeat(3, 1fr); } }
+.atlas-theme .mode { position: relative; display: flex; flex-direction: column; overflow: hidden; height: 100%; }
+.atlas-theme .mode__head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1.25rem; background: var(--t); border-bottom: var(--line); }
+/* the line itself runs through the card header, the roundel is the station */
+.atlas-theme .mode__head::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 10px; translate: 0 -50%; background: var(--c); border-block: 2px solid var(--navy); }
+.atlas-theme .mode__head > * { position: relative; }
+.atlas-theme .mode__head .roundel { width: 2.75rem; height: 2.75rem; font-size: 1rem; }
+.atlas-theme .mode__head .icon-tile { background: var(--paper); }
+.atlas-theme .mode__body { padding: 1.25rem 1.25rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.atlas-theme .mode h3 { font-size: clamp(1.375rem, 1.2rem + .6vw, 1.625rem); font-weight: 800; letter-spacing: -0.03em; }
+.atlas-theme .mode h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.atlas-theme .mode .best { margin-top: .35rem; color: var(--charcoal); font-size: .9375rem; }
+.atlas-theme .mode .facts { grid-template-columns: 1fr 1fr; }
+.atlas-theme .mode .facts div:last-child { grid-column: 1 / -1; }
+.atlas-theme .mode .approvals { margin-top: .9rem; }
+.atlas-theme .mode .go { margin-top: auto; padding-top: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; font-size: .9375rem; color: var(--navy); }
+.atlas-theme .mode .go svg { transition: transform .2s var(--ease); }
+.atlas-theme .mode:hover .go svg { transform: translateX(4px); }
+
+/* ---- Cost & time chart -------------------------------------------------- */
+.atlas-theme .costs .panel { margin-top: 2.75rem; padding: clamp(1.25rem, .8rem + 2vw, 2.5rem); }
+.atlas-theme .costs__bar { display: grid; gap: 1.25rem; align-items: end; }
+@media (min-width: 900px) { .atlas-theme .costs__bar { grid-template-columns: auto 1fr; gap: 2.5rem; } }
+.atlas-theme .seg { display: inline-flex; padding: .25rem; border: var(--line); border-radius: 999px; background: var(--ivory); }
+.atlas-theme .seg button { min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; font-weight: 700; font-size: .9375rem; color: var(--navy); }
+.atlas-theme .seg button[aria-checked="true"] { background: var(--navy); color: var(--ivory); }
+.atlas-theme .bud { display: grid; gap: .35rem; }
+.atlas-theme .bud[hidden] { display: none; }
+.atlas-theme .bud__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.atlas-theme .bud label { font-size: .875rem; font-weight: 600; color: var(--muted); }
+.atlas-theme .bud output { font: 800 1.5rem var(--display); color: var(--navy); letter-spacing: -0.02em; }
+.atlas-theme .bud input[type="range"] { width: 100%; height: 2.75rem; accent-color: var(--navy); cursor: pointer; }
+.atlas-theme .plot { margin-top: 2rem; }
+.atlas-theme .plot__row { display: grid; grid-template-columns: 1fr; gap: .35rem; padding: .7rem 0; border-top: 1px solid rgb(20 43 74 / .14); }
+@media (min-width: 768px) { .atlas-theme .plot__row { grid-template-columns: 10.5rem 1fr 8.5rem; align-items: center; gap: 1.25rem; padding: .35rem 0; } }
+.atlas-theme .plot__name { display: flex; align-items: center; gap: .6rem; font: 700 1rem var(--display); color: var(--navy); }
+.atlas-theme .plot__track { position: relative; height: 2.75rem; background: repeating-linear-gradient(90deg, rgb(20 43 74 / .12) 0 1px, transparent 1px 25%); background-size: calc(100% + 1px) 100%; border-right: 1px solid rgb(20 43 74 / .12); }
+.atlas-theme .plot__bar { position: absolute; top: 50%; height: 1.4rem; min-width: 1.4rem; translate: 0 -50%; background: var(--c); border: var(--line); border-radius: 999px; transition: left .5s var(--ease), width .5s var(--ease); }
+.atlas-theme .plot__val { position: absolute; top: 50%; translate: 0 -50%; white-space: nowrap; font-size: .8125rem; font-weight: 700; color: var(--navy); transition: left .5s var(--ease); padding-left: .5rem; }
+.atlas-theme .plot__mk { position: absolute; top: -.4rem; bottom: -.4rem; width: 0; border-left: 2px dashed var(--navy); transition: left .2s var(--ease); pointer-events: none; }
+.atlas-theme .plot[data-view="time"] .plot__mk { display: none; }
+.atlas-theme .plot__state { justify-self: start; display: inline-flex; align-items: center; gap: .35rem; border: var(--line); border-radius: 999px; padding: .15rem .6rem; font-size: .75rem; font-weight: 700; color: var(--navy); background: var(--paper); white-space: nowrap; }
+.atlas-theme .plot__state[data-s="in"] { background: var(--p-biz); }
+.atlas-theme .plot__state[data-s="part"] { background: var(--p-pro); }
+.atlas-theme .plot__state[data-s="out"] { background: var(--ivory); border-style: dashed; color: var(--muted); }
+.atlas-theme .plot[data-view="time"] .plot__state { visibility: hidden; }
+.atlas-theme .plot__axis { display: none; }
+@media (min-width: 768px) {
+  .atlas-theme .plot__axis { display: grid; grid-template-columns: 10.5rem 1fr 8.5rem; gap: 1.25rem; padding-top: .5rem; border-top: var(--line); }
+  .atlas-theme .plot__ticks { position: relative; height: 1.25rem; font-size: .75rem; font-weight: 600; color: var(--muted); }
+  .atlas-theme .plot__ticks span { position: absolute; translate: -50% 0; white-space: nowrap; }
+  .atlas-theme .plot__ticks span:first-child { translate: 0 0; }
+  .atlas-theme .plot__ticks span:last-child { translate: -100% 0; }
+}
+.atlas-theme .plot__fit { margin-top: 1.5rem; font-size: var(--fs-lead); color: var(--charcoal); }
+.atlas-theme .plot__fit b { color: var(--navy); }
+.atlas-theme .cost-notes { margin-top: 1.75rem; display: grid; gap: 1rem; }
+@media (min-width: 768px) { .atlas-theme .cost-notes { grid-template-columns: repeat(3, 1fr); } }
+.atlas-theme .cost-notes li { border-top: var(--line); padding-top: .9rem; font-size: .9375rem; }
+.atlas-theme .cost-notes b { display: block; font: 800 1.25rem var(--display); color: var(--navy); letter-spacing: -0.02em; }
+
+.atlas-theme .costs__cta { margin-top: 2rem; display: grid; gap: 1.25rem; padding: 1.5rem; background: var(--navy); color: var(--ivory); border: var(--line); border-radius: var(--r-lg); }
+@media (min-width: 900px) { .atlas-theme .costs__cta { grid-template-columns: 1fr auto; align-items: center; gap: 2rem; padding: 1.5rem 2rem; } }
+.atlas-theme .costs__cta h3 { color: var(--ivory); font-size: var(--fs-h3); }
+.atlas-theme .costs__cta p { margin-top: .3rem; color: rgb(250 247 240 / .82); }
+.atlas-theme .costs__cta-btns { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.atlas-theme .costs__cta .btn--primary { box-shadow: 4px 4px 0 var(--ivory); }
+.atlas-theme .costs__cta .text-link { color: var(--ivory); gap: .45rem; text-decoration-color: var(--yellow); }
+.atlas-theme .costs__cta .text-link svg { width: 1.15rem; height: 1.15rem; }
+
+/* ---- Compare table ------------------------------------------------------ */
+.atlas-theme .compare { background: var(--paper); border-block: var(--line); }
+.atlas-theme .focus { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.atlas-theme .focus > span { font-size: .875rem; font-weight: 600; color: var(--muted); margin-right: .25rem; }
+.atlas-theme .focus button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: .25rem .85rem .25rem .45rem; border: var(--line); border-radius: 999px; background: var(--paper); font-weight: 700; font-size: .875rem; color: var(--navy); box-shadow: var(--hard-sm); transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .2s; }
+.atlas-theme .focus button:hover { transform: translate(-1px, -1px); box-shadow: var(--hard); }
+.atlas-theme .focus button[aria-pressed="true"] { background: var(--t); box-shadow: none; transform: translate(2px, 2px); }
+.atlas-theme .cmp-wrap { margin-top: 1.25rem; overflow-x: auto; border: var(--line); border-radius: var(--r-lg); background: var(--paper); -webkit-overflow-scrolling: touch; }
+.atlas-theme .cmp { width: 100%; min-width: 40rem; border-collapse: separate; border-spacing: 0; font-size: .9375rem; }
+.atlas-theme .cmp th, .atlas-theme .cmp td { padding: 1rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(20 43 74 / .14); transition: background-color .25s var(--ease), opacity .25s var(--ease); }
+.atlas-theme .cmp tbody tr:last-child > * { border-bottom: 0; }
+.atlas-theme .cmp thead th { position: relative; padding-top: 1.4rem; background: var(--ivory); border-bottom: var(--line); font: 800 1.125rem/1.2 var(--display); color: var(--navy); letter-spacing: -0.02em; }
+.atlas-theme .cmp thead th[data-m]::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--c); border-bottom: 2px solid var(--navy); }
+.atlas-theme .cmp thead th .swatch { display: none; }
+.atlas-theme .cmp tbody th { position: sticky; left: 0; z-index: 1; width: 11rem; background: var(--paper); font-weight: 700; font-size: .875rem; color: var(--muted); border-right: 1px solid rgb(20 43 74 / .14); }
+.atlas-theme .cmp thead th:first-child { position: sticky; left: 0; z-index: 2; border-right: 1px solid rgb(20 43 74 / .14); }
+.atlas-theme .cmp td { color: var(--charcoal); }
+.atlas-theme .cmp td b { color: var(--navy); }
+.atlas-theme .cmp .yn { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; color: var(--navy); }
+.atlas-theme .cmp .yn i { display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem; flex: none; border: var(--line); border-radius: 50%; background: var(--p-biz); }
+.atlas-theme .cmp .yn i svg { width: .75rem; height: .75rem; stroke-width: 3.5; }
+.atlas-theme .cmp .yn.no i { background: var(--paper); border-style: dashed; }
+.atlas-theme .cmp .yn.part i { background: var(--p-pro); }
+.atlas-theme .cmp[data-focus] td[data-m], .atlas-theme .cmp[data-focus] thead th[data-m] { opacity: .45; }
+.atlas-theme .cmp[data-focus="online"] :is(td, .atlas-theme th)[data-m="online"], .atlas-theme .cmp[data-focus="distance"] :is(td, .atlas-theme th)[data-m="distance"], .atlas-theme .cmp[data-focus="exec"] :is(td, .atlas-theme th)[data-m="exec"] { opacity: 1; background: var(--t); }
+.atlas-theme .cmp-note { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: .8125rem; color: var(--muted); }
+.atlas-theme .scroll-hint { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; }
+@media (min-width: 900px) { .atlas-theme .scroll-hint { display: none; } }
+
+/* ---- Situations --------------------------------------------------------- */
+.atlas-theme .sits { margin-top: 2.75rem; display: grid; gap: .75rem; }
+.atlas-theme .sit { position: relative; display: grid; gap: .75rem; padding: 1.1rem 1.25rem; background: var(--paper); border: var(--line); border-radius: var(--r); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.atlas-theme .sit:hover { transform: translate(-2px, -2px); box-shadow: var(--hard); }
+.atlas-theme .sit__q { font: 700 clamp(1.0625rem, 1rem + .35vw, 1.25rem)/1.3 var(--display); color: var(--navy); letter-spacing: -0.015em; }
+.atlas-theme .sit__q span { display: block; font: 600 .75rem var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+.atlas-theme .sit__rail { display: none; }
+.atlas-theme .sit__a { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; color: var(--navy); }
+.atlas-theme .sit__a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.atlas-theme .sit__a .swatches { display: inline-flex; }
+.atlas-theme .sit__a .swatches i + i { margin-left: -.5rem; }
+.atlas-theme .sit__a svg { margin-left: auto; }
+@media (min-width: 900px) {
+  .atlas-theme .sit { grid-template-columns: 1.15fr 7rem 1fr; align-items: center; gap: 1.25rem; padding: 1rem 1.5rem; }
+  .atlas-theme .sit__rail { display: block; position: relative; height: 2px; border-top: 2px dashed rgb(20 43 74 / .45); }
+  .atlas-theme .sit__rail::before, .atlas-theme .sit__rail::after { content: ""; position: absolute; top: -8px; width: 14px; height: 14px; border: var(--line); border-radius: 50%; background: var(--paper); }
+  .atlas-theme .sit__rail::before { left: -4px; }
+  .atlas-theme .sit__rail::after { right: -4px; background: var(--yellow); }
+  .atlas-theme .sit__a { font-size: 1.125rem; }
+}
+.atlas-theme .sits-foot { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.atlas-theme .sits-foot p { color: var(--charcoal); }
+
+/* ---- University map ----------------------------------------------------- */
+.atlas-theme .unis { background: var(--p-grad); border-block: var(--line); }
+.atlas-theme .unis__grid { margin-top: 2.75rem; display: grid; gap: 1.5rem; }
+@media (min-width: 1024px) { .atlas-theme .unis__grid { grid-template-columns: 1.15fr 1fr; align-items: start; gap: 2rem; } }
+.atlas-theme .netmap { position: relative; border: var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--hard-lg); background: #fffdf6; }
+.atlas-theme .netmap svg { width: 100%; height: auto; }
+.atlas-theme .netmap .lbl { font: 700 13px var(--body); fill: var(--navy); }
+.atlas-theme .netmap .lbl-line { font: 800 12px var(--display); fill: var(--navy); letter-spacing: .02em; }
+.atlas-theme .stn { position: absolute; translate: -50% -50%; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+.atlas-theme .stn i { width: 1.15rem; height: 1.15rem; border: 3px solid var(--navy); border-radius: 50%; background: var(--paper); transition: transform .2s var(--spring), background-color .2s; }
+.atlas-theme .stn.ix i { width: 1.6rem; height: 1.6rem; border-radius: .6rem; }
+.atlas-theme .stn:hover i { transform: scale(1.2); }
+.atlas-theme .stn[aria-pressed="true"] i { background: var(--yellow); transform: scale(1.3); }
+.atlas-theme .stn b { position: absolute; white-space: nowrap; font-size: .75rem; font-weight: 700; color: var(--navy); background: var(--paper); border: 2px solid var(--navy); border-radius: 999px; padding: .1rem .5rem; pointer-events: none; }
+.atlas-theme .stn[data-side="r"] b { left: calc(100% - .2rem); }
+.atlas-theme .stn[data-side="l"] b { right: calc(100% - .2rem); }
+.atlas-theme .stn[data-side="b"] b { top: calc(100% - .3rem); }
+.atlas-theme .stn[data-side="t"] b { bottom: calc(100% - .3rem); }
+.atlas-theme .stn[aria-pressed="true"] b { background: var(--yellow); }
+@media (min-width: 640px) { .atlas-theme .stn b { font-size: .8125rem; } }
+.atlas-theme .netmap__note { position: absolute; left: .75rem; bottom: .75rem; font-size: .75rem; font-weight: 600; color: var(--muted); background: rgb(255 253 246 / .9); padding: .15rem .4rem; border-radius: 4px; }
+.atlas-theme .netmap__legend { position: absolute; right: .75rem; top: .75rem; display: grid; gap: .3rem; font-size: .75rem; font-weight: 700; color: var(--navy); background: var(--paper); border: 2px solid var(--navy); border-radius: var(--r-sm); padding: .4rem .6rem; }
+.atlas-theme .netmap__legend span { display: flex; align-items: center; gap: .4rem; }
+.atlas-theme .netmap__legend i { width: .8rem; height: .8rem; border: 2.5px solid var(--navy); border-radius: 50%; background: var(--paper); }
+.atlas-theme .netmap__legend i.ix { border-radius: 4px; }
+
+.atlas-theme .stn-panel { padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); display: grid; gap: 1rem; }
+.atlas-theme .stn-panel.swap { animation: verdict .45s var(--ease); }
+.atlas-theme .stn-panel__k { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .8125rem; font-weight: 700; color: var(--muted); }
+.atlas-theme .stn-panel h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
+.atlas-theme .stn-panel h3 + p { margin-top: -.6rem; color: var(--muted); }
+.atlas-theme .uni-card { border: var(--line); border-radius: var(--r); padding: 1rem 1.1rem; background: var(--ivory); display: grid; gap: .55rem; }
+.atlas-theme .uni-card h4 { margin: 0; font: 800 1.125rem/1.25 var(--display); color: var(--navy); letter-spacing: -0.015em; }
+.atlas-theme .uni-card .sub { font-size: .875rem; color: var(--muted); }
+.atlas-theme .uni-card .row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.atlas-theme .uni-card .ok { display: inline-flex; align-items: center; gap: .35rem; font-size: .8125rem; font-weight: 700; color: var(--navy); }
+.atlas-theme .uni-card .ok i { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; border: 2px solid var(--navy); border-radius: 50%; background: var(--p-biz); }
+.atlas-theme .uni-card .ok svg { width: .7rem; height: .7rem; stroke-width: 3.5; }
+.atlas-theme .mchip { display: inline-flex; align-items: center; gap: .35rem; border: 2px solid var(--navy); border-radius: 999px; padding: .1rem .55rem .1rem .3rem; font-size: .75rem; font-weight: 700; color: var(--navy); background: var(--paper); }
+.atlas-theme .mchip i { width: 1.1rem; height: .5rem; border: 1.5px solid var(--navy); border-radius: 999px; background: var(--c); }
+.atlas-theme .uni-card .text-link { min-height: 2.25rem; font-size: .9375rem; }
+
+/* ---- Verify approval ---------------------------------------------------- */
+.atlas-theme .verify .grid { display: grid; gap: 2rem; }
+@media (min-width: 1024px) { .atlas-theme .verify .grid { grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; } }
+.atlas-theme .defn { margin-top: 1.75rem; padding: 1.25rem 1.5rem; }
+.atlas-theme .defn dt { font: 800 1.25rem var(--display); color: var(--navy); letter-spacing: -0.02em; }
+.atlas-theme .defn dt small { display: block; font: 600 .8125rem var(--body); color: var(--muted); letter-spacing: 0; margin-top: .15rem; }
+.atlas-theme .defn dd { margin-top: .6rem; font-size: .9375rem; }
+.atlas-theme .vsteps { display: grid; gap: .75rem; counter-reset: v; }
+.atlas-theme .vsteps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.1rem 1.25rem; align-items: start; }
+.atlas-theme .vsteps .k { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border: var(--line); border-radius: 50%; font: 800 1rem var(--display); background: var(--yellow); color: var(--navy); }
+.atlas-theme .vsteps h3 { font-size: 1.125rem; }
+.atlas-theme .vsteps p { margin-top: .25rem; font-size: .9375rem; }
+.atlas-theme .verify__cta { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.atlas-theme .redflags { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--navy); color: var(--ivory); border-radius: var(--r-lg); border: var(--line); }
+.atlas-theme .redflags h3 { display: flex; align-items: center; gap: .5rem; color: var(--yellow); font-size: 1.0625rem; }
+.atlas-theme .redflags ul { margin-top: .75rem; display: grid; gap: .6rem; }
+.atlas-theme .redflags li { display: flex; gap: .65rem; font-size: .9375rem; color: var(--ivory); }
+.atlas-theme .redflags li::before { content: ""; flex: none; margin-top: .55rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--yellow); }
+
+@media (max-width: 639px) {
+  .atlas-theme .netmap__legend { display: none; }
+  .atlas-theme .netmap__note { display: none; }
+  .atlas-theme .stn b { font-size: .6875rem; padding: .05rem .4rem; }
+  .atlas-theme .stn { width: 2.25rem; height: 2.25rem; }
+}
+/* hero: less air under the planner card */
+.atlas-theme .hero--sii .wrap { padding-bottom: 2.5rem; }
+@media (min-width: 1024px) { .atlas-theme .hero--sii .wrap { padding-block: 3rem 3.5rem; } }
+.atlas-theme.programs-page .final .wrap { padding-block: clamp(3rem, 2.25rem + 2.5vw, 4.5rem); }
+
+/* ---- UGC-DEB lead form (native dialog) --------------------------------- */
+.atlas-theme .lead { width: min(36rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); margin: auto; padding: 0; border: var(--line); border-radius: var(--r-lg); background: var(--paper); color: var(--charcoal); box-shadow: var(--hard-lg); overflow: auto; }
+.atlas-theme .lead::backdrop { background: rgb(20 43 74 / .55); }
+.atlas-theme .lead[open] { animation: verdict .35s var(--ease); }
+.atlas-theme .lead__bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .6rem .6rem 1.25rem; background: var(--navy); color: var(--ivory); font-size: .875rem; font-weight: 700; border-bottom: var(--line); }
+.atlas-theme .lead__bar > span { display: inline-flex; align-items: center; gap: .5rem; }
+.atlas-theme .lead__bar > span .ico { color: var(--yellow); }
+.atlas-theme .lead__x { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--ivory); }
+.atlas-theme .lead__x:hover { background: rgb(255 255 255 / .12); }
+.atlas-theme .lead__body, .atlas-theme .lead__done { padding: 1.5rem 1.25rem; display: grid; gap: 1rem; }
+@media (min-width: 640px) { .atlas-theme .lead__body, .atlas-theme .lead__done { padding: 1.75rem 2rem 2rem; } }
+.atlas-theme .lead h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); font-weight: 800; letter-spacing: -0.03em; }
+.atlas-theme .lead__intro p { margin-top: .4rem; font-size: .9375rem; }
+.atlas-theme .field { display: grid; gap: .35rem; }
+.atlas-theme .field label { font-size: .875rem; font-weight: 700; color: var(--navy); }
+.atlas-theme .field label small { font-weight: 500; color: var(--muted); margin-left: .25rem; }
+.atlas-theme .field input:not([type="checkbox"]), .atlas-theme .field select, .atlas-theme .field__tel { width: 100%; min-height: 3rem; padding: .6rem .85rem; border: var(--line); border-radius: var(--r-sm); background: var(--paper); font: 500 1rem var(--body); color: var(--navy); }
+.atlas-theme .field input:focus-visible, .atlas-theme .field select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.atlas-theme .field__tel { display: flex; align-items: center; gap: .6rem; padding: 0 0 0 .85rem; }
+.atlas-theme .field__tel span { font-weight: 700; color: var(--muted); padding-right: .6rem; border-right: 1.5px solid rgb(20 43 74 / .25); }
+.atlas-theme .field__tel:focus-within { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.atlas-theme .field__tel input { border: 0 !important; box-shadow: none !important; min-height: 2.75rem !important; padding-left: 0 !important; outline: none !important; letter-spacing: .03em; }
+.atlas-theme .field > [aria-invalid="true"], .atlas-theme .field__tel:has([aria-invalid="true"]) { border-color: #b42318 !important; box-shadow: 0 0 0 1px #b42318; }
+.atlas-theme .field--check > [aria-invalid="true"] { box-shadow: none; outline: 2px solid #b42318; outline-offset: 2px; }
+.atlas-theme .lead [hidden] { display: none !important; }
+.atlas-theme .field__err { font-size: .8125rem; font-weight: 600; color: #b42318; }
+.atlas-theme .field__err:empty { display: none; }
+.atlas-theme .field-row { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .atlas-theme .field-row { grid-template-columns: 1fr 1fr; } }
+.atlas-theme .field--check { grid-template-columns: auto 1fr; align-items: start; gap: .25rem .7rem; }
+.atlas-theme .field--check input { width: 1.375rem; height: 1.375rem; margin-top: .1rem; accent-color: var(--navy); cursor: pointer; }
+.atlas-theme .field--check label { font-weight: 500; color: var(--charcoal); line-height: 1.45; }
+.atlas-theme .field--check label a { font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.atlas-theme .field--check .field__err { grid-column: 2; }
+.atlas-theme .lead__submit { width: 100%; justify-content: center; margin-top: .25rem; }
+.atlas-theme .lead__fine { font-size: .8125rem; color: var(--muted); }
+.atlas-theme .lead__fine a { font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.atlas-theme .lead__done { justify-items: start; outline: none; }
+.atlas-theme .lead__tick { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border: var(--line); border-radius: 50%; background: var(--p-biz); }
+.atlas-theme .lead__tick svg { width: 1.5rem; height: 1.5rem; stroke-width: 3; }

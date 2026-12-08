@@ -254,6 +254,55 @@ export const landingPageQuery = groq`*[_type == "landingPage" && slug.current ==
   seo { title, description, noIndex },
 }`;
 
+// ── Programs page (/programs/) ─────────────────────────────────────────────
+
+// All three Study Mode documents (Online / Distance / Executive), always
+// fetched in full and in a fixed display order — this is a closed taxonomy,
+// not a curated/reference list, so the page doesn't pick them individually.
+export const studyModesQuery = groq`*[_type == "studyMode"] | order(order asc){
+  _id, modeKey, name, code, href, order,
+  feeMin, feeMax, feeNeedsVerification,
+  durationMinMonths, durationMaxMonths,
+  campusText, compareCampusText,
+  bestForShort, bestForCompare,
+  approvalBody,
+  howYouLearnTitle, howYouLearnDetail,
+  workWhileStudyingLabel,
+  workExperienceNeededLabel, workExperienceNeededStatus,
+}`;
+
+export const programsPageQuery = groq`*[_type == "programsPage"][0]{
+  hero,
+  routes,
+  costs {
+    heading, subheading, sliderMin, sliderMax, sliderStep, sliderDefault,
+    "notes": notes[]{ label, body, needsVerification }
+  },
+  compare,
+  situations {
+    heading,
+    "items": items[]{ prefix, question, answer, recommendedModeKeys }
+  },
+  universities {
+    heading,
+    "cities": cities[]{
+      name, region, x, y, side,
+      "universities": universities[]{ name, shortName, modeKeys, flag }
+    }
+  },
+  verify {
+    heading, body,
+    "steps": steps[]{ title, body },
+    redFlags
+  },
+  faq {
+    heading,
+    "items": items[]->{_id, question, answer}
+  },
+  finalCta,
+  seo { title, description, "ogImageUrl": ogImage.asset->url }
+}`;
+
 export const allLandingPagesSlugsQuery = groq`*[_type == "landingPages"]{ "slug": slug.current }`;
 
 export const allLandingPagesForSitemapQuery = groq`*[_type == "landingPages" && seo.noIndex != true]{
