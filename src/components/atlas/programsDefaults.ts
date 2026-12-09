@@ -6,7 +6,6 @@ import type { ModeKey, ProgramsPageData, StudyMode } from "./programsTypes";
 
 export const DEFAULT_STUDY_MODES: StudyMode[] = [
   {
-    _id: "default-online",
     modeKey: "online",
     name: "Online MBA",
     code: "O",
@@ -29,7 +28,6 @@ export const DEFAULT_STUDY_MODES: StudyMode[] = [
     workExperienceNeededStatus: "none",
   },
   {
-    _id: "default-distance",
     modeKey: "distance",
     name: "Distance MBA",
     code: "D",
@@ -52,7 +50,6 @@ export const DEFAULT_STUDY_MODES: StudyMode[] = [
     workExperienceNeededStatus: "none",
   },
   {
-    _id: "default-exec",
     modeKey: "exec",
     name: "Executive MBA",
     code: "E",
@@ -128,6 +125,7 @@ export const BUDGET_OPTIONS: { value: Budget; label: string }[] = [
 ];
 
 export const DEFAULT_PROGRAMS_PAGE: ProgramsPageData = {
+  studyModes: DEFAULT_STUDY_MODES,
   hero: {
     headingPlain: "One MBA.",
     headingLined: "Three routes.",

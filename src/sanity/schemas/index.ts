@@ -1,7 +1,6 @@
 import homepage from "./homepage";
 import homepageAtlas from "./homepageAtlas";
 import programsPage from "./programsPage";
-import studyMode from "./studyMode";
 import testimonial from "./testimonial";
 import blog from "./blog";
 import author from "./author";
@@ -26,7 +25,6 @@ export const schemaTypes = [
   homepage,
   homepageAtlas,
   programsPage,
-  studyMode,
   testimonial,
   blog,
   author,

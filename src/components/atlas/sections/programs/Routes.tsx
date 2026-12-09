@@ -33,7 +33,7 @@ export default function Routes({
 
         <ul className="mode-grid">
           {studyModes.map((m) => (
-            <li id={`route-${m.modeKey}`} key={m._id}>
+            <li id={`route-${m.modeKey}`} key={m.modeKey}>
               <article className="card mode hit" style={{ "--c": `var(--l-${m.modeKey})`, "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                 <div className="mode__head">
                   <span className="icon-tile"><svg className="ico"><use href={`#${MODE_ICON[m.modeKey]}`} /></svg></span>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { sanityFetch } from "@/sanity/lib/client";
-import { programsPageQuery, studyModesQuery } from "@/sanity/lib/queries";
+import { programsPageQuery } from "@/sanity/lib/queries";
 import ProgramsPageSections from "@/components/atlas/ProgramsPageSections";
 import { DEFAULT_STUDY_MODES } from "@/components/atlas/programsDefaults";
-import type { ProgramsPageData, StudyMode } from "@/components/atlas/programsTypes";
+import type { ProgramsPageData } from "@/components/atlas/programsTypes";
 
 // Root layout's title template ("%s | CollegeNCourses") appends the brand —
 // leave it off here so the final <title> isn't doubled.
@@ -95,11 +95,8 @@ const faqSchema = {
 };
 
 export default async function ProgramsPage() {
-  const [data, studyModesRaw] = await Promise.all([
-    sanityFetch<ProgramsPageData | null>({ query: programsPageQuery, revalidate: 60 }),
-    sanityFetch<StudyMode[]>({ query: studyModesQuery, revalidate: 60 }),
-  ]);
-  const studyModes = studyModesRaw?.length ? studyModesRaw : DEFAULT_STUDY_MODES;
+  const data = await sanityFetch<ProgramsPageData | null>({ query: programsPageQuery, revalidate: 60 });
+  const studyModes = data?.studyModes?.length ? data.studyModes : DEFAULT_STUDY_MODES;
 
   return (
     <>

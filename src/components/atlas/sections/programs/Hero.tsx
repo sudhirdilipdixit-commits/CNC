@@ -72,7 +72,7 @@ export default function Hero({
           </h1>
           <ul className="lines-legend" aria-label="Jump to a route">
             {studyModes.map((m) => (
-              <li key={m._id}>
+              <li key={m.modeKey}>
                 <a href={`#route-${m.modeKey}`} style={{ "--c": `var(--l-${m.modeKey})` } as React.CSSProperties}>
                   <i aria-hidden="true" />{MODE_NAME[m.modeKey]}
                 </a>

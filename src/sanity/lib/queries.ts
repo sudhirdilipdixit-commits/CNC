@@ -256,23 +256,19 @@ export const landingPageQuery = groq`*[_type == "landingPage" && slug.current ==
 
 // ── Programs page (/programs/) ─────────────────────────────────────────────
 
-// All three Study Mode documents (Online / Distance / Executive), always
-// fetched in full and in a fixed display order — this is a closed taxonomy,
-// not a curated/reference list, so the page doesn't pick them individually.
-export const studyModesQuery = groq`*[_type == "studyMode"] | order(order asc){
-  _id, modeKey, name, code, href, order,
-  feeMin, feeMax, feeNeedsVerification,
-  durationMinMonths, durationMaxMonths,
-  campusText, compareCampusText,
-  bestForShort, bestForCompare,
-  approvalBody,
-  howYouLearnTitle, howYouLearnDetail,
-  workWhileStudyingLabel,
-  workExperienceNeededLabel, workExperienceNeededStatus,
-}`;
-
 export const programsPageQuery = groq`*[_type == "programsPage"][0]{
   hero,
+  "studyModes": studyModes[] | order(order asc){
+    modeKey, name, code, href, order,
+    feeMin, feeMax, feeNeedsVerification,
+    durationMinMonths, durationMaxMonths,
+    campusText, compareCampusText,
+    bestForShort, bestForCompare,
+    approvalBody,
+    howYouLearnTitle, howYouLearnDetail,
+    workWhileStudyingLabel,
+    workExperienceNeededLabel, workExperienceNeededStatus,
+  },
   routes,
   costs {
     heading, subheading, sliderMin, sliderMax, sliderStep, sliderDefault,

@@ -1,7 +1,6 @@
 export type ModeKey = "online" | "distance" | "exec";
 
 export interface StudyMode {
-  _id: string;
   modeKey: ModeKey;
   name: string;
   code: string;
@@ -31,6 +30,7 @@ export interface ProgramsPageData {
     subheadline?: string;
     stats?: { text: string; needsVerification?: boolean }[];
   };
+  studyModes?: StudyMode[];
   routes?: {
     heading?: string;
     subheading?: string;

@@ -89,7 +89,7 @@ export default function Costs({
 
           <div className="plot" id="plot" data-view={view}>
             {rows.map(({ mode: m, left, width, label, markerLeft, state, valStyle }) => (
-              <div className="plot__row" key={m._id} style={{ "--c": `var(--l-${m.modeKey})` } as React.CSSProperties}>
+              <div className="plot__row" key={m.modeKey} style={{ "--c": `var(--l-${m.modeKey})` } as React.CSSProperties}>
                 <span className="plot__name"><i className="swatch" aria-hidden="true" />{m.name}</span>
                 <span className="plot__track">
                   <span className="plot__bar" style={{ left: `${left}%`, width: `calc(${width}% + 0px)` }} />

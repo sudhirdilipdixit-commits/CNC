@@ -34,7 +34,7 @@ export default function Compare({
           <span>Highlight</span>
           {studyModes.map((m) => (
             <button
-              key={m._id}
+              key={m.modeKey}
               type="button"
               aria-pressed={focus === m.modeKey}
               style={{ "--c": `var(--l-${m.modeKey})`, "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}
@@ -51,7 +51,7 @@ export default function Compare({
               <tr>
                 <th scope="col"><span className="sr-only">Criteria</span></th>
                 {studyModes.map((m) => (
-                  <th key={m._id} scope="col" data-m={m.modeKey} style={{ "--c": `var(--l-${m.modeKey})`, "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <th key={m.modeKey} scope="col" data-m={m.modeKey} style={{ "--c": `var(--l-${m.modeKey})`, "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     {m.name}
                   </th>
                 ))}
@@ -61,7 +61,7 @@ export default function Compare({
               <tr>
                 <th scope="row">Duration</th>
                 {studyModes.map((m) => (
-                  <td key={m._id} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <td key={m.modeKey} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     <b>{formatDurationRange(m.durationMinMonths, m.durationMaxMonths)}</b>
                   </td>
                 ))}
@@ -69,7 +69,7 @@ export default function Compare({
               <tr>
                 <th scope="row">Fee range</th>
                 {studyModes.map((m) => (
-                  <td key={m._id} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <td key={m.modeKey} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     <b>{formatFeeRange(m.feeMin, m.feeMax)}</b>
                   </td>
                 ))}
@@ -77,7 +77,7 @@ export default function Compare({
               <tr>
                 <th scope="row">Campus attendance</th>
                 {studyModes.map((m) => (
-                  <td key={m._id} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <td key={m.modeKey} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     {m.compareCampusText}
                   </td>
                 ))}
@@ -85,7 +85,7 @@ export default function Compare({
               <tr>
                 <th scope="row">How you learn</th>
                 {studyModes.map((m) => (
-                  <td key={m._id} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <td key={m.modeKey} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     <b>{m.howYouLearnTitle}</b><br />{m.howYouLearnDetail}
                   </td>
                 ))}
@@ -93,7 +93,7 @@ export default function Compare({
               <tr>
                 <th scope="row">Work while studying</th>
                 {studyModes.map((m) => (
-                  <td key={m._id} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <td key={m.modeKey} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     <span className="yn"><i><svg className="ico"><use href="#i-check" /></svg></i>{m.workWhileStudyingLabel}</span>
                   </td>
                 ))}
@@ -101,7 +101,7 @@ export default function Compare({
               <tr>
                 <th scope="row">Work experience needed</th>
                 {studyModes.map((m) => (
-                  <td key={m._id} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <td key={m.modeKey} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     {m.workExperienceNeededStatus === "partial" ? (
                       <span className="yn part"><i><svg className="ico"><use href="#i-briefcase" /></svg></i>{m.workExperienceNeededLabel}</span>
                     ) : (
@@ -113,7 +113,7 @@ export default function Compare({
               <tr>
                 <th scope="row">Regulatory approval</th>
                 {studyModes.map((m) => (
-                  <td key={m._id} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <td key={m.modeKey} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     {m.approvalBody}
                   </td>
                 ))}
@@ -121,7 +121,7 @@ export default function Compare({
               <tr>
                 <th scope="row">Best for</th>
                 {studyModes.map((m) => (
-                  <td key={m._id} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
+                  <td key={m.modeKey} data-m={m.modeKey} style={{ "--t": `var(--t-${m.modeKey})` } as React.CSSProperties}>
                     {m.bestForCompare}
                   </td>
                 ))}
