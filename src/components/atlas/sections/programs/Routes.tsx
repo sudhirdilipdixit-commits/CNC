@@ -22,15 +22,14 @@ export default function Routes({
     <section className="section routes" id="routes" aria-labelledby="routes-heading">
       <div className="wrap">
         <span className="stop" data-stop={stopNumber} aria-hidden="true">{stopNumber}</span>
-        <div className="prog-head">
-          <div className="section-head">
-            <h2 id="routes-heading">{heading}</h2>
-            <p>{subheading}</p>
-          </div>
-          <p className="caption" style={{ maxWidth: "17rem" }}>
-            {feeCaption} {feeCaptionNeedsVerification && <span className="flag" title="Ranges from the live page. Re-confirm with partner fee sheets each intake.">Verify</span>}
-          </p>
+        <div className="section-head routes__head">
+          <h2 id="routes-heading">{heading}</h2>
+          <p>{subheading}</p>
         </div>
+
+        <p className="caption routes__caption">
+          {feeCaption} {feeCaptionNeedsVerification && <span className="flag" title="Ranges from the live page. Re-confirm with partner fee sheets each intake.">Verify</span>}
+        </p>
 
         <ul className="mode-grid">
           {studyModes.map((m) => (

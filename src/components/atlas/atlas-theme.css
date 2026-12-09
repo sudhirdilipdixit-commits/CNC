@@ -815,6 +815,8 @@
 .atlas-theme .ticket__ctas .text-link { min-height: 2.75rem; font-size: .9375rem; }
 
 /* ---- Routes (mode cards) ------------------------------------------------ */
+.atlas-theme .routes__head { margin-inline: auto; text-align: center; }
+.atlas-theme .routes__caption { margin-top: 1.25rem; max-width: 17rem; }
 .atlas-theme .mode-grid { margin-top: 2.75rem; display: grid; gap: 1.5rem; }
 @media (min-width: 640px) { .atlas-theme .mode-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .atlas-theme .mode-grid { grid-template-columns: repeat(3, 1fr); } }

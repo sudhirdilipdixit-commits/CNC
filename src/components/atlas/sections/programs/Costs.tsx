@@ -38,12 +38,18 @@ export default function Costs({
     const v: [number, number] = view === "fee" ? [m.feeMin, m.feeMax] : [m.durationMinMonths, m.durationMaxMonths];
     const left = (v[0] / scale.max) * 100;
     const width = ((v[1] - v[0]) / scale.max) * 100;
+    const end = left + width;
     const label = view === "fee"
       ? (v[0] === v[1] ? formatFeeTick(v[0]) : `${formatFeeTick(v[0])} – ${formatFeeTick(v[1])}`)
       : (v[0] === v[1] ? `${v[0]} months` : `${v[0]}–${v[1]} months`);
     const markerLeft = (budget / SCALE.fee.max) * 100;
     const state: "in" | "part" | "out" = budget >= m.feeMax ? "in" : budget >= m.feeMin ? "part" : "out";
-    return { mode: m, left, width, label, markerLeft, state };
+    // Label sits after the bar, or flips before it once the bar nears the right edge
+    // (otherwise it overlaps the "in budget" pill in the next column) — mirrors the prototype.
+    const valStyle: React.CSSProperties = end > 72
+      ? { left: "auto", right: `${100 - left}%`, paddingLeft: 0, paddingRight: ".5rem" }
+      : { right: "auto", left: `calc(${v[0] === v[1] ? left : end}% + ${v[0] === v[1] ? "1.6rem" : "1.4rem"})`, paddingRight: 0, paddingLeft: ".25rem" };
+    return { mode: m, left, width, label, markerLeft, state, valStyle };
   }), [studyModes, view, scale.max, budget]);
 
   const inCount = rows.filter((r) => r.state !== "out").length;
@@ -82,12 +88,12 @@ export default function Costs({
           </div>
 
           <div className="plot" id="plot" data-view={view}>
-            {rows.map(({ mode: m, left, width, label, markerLeft, state }) => (
+            {rows.map(({ mode: m, left, width, label, markerLeft, state, valStyle }) => (
               <div className="plot__row" key={m._id} style={{ "--c": `var(--l-${m.modeKey})` } as React.CSSProperties}>
                 <span className="plot__name"><i className="swatch" aria-hidden="true" />{m.name}</span>
                 <span className="plot__track">
                   <span className="plot__bar" style={{ left: `${left}%`, width: `calc(${width}% + 0px)` }} />
-                  <span className="plot__val" style={{ left: `calc(${left + width}% + 1.4rem)` }}>{label}</span>
+                  <span className="plot__val" style={valStyle}>{label}</span>
                   <span className="plot__mk" style={{ left: `${markerLeft}%` }} />
                 </span>
                 <span className="plot__state" data-s={state}>
