@@ -6,10 +6,12 @@ import { createHmac, timingSafeEqual } from "crypto";
 // Individual slug pages are derived automatically from the payload's slug field.
 const TYPE_PATHS: Record<string, string[]> = {
   homepage:            ["/"],
+  homepageAtlas:       ["/"],
+  programsPage:        ["/programs"],
   blog:                ["/blog"],
   author:              ["/blog"],
   blogCategory:        ["/blog"],
-  faq:                 ["/", "/specializations-guide"],
+  faq:                 ["/", "/specializations-guide", "/programs"],
   specializationsPage: ["/specializations-guide"],
   specializationDetail:["/specializations-guide"],
   resourceItem:        ["/resources"],
