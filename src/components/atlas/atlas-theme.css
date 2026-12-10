@@ -1455,3 +1455,8 @@
 
 /* sections that follow the hero need a little less top room */
 .all { padding-top: calc(var(--section) * .9); }
+
+/* fix: at wide desktop viewports the huge clamp()-sized heading could contain
+   a single word too wide for its grid column, overflowing visibly into the
+   finder card next to it. Let it break instead of spilling over. */
+.hero--spec h1 { overflow-wrap: break-word; }
