@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
 import { sanityFetch } from "@/sanity/lib/client";
 import { specializationsPageQuery } from "@/sanity/lib/queries";
-import SpecializationsHubClient from "./SpecializationsHubClient";
+import SpecializationsGuidePageSections from "@/components/atlas/SpecializationsGuidePageSections";
+import { DEFAULT_SPEC_CARDS } from "@/components/atlas/specializationsGuideDefaults";
+import type { SpecializationsPageData } from "@/components/atlas/specializationsGuideTypes";
 
-const DEFAULT_TITLE =
-  "MBA Specializations Guide 2026 | Find Your Perfect Track | CollegeNCourses";
+// Root layout's title template ("%s | CollegeNCourses") appends the brand —
+// leave it off here so the final <title> isn't doubled.
+const DEFAULT_TITLE = "MBA Specializations Guide 2026: Compare 12 Specializations, Salaries & Careers";
 const DEFAULT_DESCRIPTION =
-  "The honest, jargon-free guide to 8 MBA specializations Indian aspirants are choosing in 2026. Career outcomes, salary ranges, top programmes, and the questions to ask before deciding.";
+  "Compare 12 MBA specializations side by side: salary ranges, hiring demand, typical roles and who each one suits. Find your fit in 2 questions, or talk to a counsellor free.";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await sanityFetch<{ seo?: { title?: string; description?: string } }>({
+  const data = await sanityFetch<SpecializationsPageData | null>({
     query: specializationsPageQuery,
-    revalidate: 300,
+    revalidate: 60,
   }).catch(() => null);
 
   return {
     title: data?.seo?.title || DEFAULT_TITLE,
     description: data?.seo?.description || DEFAULT_DESCRIPTION,
-    alternates: { canonical: "https://collegencourses.com/specializations-guide" },
+    alternates: { canonical: "https://collegencourses.com/specializations-guide/" },
     openGraph: {
-      url: "https://collegencourses.com/specializations-guide",
-      title: data?.seo?.title || "MBA Specializations Guide 2026 | CollegeNCourses",
-      description:
-        data?.seo?.description ||
-        "Explore 8 MBA specializations with career outcomes, salary ranges, and expert guidance for Indian aspirants.",
+      url: "https://collegencourses.com/specializations-guide/",
+      title: data?.seo?.title || "MBA Specializations Guide 2026: Find your direction",
+      description: data?.seo?.description || DEFAULT_DESCRIPTION,
+      images: data?.seo?.ogImageUrl ? [{ url: data.seo.ogImageUrl }] : undefined,
     },
   };
 }
@@ -32,13 +34,8 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://collegencourses.com" },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Specializations Guide",
-      item: "https://collegencourses.com/specializations-guide",
-    },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://collegencourses.com/" },
+    { "@type": "ListItem", position: 2, name: "Specializations Guide", item: "https://collegencourses.com/specializations-guide/" },
   ],
 };
 
@@ -48,42 +45,50 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Which MBA specialization has the highest salary in India?",
+      name: "Which MBA specialization has the highest salary?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Finance and IT & Project Management typically yield the highest post-MBA salaries, averaging ₹14 lakh per annum. Executive MBA programmes from IIM-tier institutions command ₹35 lakh+ for senior professionals.",
+        text: "At entry level, Business Analytics and IT & Systems usually pay the most, followed by Finance and Digital Marketing. Your past experience moves the number more than the specialization does.",
       },
     },
     {
       "@type": "Question",
-      name: "Which MBA specialization is best for a working professional?",
+      name: "Which specialization is best for freshers?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "IT & Project Management has the highest density of working professionals, particularly from tech backgrounds. HR and Operations are also popular for mid-career professionals.",
+        text: "Marketing, HR, Digital Marketing and Supply Chain have the most entry-level openings. Business Analytics also hires freshers who are comfortable with numbers and willing to learn tools like SQL and Python.",
       },
     },
     {
       "@type": "Question",
-      name: "Is it possible to switch to a completely different field with an MBA?",
+      name: "Can I change my specialization after admission?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, but the curve is steeper when switching both industry and function simultaneously. The MBA provides the credential bridge, but without domain experience, you start the job search at a disadvantage.",
+        text: "Most universities let you choose or change your specialization at the start of the second year. Some online programmes lock it at admission, so ask each university before you pay the fee.",
       },
     },
     {
       "@type": "Question",
-      name: "Which MBA specialization is right if I am not sure what I want?",
+      name: "What is a dual specialization MBA?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Marketing and General Management are the most forgiving specializations for the undecided — they offer broad skill sets applicable across industries.",
+        text: "You pick a major and a minor, for example Marketing with Business Analytics. It broadens your options, but recruiters still read your major first.",
       },
     },
     {
       "@type": "Question",
-      name: "Is Healthcare Management a good MBA specialization?",
+      name: "Are online MBA specializations valued as much as regular ones?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Healthcare Management is the fastest-growing niche MBA specialization in 2026, driven by expansion of hospital chains, health-tech, and pharma operations. Average post-MBA salaries are around ₹12 lakh.",
+        text: "An online MBA from a UGC-DEB approved university is a valid degree, and the specialization is printed on the marksheet. Employers look more at your skills and experience than the mode of study.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is a generalist MBA better than specializing?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "If you already know your field, specialize: it sharpens your CV and interviews. If you are unsure, Marketing or a dual specialization keeps the most doors open.",
       },
     },
   ],
@@ -93,32 +98,25 @@ const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "MBA Specializations 2026",
-  description: "8 MBA specializations for Indian aspirants in 2026",
-  numberOfItems: 8,
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Marketing & Digital Marketing", url: "https://collegencourses.com/specializations-guide/marketing" },
-    { "@type": "ListItem", position: 2, name: "Finance", url: "https://collegencourses.com/specializations-guide/finance" },
-    { "@type": "ListItem", position: 3, name: "Banking & Financial Services", url: "https://collegencourses.com/specializations-guide/banking-financial-services" },
-    { "@type": "ListItem", position: 4, name: "Human Resources", url: "https://collegencourses.com/specializations-guide/human-resources" },
-    { "@type": "ListItem", position: 5, name: "Operations & Supply Chain", url: "https://collegencourses.com/specializations-guide/operations-supply-chain" },
-    { "@type": "ListItem", position: 6, name: "IT & Project Management", url: "https://collegencourses.com/specializations-guide/it-project-management" },
-    { "@type": "ListItem", position: 7, name: "Healthcare Management", url: "https://collegencourses.com/specializations-guide/healthcare-management" },
-    { "@type": "ListItem", position: 8, name: "Executive MBA at IIM-tier", url: "https://collegencourses.com/specializations-guide/executive-mba" },
-  ],
+  description: "12 MBA specializations compared for Indian aspirants in 2026",
+  numberOfItems: DEFAULT_SPEC_CARDS.length,
+  itemListElement: DEFAULT_SPEC_CARDS.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: s.name,
+    url: `https://collegencourses.com/specializations-guide/${s.routeSlug}/`,
+  })),
 };
 
 export default async function SpecializationsGuidePage() {
-  const data = await sanityFetch<Record<string, unknown>>({
-    query: specializationsPageQuery,
-    revalidate: 300,
-  }).catch(() => null);
+  const data = await sanityFetch<SpecializationsPageData | null>({ query: specializationsPageQuery, revalidate: 60 });
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
-      <SpecializationsHubClient data={data} />
+      <SpecializationsGuidePageSections data={data} />
     </>
   );
 }

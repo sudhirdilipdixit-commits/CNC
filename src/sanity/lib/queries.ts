@@ -118,18 +118,22 @@ export const relatedBlogPostsByCategoryQuery = groq`*[_type == "blog" && slug.cu
 }`;
 
 export const specializationsPageQuery = groq`*[_type == "specializationsPage"][0]{
-  hero{ eyebrow, heading, lede, notSureText, notSureCTA },
-  specGrid{
-    eyebrow, heading,
-    cards[]{ icon, name, description, salary, pageSlug }
+  hero,
+  "specializations": specializations[]{
+    specId, name, shortName, family, routeSlug, description,
+    salaryMinLakh, salaryMaxLakh, salaryNeedsVerification,
+    demandPips, demandScore, bestFor, roles,
+    badge, badgeNeedsVerification,
   },
-  freshness{ eyebrow, heading, body },
-  framework{
-    eyebrow, heading,
-    items[]{ question, answer }
+  careerMap,
+  fiveQuestions,
+  newTracks,
+  faq {
+    heading,
+    "items": items[]->{_id, question, answer}
   },
-  ctaBand{ heading, body, primaryCTA, secondaryCTA },
-  seo
+  finalCta,
+  seo { title, description, "ogImageUrl": ogImage.asset->url }
 }`;
 
 export const allSpecializationDetailSlugsQuery = groq`*[_type == "specializationDetail"]{ "slug": slug.current }`;
