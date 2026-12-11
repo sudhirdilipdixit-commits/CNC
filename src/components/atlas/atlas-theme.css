@@ -102,6 +102,13 @@
 .atlas-theme .section-head { max-width: 46rem; }
 .atlas-theme .section-head h2 { font-size: var(--fs-h2); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; }
 .atlas-theme .section-head p { margin-top: 1rem; font-size: var(--fs-lead); color: var(--muted); }
+/* `.section-head` also exists, unscoped, in the site's own globals.css (the
+   pre-Atlas pages used the same class name), with its own center-aligned
+   text, auto margin, and a gold underline bar on h2. Reset them explicitly
+   so that leak can't change the design's left-aligned, underline-free look. */
+.atlas-theme .section-head { text-align: left; margin: 0; }
+.atlas-theme .section-head h2 { margin-bottom: 0; position: static; padding-bottom: 0; }
+.atlas-theme .section-head h2::after { content: none; }
 .atlas-theme .text-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--yellow-2); }
 .atlas-theme .text-link:hover { text-decoration-color: var(--navy); }
 
@@ -158,6 +165,9 @@
   linear-gradient(to right, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem,
   linear-gradient(to bottom, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem,
   var(--ivory); }
+/* globals.css's own `.hero` also draws two decorative blurred blobs via
+   ::before/::after. Cancel them — the Atlas hero has no such artwork. */
+.atlas-theme .hero::before, .atlas-theme .hero::after { content: none; }
 .atlas-theme .hero .wrap { display: grid; gap: 3rem; padding-block: 2.5rem 3.5rem; }
 @media (min-width: 1024px) { .atlas-theme .hero .wrap { grid-template-columns: 1fr 1.02fr; align-items: center; gap: 3.5rem; padding-block: 4rem 5rem; } }
 .atlas-theme .hero__tag { background: var(--paper); }
