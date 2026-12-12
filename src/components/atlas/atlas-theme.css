@@ -2740,6 +2740,19 @@
   border-width: 1.5px;
   background: var(--ivory);
 }
+.atlas-theme.east-zone-page .seg {
+  /* reset the unrelated .atlas-theme .seg rule (inline-flex pill-shaped
+     wrapper with its own border/background), built for a different
+     page's single-toggle segmented control. Here "seg" labels a plain
+     flex row of independently-styled .pill buttons. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
 .atlas-theme.east-zone-page .lb-bar {
   margin-top: 2rem;
   display: flex;
@@ -3024,6 +3037,15 @@
   .atlas-theme.east-zone-page .tray .clr {
     display: none;
   }
+}
+.atlas-theme.east-zone-page .cmp-modal {
+  max-width: 48rem;
+}
+.atlas-theme.east-zone-page .cmp-modal .modal-header h2 {
+  /* this modal, unlike the site-wide LeadModal, lives inside
+     .atlas-theme.east-zone-page, so it otherwise inherits the generic
+     navy heading color and becomes invisible against the navy header */
+  color: var(--ivory);
 }
 .atlas-theme.east-zone-page .cmp-table {
   margin-top: 1rem;

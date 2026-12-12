@@ -22,7 +22,7 @@ export interface EastZoneClientProps {
 }
 
 export default function EastZoneClient({ topTen, faqs, universities }: EastZoneClientProps) {
-  const [city, setCity] = useState("");
+  const [city, setCity] = useState("kolkata");
 
   return (
     <div className="atlas-theme east-zone-page">

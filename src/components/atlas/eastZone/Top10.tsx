@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import LeadCTAButton from "@/components/forms/LeadCTAButton";
 import { MODE_LABEL, cityShort, feeShort, inr, perMonth, sortTopTen, type LbSort, type TopTenEntry } from "./eastZoneLogic";
 
@@ -44,6 +44,21 @@ export default function Top10({ topTen }: { topTen: TopTenEntry[] }) {
     setCmp(new Set());
     setShowCompare(false);
   };
+
+  const closeCompare = () => setShowCompare(false);
+
+  useEffect(() => {
+    if (!showCompare) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeCompare();
+    };
+    document.addEventListener("keydown", handleKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = "";
+    };
+  }, [showCompare]);
 
   const compareList = useMemo(
     () => ranked.filter((r) => cmp.has(r.university._id)).map((r) => r.university),
@@ -170,59 +185,6 @@ export default function Top10({ topTen }: { topTen: TopTenEntry[] }) {
           })}
         </ol>
 
-        {showCompare && compareList.length > 0 && (
-          <table className="cmp-table">
-            <thead>
-              <tr>
-                <th scope="col" />
-                {compareList.map((u) => (
-                  <th scope="col" key={u._id}>
-                    {u.universityName}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Total fee</th>
-                {compareList.map((u) => (
-                  <td key={u._id} className={u.feeAmount === minFee ? "best" : ""}>
-                    {inr(u.feeAmount ?? 0)}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">Per month</th>
-                {compareList.map((u) => (
-                  <td key={u._id} className={u.feeAmount === minFee ? "best" : ""}>
-                    {perMonth(u.feeAmount ?? 0)}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">Mode</th>
-                {compareList.map((u) => (
-                  <td key={u._id}>{MODE_LABEL[u.studyMode ?? "distance"]}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">Based in</th>
-                {compareList.map((u) => (
-                  <td key={u._id}>{u.isEastZone ? cityShort(u.eastZoneCity) : "Outside East"}</td>
-                ))}
-              </tr>
-              <tr>
-                <th scope="row">Approvals</th>
-                {compareList.map((u) => (
-                  <td key={u._id} style={{ fontWeight: 600 }}>
-                    {(u.approvedBy ?? []).map((a) => a.trim()).join(", ")}
-                  </td>
-                ))}
-              </tr>
-            </tbody>
-          </table>
-        )}
-
         <div className="lb-foot">
           <p className="disclaimer" style={{ margin: 0, maxWidth: "44rem" }}>
             Fees are indicative 2026&ndash;27 totals from public sources and can change. Approvals are shown as
@@ -252,6 +214,89 @@ export default function Top10({ topTen }: { topTen: TopTenEntry[] }) {
       <div className={`toast${toast ? " show" : ""}`} role="status">
         {toast}
       </div>
+
+      {showCompare && compareList.length > 0 && (
+        <div
+          className="modal-backdrop open"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cmpModalTitle"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeCompare();
+          }}
+        >
+          <div className="modal cmp-modal" role="document">
+            <div className="modal-header">
+              <button type="button" className="modal-close" aria-label="Close" onClick={closeCompare}>
+                &times;
+              </button>
+              <h2 id="cmpModalTitle">Compare universities</h2>
+              <p>{compareList.length} selected</p>
+            </div>
+            <div className="modal-body">
+              <div style={{ overflowX: "auto" }}>
+                <table className="cmp-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" />
+                      {compareList.map((u) => (
+                        <th scope="col" key={u._id}>
+                          {u.universityName}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Total fee</th>
+                      {compareList.map((u) => (
+                        <td key={u._id} className={u.feeAmount === minFee ? "best" : ""}>
+                          {inr(u.feeAmount ?? 0)}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <th scope="row">Per month</th>
+                      {compareList.map((u) => (
+                        <td key={u._id} className={u.feeAmount === minFee ? "best" : ""}>
+                          {perMonth(u.feeAmount ?? 0)}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <th scope="row">Mode</th>
+                      {compareList.map((u) => (
+                        <td key={u._id}>{MODE_LABEL[u.studyMode ?? "distance"]}</td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <th scope="row">Based in</th>
+                      {compareList.map((u) => (
+                        <td key={u._id}>{u.isEastZone ? cityShort(u.eastZoneCity) : "Outside East"}</td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <th scope="row">Approvals</th>
+                      {compareList.map((u) => (
+                        <td key={u._id} style={{ fontWeight: 600 }}>
+                          {(u.approvedBy ?? []).map((a) => a.trim()).join(", ")}
+                        </td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style={{ marginTop: "1.25rem" }}>
+                <LeadCTAButton
+                  label="Get Free Counselling on These"
+                  className="btn btn--primary btn--block"
+                  source="east-zone-top10-compare-modal"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
