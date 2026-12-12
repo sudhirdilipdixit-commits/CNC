@@ -1468,14 +1468,19 @@
 
 /* fix: at wide desktop viewports the huge clamp()-sized heading could contain
    a single word too wide for its grid column, overflowing visibly into the
-   finder card next to it. Let it break instead of spilling over. */
-.atlas-theme .hero--spec h1 { overflow-wrap: break-word; }
+   finder card next to it. Let it break instead of spilling over.
+   `hyphens: auto` means that *when* a break is still unavoidable at some
+   viewport width we haven't specifically tuned for, the browser breaks
+   "specializations." at a real syllable (e.g. "specializa-/tions.") instead
+   of an arbitrary mid-word split - this is the width-independent safety net;
+   the narrow-phone override below is just the common case made to look good. */
+.atlas-theme .hero--spec h1 { overflow-wrap: break-word; hyphens: auto; }
 
-/* fix: on narrow phones the hero heading's font-size (clamp(2.75rem, ...))
-   bottoms out at 2.75rem, which is still too wide for "specializations."
-   to fit on one line, so the break-word rule above was splitting it
-   mid-word ("specializatio/ns."). Shrink the floor further for small
-   screens so the whole word fits without an ugly mid-word break. */
-@media (max-width: 480px) {
+/* fix: on narrow/medium phones the hero heading's font-size (clamp(2.75rem,
+   ...)) bottoms out at 2.75rem, which can still be too wide for
+   "specializations." to fit on one line, forcing an awkward break. Widened
+   past 480px to also cover phones running a bit larger, with margin to
+   spare; hyphens:auto above is the real guarantee for anything past this. */
+@media (max-width: 600px) {
   .atlas-theme .hero--spec h1 { font-size: clamp(1.85rem, 1.3rem + 3vw, 2.4rem); }
 }
