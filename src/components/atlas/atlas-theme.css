@@ -1367,7 +1367,7 @@
 /* hero finder: stop sideways scroll on small phones */
 .atlas-theme .hero--spec .wrap > *, .atlas-theme .finder__body > *, .atlas-theme .finder__body { min-width: 0; }
 .atlas-theme .dest__ctas .btn { white-space: normal; text-align: left; }
-.atlas-theme .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.atlas-theme .choices:not(.choices--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* specialization cards: fit 320px phones */
 .atlas-theme .spec-grid > li, .atlas-theme .sz, .atlas-theme .map-grid > *, .atlas-theme .pt-panel > * { min-width: 0; }
@@ -1814,7 +1814,6 @@
 
 /* fit-check card + hero stay inside their column on narrow phones */
 .atlas-theme.specialization-detail-page .hero .wrap > *, .atlas-theme.specialization-detail-page .fit__body > *, .atlas-theme.specialization-detail-page .fit__body { min-width: 0; }
-.atlas-theme.specialization-detail-page .choices:not(.choices--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 /* CTA row: button + supporting line, side by side (the base "ai .cta-row"
    rule doesn't apply outside the homepage's AI Counsellor block) */
