@@ -2924,6 +2924,11 @@
   }
 }
 .atlas-theme.east-zone-page .cmp {
+  /* reset the unrelated .atlas-theme .cmp table rule (width:100%;
+     min-width:40rem) that otherwise leaks onto this checkbox pill,
+     which shares the "cmp" class name but is not a comparison table */
+  width: auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -3117,6 +3122,14 @@
   border: 0;
 }
 .atlas-theme.east-zone-page .stn {
+  /* reset the unrelated .atlas-theme .stn rule (position:absolute;
+     translate:-50% -50%; ...), built for a different page's HTML pin
+     markers, which otherwise shifts each SVG <g> by -50% of its own
+     (label-width-dependent) bounding box and scatters the stations */
+  position: static;
+  translate: none;
+  width: auto;
+  height: auto;
   cursor: pointer;
   outline: none;
 }
