@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { useLeadForm } from "./useLeadForm";
 import LeadFormFields from "./LeadFormFields";
 
@@ -54,7 +55,7 @@ export default function LeadModal({
     if (e.target === e.currentTarget) tryClose();
   };
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop open"
       onClick={handleBackdropClick}
@@ -139,6 +140,7 @@ export default function LeadModal({
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
