@@ -56,7 +56,7 @@ export default defineType({
       group: "hero",
       fields: [
         defineField({ name: "eyebrow", title: "Eyebrow", type: "string", initialValue: "MBA Specializations Guide · 2026–27" }),
-        defineField({ name: "headingPlain", title: "Headline — Plain Part", type: "string", description: "e.g. 'Twelve specializations.'" }),
+        defineField({ name: "headingPlain", title: "Headline — Plain Part", type: "string", description: "e.g. '12 specializations.' Keep this short — a long word here can wrap awkwardly at the large hero type size." }),
         defineField({ name: "headingLined", title: "Headline — Underlined Part", type: "string", description: "e.g. 'Find your direction.'" }),
         defineField({ name: "subheadline", title: "Sub-headline", type: "text", rows: 3 }),
       ],

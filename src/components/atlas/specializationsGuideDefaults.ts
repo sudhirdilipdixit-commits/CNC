@@ -274,7 +274,7 @@ export const ENJOY_WEIGHTS: Record<string, WeightMap> = {
 export const DEFAULT_SPECIALIZATIONS_PAGE: SpecializationsPageData = {
   hero: {
     eyebrow: "MBA Specializations Guide · 2026–27",
-    headingPlain: "Twelve specializations.",
+    headingPlain: "12 specializations.",
     headingLined: "Find your direction.",
     subheadline:
       "An honest, jargon-free look at every major MBA specialization: what you'll study, what it pays, how fast it's hiring and who it really suits. Grouped into five career regions so you can compare like with like.",
