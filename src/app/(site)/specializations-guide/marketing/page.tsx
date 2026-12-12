@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import MarketingGuideClient from "./MarketingGuideClient";
 
 export const metadata: Metadata = {
-  title: "MBA in Marketing Management 2025-26: The Honest Guide | CollegeNCourses",
+  title: "MBA in Marketing 2026-27: Fees, Salary, Top 10 Universities & Fit Check | CollegeNCourses",
   description:
-    "Fees ₹1.2 L to ₹25 L, salary bands, top 10 UGC-DEB programmes across Distance, Online & Executive modes. Honest 2025-26 guide by CollegeNCourses.",
+    "The honest guide to an MBA in Marketing: fees from ₹1.2 L to ₹25 L, salary bands by experience, curriculum, career paths and the top 10 Online, Distance and Executive programmes. Not paid, not sponsored.",
   alternates: {
     canonical: "https://collegencourses.com/specializations-guide/marketing/",
   },
   openGraph: {
     type: "article",
-    title: "MBA in Marketing Management 2025-26 — The Honest Guide",
+    title: "MBA in Marketing: the honest guide",
     description:
-      "Fees, salary, top 10 UGC-DEB approved programmes across Distance, Online & Executive modes.",
+      "Fees, salaries, curriculum and the ten Marketing MBA programmes worth a look, with a 3-question fit check.",
     url: "https://collegencourses.com/specializations-guide/marketing/",
     images: [
       {
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MBA in Marketing Management 2025-26 — The Honest Guide",
+    title: "MBA in Marketing: the honest guide",
     description:
-      "Fees, salary, top 10 UGC-DEB approved programmes across Distance, Online & Executive modes.",
+      "Fees, salaries, curriculum and the ten Marketing MBA programmes worth a look, with a 3-question fit check.",
     images: ["https://collegencourses.com/og/specializations-guide-marketing.webp"],
   },
 };
@@ -80,6 +80,57 @@ export default function MarketingGuidePage() {
                 position: 3,
                 name: "MBA in Marketing Management",
                 item: "https://collegencourses.com/specializations-guide/marketing/",
+              },
+            ],
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "Is an Online MBA in Marketing valid in India?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes, if the university and the programme appear on the UGC-DEB approved list for the year you enrol. Approval is granted per programme and per academic year, so check the current list before you pay.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Should I choose Online, Distance or Executive?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Online for most working professionals, Distance if budget is the main constraint and you study well alone, Executive if you have 8+ years and want a reset with a strong network.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "How much does a Marketing MBA cost in total?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "From about ₹1.2 lakh for a Distance programme to ₹25 lakh for a Tier-1 Executive MBA. Mainstream Online programmes cost ₹1.5–3.5 lakh.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "What salary can I expect after it?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Medians in our data are ₹6.5 LPA for 0–2 years, ₹14 LPA for 3–7 years and ₹28 LPA for 8–15 years of experience.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Marketing MBA or Digital Marketing MBA?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Marketing is broader and keeps brand, product, research and sales leadership open. Digital Marketing is a narrower subset focused on channels and performance.",
+                },
               },
             ],
           }),
