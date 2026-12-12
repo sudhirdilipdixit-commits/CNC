@@ -7,11 +7,11 @@ import { formatFee } from "../marketingGuideLogic";
 type Filter = "all" | ProgMode;
 type Sort = "rank" | "fee-asc" | "fee-desc";
 
-const FILTERS: { key: Filter; label: string; color?: string }[] = [
-  { key: "all", label: "All 10" },
-  { key: "online", label: "Online", color: "var(--l-online)" },
-  { key: "distance", label: "Distance", color: "var(--l-distance)" },
-  { key: "exec", label: "Executive", color: "var(--l-exec)" },
+const FILTERS: { key: Filter; label: string; color?: string; tint?: string }[] = [
+  { key: "all", label: "All" },
+  { key: "online", label: "Online", color: "var(--l-online)", tint: "var(--t-online)" },
+  { key: "distance", label: "Distance", color: "var(--l-distance)", tint: "var(--t-distance)" },
+  { key: "exec", label: "Executive", color: "var(--l-exec)", tint: "var(--t-exec)" },
 ];
 
 export default function Top10({ stopNumber }: { stopNumber: number }) {
@@ -43,7 +43,7 @@ export default function Top10({ stopNumber }: { stopNumber: number }) {
                 key={f.key}
                 type="button"
                 aria-pressed={filter === f.key}
-                style={f.color ? ({ "--c": f.color } as React.CSSProperties) : undefined}
+                style={f.color ? ({ "--c": f.color, "--t": f.tint } as React.CSSProperties) : undefined}
                 onClick={() => setFilter(f.key)}
               >
                 {f.color && <i aria-hidden="true" />}{f.label}

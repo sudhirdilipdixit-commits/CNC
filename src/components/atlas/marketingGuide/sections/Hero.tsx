@@ -89,7 +89,7 @@ export default function Hero() {
           </p>
           <div className="hero__ctas">
             <a className="btn btn--primary" href="/contact/#enquiry">Get Free Counselling <svg className="ico"><use href="#i-arrow" /></svg></a>
-            <a className="btn" href="#top10">See the top 10 Universities</a>
+            <a className="btn" href="#top10">See all Universities</a>
           </div>
           <ul className="kpis" aria-label="Key numbers">
             {KPIS.map((k) => (
@@ -130,7 +130,7 @@ export default function Hero() {
                 </ul>
                 <div className="ticket__ctas">
                   <a className="btn btn--ink btn--sm" href="/contact/#enquiry">Shortlist with a counsellor <svg className="ico"><use href="#i-arrow" /></svg></a>
-                  <a className="text-link" href="#top10">Compare all 10</a>
+                  <a className="text-link" href="#top10">Compare all</a>
                 </div>
               </div>
             </div>
