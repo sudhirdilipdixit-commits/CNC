@@ -90,6 +90,13 @@ export default function Grid({ specializations, stopNumber }: { specializations:
                 </button>
               ))}
             </div>
+          </div>
+          <div className="result-row">
+            <p className="result-line" aria-live="polite">
+              {filter === "all" ? <>Showing <b>all {specializations.length}</b> specializations</> : (
+                <>Showing <b>{sorted.length}</b> in {FAM_LABEL[filter]} · <button type="button" className="text-link" style={{ minHeight: 0, fontSize: "inherit" }} onClick={() => setFilter("all")}>Show all {specializations.length}</button></>
+              )}
+            </p>
             <label className="sort">Sort by
               <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
                 <option value="pop">Most chosen</option>
@@ -98,11 +105,6 @@ export default function Grid({ specializations, stopNumber }: { specializations:
               </select>
             </label>
           </div>
-          <p className="result-line" aria-live="polite">
-            {filter === "all" ? <>Showing <b>all {specializations.length}</b> specializations</> : (
-              <>Showing <b>{sorted.length}</b> in {FAM_LABEL[filter]} · <button type="button" className="text-link" style={{ minHeight: 0, fontSize: "inherit" }} onClick={() => setFilter("all")}>Show all {specializations.length}</button></>
-            )}
-          </p>
 
           <ul className="spec-grid">
             {sorted.map((s) => {

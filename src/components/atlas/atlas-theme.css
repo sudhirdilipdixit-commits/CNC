@@ -1158,7 +1158,8 @@
 .atlas-theme .filters button[data-f="all"][aria-pressed="true"] .n { color: var(--on-navy); }
 .atlas-theme .sort { display: inline-flex; align-items: center; gap: .5rem; font-size: .875rem; font-weight: 600; color: var(--muted); }
 .atlas-theme .sort select { min-height: 2.5rem; padding: 0 2.25rem 0 .85rem; border: var(--line); border-radius: .75rem; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142b4a' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .6rem center / 1rem; appearance: none; font: 700 .875rem var(--body); color: var(--navy); cursor: pointer; }
-.atlas-theme .result-line { margin-top: 1rem; font-size: .875rem; color: var(--muted); }
+.atlas-theme .result-row { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.atlas-theme .result-line { font-size: .875rem; color: var(--muted); }
 .atlas-theme .result-line b { color: var(--navy); }
 
 .atlas-theme .spec-grid { margin-top: 1.25rem; display: grid; gap: 1.25rem; }
