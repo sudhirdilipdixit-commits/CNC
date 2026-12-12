@@ -1482,3 +1482,14 @@
 @media (max-width: 820px) {
   .atlas-theme .hero--spec h1 { font-size: clamp(1.4rem, 0.9rem + 3.5vw, 2rem); }
 }
+
+/* this page's sections (All specializations, Career map, Five questions,
+   New for 2026, FAQ) felt too far apart - tighten the shared --section
+   padding and the hero's/final CTA's own bottom spacing for this page only,
+   without touching the homepage or Programs page's section rhythm. */
+.atlas-theme.specializations-guide-page { --section: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.atlas-theme.specializations-guide-page .hero .wrap { padding-block: 2.5rem 2.25rem; }
+@media (min-width: 1024px) {
+  .atlas-theme.specializations-guide-page .hero .wrap { padding-block: 4rem 3rem; }
+}
+.atlas-theme.specializations-guide-page .final .wrap { padding-block: clamp(2.25rem, 1.75rem + 2vw, 4rem); }
