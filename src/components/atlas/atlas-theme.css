@@ -1085,7 +1085,7 @@
 .atlas-theme .crumbs a { font-weight: 600; color: var(--navy); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--yellow-2); }
 .atlas-theme .crumbs [aria-current] { color: var(--charcoal); font-weight: 600; }
 .atlas-theme .hero--spec .hero__tag { margin-top: 1.25rem; }
-.atlas-theme .hero--spec h1 { padding-left: 0; font-size: clamp(2.75rem, 1.3rem + 5.6vw, 5.75rem); line-height: .92; letter-spacing: -0.055em; }
+.atlas-theme .hero--spec h1 { padding-left: 0; font-size: clamp(2.75rem, 1.2rem + 5vw, 4.75rem); line-height: .92; letter-spacing: -0.055em; }
 .atlas-theme .hero--spec h1::before { content: none; }
 .atlas-theme .hero--spec h1 span { display: block; }
 .atlas-theme .hero--spec h1 .lined { position: relative; width: fit-content; padding-bottom: .24em; }
