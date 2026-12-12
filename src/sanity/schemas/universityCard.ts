@@ -67,6 +67,44 @@ export default defineType({
       type: "boolean",
       initialValue: false,
     }),
+    defineField({
+      name: "studyMode",
+      title: "Study Mode",
+      type: "string",
+      options: {
+        list: [
+          { title: "Online MBA", value: "online" },
+          { title: "Distance MBA", value: "distance" },
+          { title: "Executive MBA", value: "exec" },
+        ],
+      },
+    }),
+    defineField({
+      name: "feeAmount",
+      title: "Total Fee (₹, numeric)",
+      type: "number",
+      description: "Numeric total programme fee — used for budget filtering/sorting. Keep in sync with the display 'Fees' field above.",
+    }),
+    defineField({
+      name: "popularityOrder",
+      title: "Popularity Order",
+      type: "number",
+      description: "Lower number = shown first under 'Most enquired' sorting. Leave blank for unranked.",
+    }),
+    defineField({
+      name: "isEastZone",
+      title: "Based in East Zone",
+      type: "boolean",
+      initialValue: false,
+      description: "Enable for universities headquartered/campused in the East Zone (Kolkata, Bhubaneswar, Guwahati, etc).",
+    }),
+    defineField({
+      name: "eastZoneCity",
+      title: "East Zone City",
+      type: "string",
+      description: "e.g. 'Kolkata, West Bengal'. Only used when 'Based in East Zone' is enabled.",
+      hidden: ({ parent }) => !parent?.isEastZone,
+    }),
   ],
   preview: {
     select: { title: "universityName", subtitle: "internalName", media: "universityLogo" },

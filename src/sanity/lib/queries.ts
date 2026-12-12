@@ -165,6 +165,27 @@ export const specializationDetailQuery = groq`*[_type == "specializationDetail" 
   seo { title, description, noIndex }
 }`;
 
+const UNIVERSITY_CARD_PROJECTION = `
+  _id, universityName, duration, approvedBy, fees, eligibility, badge, isFeatured,
+  studyMode, feeAmount, popularityOrder, isEastZone, eastZoneCity,
+  "universityLogoUrl": universityLogo.asset->url,
+  "universityLogoAlt": universityLogo.alt
+`;
+
+export const eastZoneLandingPageQuery = groq`*[_type == "eastZoneLandingPage"][0]{
+  topTen[]{
+    _key, why,
+    "university": university->{${UNIVERSITY_CARD_PROJECTION}}
+  },
+  faqs[]->{_id, question, answer}
+}`;
+
+// Scoped to the ~30 universities curated for the East Zone campaign page
+// (identified by having a popularityOrder set), not all universityCard docs site-wide.
+export const eastZoneUniversityCardsQuery = groq`*[_type == "universityCard" && defined(popularityOrder)] | order(popularityOrder asc){
+  ${UNIVERSITY_CARD_PROJECTION}
+}`;
+
 export const allLandingPageSlugsQuery = groq`*[_type == "landingPage"]{ "slug": slug.current }`;
 
 export const allResourceDetailSlugsQuery = groq`*[_type == "resourceDetail"]{ "slug": slug.current }`;

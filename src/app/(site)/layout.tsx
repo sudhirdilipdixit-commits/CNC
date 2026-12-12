@@ -10,7 +10,15 @@ import PopupManager from "@/components/forms/PopupManager";
 import AtlasIcons from "@/components/atlas/AtlasIcons";
 
 // Suppressed on Contact and Thank You pages per brand spec.
-const MOBILE_BAR_HIDDEN_PATHS = ["/contact-us", "/thank-you"];
+// East Zone campaign page also suppressed: it renders its own mobile bar + WA float.
+const MOBILE_BAR_HIDDEN_PATHS = [
+  "/contact-us",
+  "/thank-you",
+  "/top-10-distance-mba-universities-east-zone",
+];
+const POPUP_MANAGER_HIDDEN_PATHS = [
+  "/top-10-distance-mba-universities-east-zone",
+];
 
 export default function SiteLayout({
   children,
@@ -21,6 +29,9 @@ export default function SiteLayout({
   const [modalSource, setModalSource] = useState("site");
   const pathname = usePathname();
   const hideMobileBar = MOBILE_BAR_HIDDEN_PATHS.some(
+    (p) => pathname === p || pathname === `${p}/`
+  );
+  const hidePopupManager = POPUP_MANAGER_HIDDEN_PATHS.some(
     (p) => pathname === p || pathname === `${p}/`
   );
 
@@ -41,7 +52,7 @@ export default function SiteLayout({
       <Footer />
       {!hideMobileBar && <MobileBar onOpenLeadForm={() => openLeadForm("mobile-bar")} />}
       <LeadModal open={modalOpen} onClose={closeLeadForm} source={modalSource} />
-      <PopupManager onOpenLeadForm={openLeadForm} />
+      {!hidePopupManager && <PopupManager onOpenLeadForm={openLeadForm} />}
     </>
   );
 }

@@ -15,6 +15,7 @@ import resourceItem from "./resourceItem";
 import resourceDetail from "./resourceDetail";
 import specializationsPage from "./specializationsPage";
 import specializationDetail from "./specializationDetail";
+import eastZoneLandingPage from "./eastZoneLandingPage";
 import {
   heroBlock, promiseBlock, pathBlock, programmesBlock,
   whyUsBlock, howItWorksBlock, trustStripBlock,
@@ -39,6 +40,7 @@ export const schemaTypes = [
   resourceDetail,
   specializationsPage,
   specializationDetail,
+  eastZoneLandingPage,
   // Page builder blocks
   heroBlock, promiseBlock, pathBlock, programmesBlock,
   whyUsBlock, howItWorksBlock, trustStripBlock,
