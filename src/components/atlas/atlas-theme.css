@@ -1468,19 +1468,16 @@
 
 /* fix: at wide desktop viewports the huge clamp()-sized heading could contain
    a single word too wide for its grid column, overflowing visibly into the
-   finder card next to it. Let it break instead of spilling over.
-   `hyphens: auto` means that *when* a break is still unavoidable at some
-   viewport width we haven't specifically tuned for, the browser breaks
-   "specializations." at a real syllable (e.g. "specializa-/tions.") instead
-   of an arbitrary mid-word split - this is the width-independent safety net;
-   the narrow-phone override below is just the common case made to look good. */
-.atlas-theme .hero--spec h1 { overflow-wrap: break-word; hyphens: auto; }
+   finder card next to it. overflow-wrap:break-word is kept only as a last
+   resort so an unexpectedly narrow viewport never bleeds text into the
+   finder card; no `hyphens` here by request - the narrow-screen override
+   below sizes the heading so the word fits whole and this never triggers. */
+.atlas-theme .hero--spec h1 { overflow-wrap: break-word; }
 
-/* fix: on narrow/medium phones the hero heading's font-size (clamp(2.75rem,
-   ...)) bottoms out at 2.75rem, which can still be too wide for
-   "specializations." to fit on one line, forcing an awkward break. Widened
-   past 480px to also cover phones running a bit larger, with margin to
-   spare; hyphens:auto above is the real guarantee for anything past this. */
-@media (max-width: 600px) {
-  .atlas-theme .hero--spec h1 { font-size: clamp(1.85rem, 1.3rem + 3vw, 2.4rem); }
+/* fix: "specializations." doesn't fit on one line next to a short word like
+   "12" at the hero's default huge clamp() size below desktop widths. Shrink
+   it enough, with real margin, that the whole word always fits without
+   wrapping mid-word. */
+@media (max-width: 820px) {
+  .atlas-theme .hero--spec h1 { font-size: clamp(1.4rem, 0.9rem + 3.5vw, 2rem); }
 }
