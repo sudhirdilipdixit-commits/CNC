@@ -3,12 +3,9 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/layout/Footer";
 import { sanityFetch } from "@/sanity/lib/client";
 import {
-  landingPageQuery,
-  allLandingPageSlugsQuery,
   landingPagesQuery,
   allLandingPagesSlugsQuery,
 } from "@/sanity/lib/queries";
-import LandingPageClient, { type LandingPageData } from "./LandingPageClient";
 import LandingPagesClient, {
   type LandingPagesData,
   type CourseCardItem,
@@ -140,41 +137,20 @@ function buildLandingPagesJsonLd(data: LandingPagesData, slug: string): Record<s
   return jsonLd;
 }
 
-type ResolvedPage =
-  | { kind: "old"; data: LandingPageData }
-  | { kind: "new"; data: LandingPagesData };
-
-async function getLandingPage(slug: string): Promise<ResolvedPage | null> {
-  const [newData, oldData] = await Promise.all([
-    sanityFetch<LandingPagesData | null>({
-      query: landingPagesQuery,
-      params: { slug },
-      revalidate: 60,
-    }),
-    sanityFetch<LandingPageData | null>({
-      query: landingPageQuery,
-      params: { slug },
-      revalidate: 60,
-    }),
-  ]);
-  if (newData) return { kind: "new", data: newData };
-  if (oldData) return { kind: "old", data: oldData };
-  return null;
+async function getLandingPage(slug: string): Promise<LandingPagesData | null> {
+  return sanityFetch<LandingPagesData | null>({
+    query: landingPagesQuery,
+    params: { slug },
+    revalidate: 60,
+  });
 }
 
 export async function generateStaticParams() {
-  const [oldSlugs, newSlugs] = await Promise.all([
-    sanityFetch<{ slug: string }[]>({
-      query: allLandingPageSlugsQuery,
-      revalidate: 3600,
-    }),
-    sanityFetch<{ slug: string }[]>({
-      query: allLandingPagesSlugsQuery,
-      revalidate: 3600,
-    }),
-  ]);
-  const slugs = new Set([...oldSlugs, ...newSlugs].map((s) => s.slug));
-  return Array.from(slugs).map((slug) => ({ slug }));
+  const slugs = await sanityFetch<{ slug: string }[]>({
+    query: allLandingPagesSlugsQuery,
+    revalidate: 3600,
+  });
+  return slugs.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
@@ -183,9 +159,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const page = await getLandingPage(slug);
-  if (!page) return {};
-  const { data } = page;
+  const data = await getLandingPage(slug);
+  if (!data) return {};
   const title = data.seo?.title || data.title;
   const description = data.seo?.description;
   const url = `${SITE_URL}/${slug}`;
@@ -205,26 +180,23 @@ export default async function LandingPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const page = await getLandingPage(slug);
-  if (!page) notFound();
+  const data = await getLandingPage(slug);
+  if (!data) notFound();
 
   // Footer is a server component — pass as ReactNode so the client component can place it
-  const footer = page.data.showFooter ? <Footer /> : null;
+  const footer = data.showFooter ? <Footer /> : null;
+  const jsonLd = buildLandingPagesJsonLd(data, slug);
 
-  if (page.kind === "new") {
-    const jsonLd = buildLandingPagesJsonLd(page.data, slug);
-    return (
-      <>
-        {jsonLd.map((block, index) => (
-          <script
-            key={index}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }}
-          />
-        ))}
-        <LandingPagesClient data={page.data} footer={footer} slug={slug} />
-      </>
-    );
-  }
-  return <LandingPageClient data={page.data} footer={footer} />;
+  return (
+    <>
+      {jsonLd.map((block, index) => (
+        <script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }}
+        />
+      ))}
+      <LandingPagesClient data={data} footer={footer} slug={slug} />
+    </>
+  );
 }

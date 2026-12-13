@@ -186,8 +186,6 @@ export const eastZoneUniversityCardsQuery = groq`*[_type == "universityCard" && 
   ${UNIVERSITY_CARD_PROJECTION}
 }`;
 
-export const allLandingPageSlugsQuery = groq`*[_type == "landingPage"]{ "slug": slug.current }`;
-
 export const allResourceDetailSlugsQuery = groq`*[_type == "resourceDetail"]{ "slug": slug.current }`;
 
 export const resourceDetailQuery = groq`*[_type == "resourceDetail" && slug.current == $slug][0]{
@@ -241,42 +239,6 @@ export const aiCounsellorSuggestionsQuery = groq`*[_type == "aiCounsellorSuggest
   targetProfiles,
   studyHours,
   careerGoals,
-}`;
-
-export const landingPageQuery = groq`*[_type == "landingPage" && slug.current == $slug][0]{
-  title, campaign, pageType,
-  showFullHeader, showFooter, hideSidebar, urgencyBanner, cardLoadMode,
-  hero { eyebrow, headline, subheadline, primaryCtaLabel, secondaryCtaLabel, secondaryCtaHref },
-  filterConfig { showDuration },
-  contentBlock { heading, body, textAlign },
-  sidebarForm { show, heading, subheading },
-  trustPoints,
-  "courseItems": courseItems[]->{
-    "_id": _id,
-    courseName, universityName,
-    "universityLogoUrl": universityLogo.asset->url,
-    "universityLogoAlt": universityLogo.alt,
-    "universityLogoTitle": universityLogo.title,
-    duration, fees, eligibility, badge, isFeatured,
-  },
-  "universityItems": universityItems[]->{
-    "_id": _id,
-    universityName,
-    "universityLogoUrl": universityLogo.asset->url,
-    "universityLogoAlt": universityLogo.alt,
-    "universityLogoTitle": universityLogo.title,
-    duration, approvedBy, fees, eligibility, badge, isFeatured,
-  },
-  "faqs": faqs[]{
-    "_id": select(_type == "reference" => @->_id, _key),
-    "question": select(_type == "reference" => @->question, question),
-    "answer": select(_type == "reference" => @->answer, answer),
-  },
-  "iconStrip": iconStrip { "items": items[] { "iconUrl": icon.asset->url, label } },
-  placementStats { eyebrow, heading, description, "stats": stats[] { value, label } },
-  howWeHelp { heading, subheading, leftPoints, rightPoints, ctaLabel },
-  ctaBand { headline, body, ctaLabel },
-  seo { title, description, noIndex },
 }`;
 
 // ── Programs page (/programs/) ─────────────────────────────────────────────

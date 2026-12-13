@@ -16,7 +16,6 @@ const TYPE_PATHS: Record<string, string[]> = {
   specializationDetail:["/specializations-guide"],
   resourceItem:        ["/resources"],
   resourceDetail:      ["/resources"],
-  landingPage:         [],          // only the individual slug page matters
   courseCard:          ["/"],
   universityCard:      ["/"],
   aiCounsellorSuggestion: ["/ai-counsellor"],
@@ -30,7 +29,6 @@ function slugPath(type: string, slug: string): string | null {
     case "blogCategory":       return `/blog/category/${slug}`;
     case "specializationDetail": return `/specializations-guide/${slug}`;
     case "resourceDetail":     return `/resources/${slug}`;
-    case "landingPage":        return `/${slug}`;
     default:                   return null;
   }
 }

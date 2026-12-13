@@ -75,7 +75,7 @@ export async function DELETE(
     try {
       type LPRef = { _id: string; items: { _ref?: string; _key?: string }[] };
       const landingPages = await client.fetch<LPRef[]>(
-        `*[_type == "landingPage" && count(${lpRefField}[@._ref in $ids]) > 0]{ _id, "items": ${lpRefField} }`,
+        `*[_type == "landingPages" && count(${lpRefField}[@._ref in $ids]) > 0]{ _id, "items": ${lpRefField} }`,
         { ids }
       );
       for (const lp of landingPages) {

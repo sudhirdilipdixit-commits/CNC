@@ -6,7 +6,6 @@ import blog from "./blog";
 import author from "./author";
 import blogCategory from "./blogCategory";
 import faq from "./faq";
-import landingPage from "./landingPage";
 import landingPages from "./landingPages";
 import courseCard from "./courseCard";
 import universityCard from "./universityCard";
@@ -31,7 +30,6 @@ export const schemaTypes = [
   author,
   blogCategory,
   faq,
-  landingPage,
   landingPages,
   courseCard,
   universityCard,
