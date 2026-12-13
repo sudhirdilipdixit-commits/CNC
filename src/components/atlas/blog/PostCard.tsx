@@ -5,12 +5,10 @@ import { splitHighlight, formatDate, type BlogPost, type Topic } from "./blogLog
 export interface PostCardProps {
   post: BlogPost;
   topic?: Topic;
-  number: number;
   query: string;
 }
 
-export default function PostCard({ post, topic, number, query }: PostCardProps) {
-  const n = String(number).padStart(2, "0");
+export default function PostCard({ post, topic, query }: PostCardProps) {
   const titleParts = splitHighlight(post.title, query);
   const excerptParts = post.excerpt ? splitHighlight(post.excerpt, query) : [];
 
@@ -28,7 +26,6 @@ export default function PostCard({ post, topic, number, query }: PostCardProps) 
         ) : (
           <span className="word">{topic?.word ?? "Guide"}</span>
         )}
-        <span className="num">No. {n}</span>
         <span className="icon-tile">
           <svg className="ico"><use href={`#${topic?.icon ?? "i-book"}`} /></svg>
         </span>

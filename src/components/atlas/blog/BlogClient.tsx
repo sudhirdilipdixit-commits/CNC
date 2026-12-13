@@ -27,11 +27,6 @@ export default function BlogClient({ posts }: BlogClientProps) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
 
   const topics = useMemo(() => buildTopics(posts), [posts]);
-  const numbering = useMemo(() => {
-    const m = new Map<string, number>();
-    posts.forEach((p, i) => m.set(p._id, i + 1));
-    return m;
-  }, [posts]);
 
   const isFiltering = activeTopic !== null || query.trim() !== "";
 
@@ -74,7 +69,6 @@ export default function BlogClient({ posts }: BlogClientProps) {
         />
         <AllArticles
           topics={topics}
-          numbering={numbering}
           activeTopic={activeTopic}
           query={query}
           sort={sort}

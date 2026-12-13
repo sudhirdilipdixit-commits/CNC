@@ -8,7 +8,6 @@ import type { BlogPost, SortKey, Topic } from "./blogLogic";
 
 export interface AllArticlesProps {
   topics: Topic[];
-  numbering: Map<string, number>;
   activeTopic: string | null;
   query: string;
   sort: SortKey;
@@ -39,7 +38,6 @@ function useColumns() {
 
 export default function AllArticles({
   topics,
-  numbering,
   activeTopic,
   query,
   sort,
@@ -148,7 +146,7 @@ export default function AllArticles({
 
         {visiblePosts.length > 0 ? (
           <ul className="bgrid" id="grid">
-            {items.map((item, i) =>
+            {items.map((item) =>
               item.kind === "cta" ? (
                 <li className="cta-row" key="cta">
                   <aside className="cta-card on-navy" aria-label="Free counselling">
@@ -175,7 +173,6 @@ export default function AllArticles({
                   <PostCard
                     post={item.post}
                     topic={item.post.tag ? topicByKey.get(item.post.tag) : undefined}
-                    number={numbering.get(item.post._id) ?? i + 1}
                     query={query}
                   />
                 </li>

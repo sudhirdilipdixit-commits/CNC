@@ -24,12 +24,11 @@ export default function PostGrid({ posts, emptyMessage }: PostGridProps) {
 
   return (
     <ul className="bgrid">
-      {posts.map((post, i) => (
+      {posts.map((post) => (
         <li key={post._id}>
           <PostCard
             post={post}
             topic={post.tag ? topicByKey.get(post.tag) : undefined}
-            number={i + 1}
             query=""
           />
         </li>
