@@ -10,7 +10,7 @@
 @keyframes verdict { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ---- Hero --------------------------------------------------------------- */
-.atlas-theme.blog-page .bl-hero { position: relative; border-bottom: var(--line); background: var(--ivory); overflow: hidden; }
+.atlas-theme.blog-page .bl-hero { position: relative; padding: 0; border-bottom: var(--line); background: var(--ivory); overflow: hidden; }
 .atlas-theme.blog-page .bl-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgb(20 43 74 / .13) 1.2px, transparent 1.4px); background-size: 1.5rem 1.5rem; mask-image: linear-gradient(100deg, transparent 35%, #000 80%); -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 80%); }
 .atlas-theme.blog-page .bl-hero .wrap { position: relative; display: grid; gap: 2.5rem; padding-block: clamp(2.75rem, 2rem + 3.5vw, 5.5rem) clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
 @media (min-width: 1024px) { .atlas-theme.blog-page .bl-hero .wrap { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: end; gap: 3.5rem; } }
@@ -25,7 +25,7 @@
 .atlas-theme.blog-page .bl-hero h1 { margin-top: 1.25rem; font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.375rem); line-height: .98; font-weight: 800; letter-spacing: -0.045em; }
 .atlas-theme.blog-page .bl-hero h1 mark { background: none; color: inherit; position: relative; white-space: nowrap; z-index: 0; isolation: isolate; }
 .atlas-theme.blog-page .bl-hero h1 mark::after { content: ""; position: absolute; left: -.06em; right: -.06em; bottom: .06em; height: .32em; background: var(--yellow); z-index: -1; border-radius: .1em; rotate: -1deg; }
-.atlas-theme.blog-page .bl-hero .lead { margin-top: 1.25rem; max-width: 36rem; font-size: var(--fs-lead); color: var(--charcoal); }
+.atlas-theme.blog-page .bl-hero .bl-lead { margin-top: 1.25rem; max-width: 36rem; font-size: var(--fs-lead); color: var(--charcoal); }
 
 /* search */
 .atlas-theme.blog-page .bl-search { margin-top: 2rem; position: relative; max-width: 36rem; }
@@ -196,11 +196,11 @@
    Shared "sub" pages — article detail, author profile, category index.
    Lighter single-column variant of .bl-hero (no search / reading paths).
    ====================================================================== */
-.atlas-theme.blog-page .sub-hero { position: relative; border-bottom: var(--line); background: var(--ivory); overflow: hidden; }
+.atlas-theme.blog-page .sub-hero { position: relative; padding: 0; border-bottom: var(--line); background: var(--ivory); overflow: hidden; }
 .atlas-theme.blog-page .sub-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgb(20 43 74 / .13) 1.2px, transparent 1.4px); background-size: 1.5rem 1.5rem; mask-image: linear-gradient(100deg, transparent 35%, #000 80%); -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 80%); }
 .atlas-theme.blog-page .sub-hero .wrap { position: relative; max-width: 54rem; padding-block: clamp(2rem, 1.5rem + 2.5vw, 3.5rem) clamp(1.5rem, 1.1rem + 1.5vw, 2.5rem); }
 .atlas-theme.blog-page .sub-hero h1 { margin-top: 1rem; font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); line-height: 1.04; font-weight: 800; letter-spacing: -0.04em; color: var(--navy); }
-.atlas-theme.blog-page .sub-hero .lead { margin-top: 1rem; font-size: var(--fs-lead); color: var(--charcoal); max-width: 40rem; }
+.atlas-theme.blog-page .sub-hero .bl-lead { margin-top: 1rem; font-size: var(--fs-lead); color: var(--charcoal); max-width: 40rem; }
 .atlas-theme.blog-page .sub-hero--wide .wrap { max-width: 76rem; }
 
 .atlas-theme.blog-page .count-line { margin-top: 1.5rem; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }

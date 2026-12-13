@@ -38,7 +38,7 @@ export default function SubHero({ crumbs, eyebrow, eyebrowIcon, title, lead, wid
           </p>
         )}
         <h1 id="sub-hero-title">{title}</h1>
-        {lead && <p className="lead">{lead}</p>}
+        {lead && <p className="bl-lead">{lead}</p>}
         {children}
       </div>
     </section>

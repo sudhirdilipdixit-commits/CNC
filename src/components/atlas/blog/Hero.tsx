@@ -50,7 +50,7 @@ export default function Hero({ posts, query, onQueryChange, onPopularSearch }: H
           <h1 id="blog-title">
             <mark>Honest</mark> writing on Indian higher education.
           </h1>
-          <p className="lead">
+          <p className="bl-lead">
             Plain-English guides to Online, Distance and Executive MBAs: what they cost, who they
             suit, and the questions worth asking before you enrol.
           </p>
