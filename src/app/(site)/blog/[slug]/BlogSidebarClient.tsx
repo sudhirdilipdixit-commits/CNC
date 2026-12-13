@@ -71,60 +71,40 @@ export default function BlogSidebarClient({ items }: { items: TocItem[] }) {
   }
 
   return (
-    <aside className="bp-sidebar" aria-label="Table of contents and enquiry form">
-      <div className="bp-sidebar-inner">
+    <aside className="sidebar" aria-label="Table of contents and enquiry form">
+      <div className="card hit">
 
         {items.length > 0 && (
           <>
-            <div className="bp-toc-title">In this article</div>
-            <ul className="bp-toc-list">
+            <p className="k" style={{ padding: "1.25rem 1.25rem 0" }}>In this article</p>
+            <nav className="toc">
               {items.map(({ id, label }) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    className={active === id ? "bp-toc-link bp-toc-active" : "bp-toc-link"}
-                  >
-                    {label}
-                  </a>
-                </li>
+                <a key={id} href={`#${id}`} className={active === id ? "on" : undefined}>
+                  {label}
+                </a>
               ))}
-            </ul>
+            </nav>
           </>
         )}
 
         {/* Lead form */}
-        <div className="bp-form-wrap">
-          <p style={{ fontSize: 12, color: "var(--grey)", marginBottom: 12, lineHeight: 1.5 }}>
-            Get a free, personalised programme shortlist today.
-          </p>
+        <div className="sidebar-cta">
+          <p>Get a free, personalised programme shortlist today.</p>
           <form onSubmit={handleSubmit} noValidate>
-            <div style={{ marginBottom: 10 }}>
-              <input
-                type="text"
-                placeholder="Your name"
-                value={form.name}
-                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                className="bp-input"
-              />
-            </div>
-            <div style={{ marginBottom: 10 }}>
-              <input
-                type="tel"
-                placeholder="Mobile number"
-                value={form.mobile}
-                onChange={(e) => setForm((f) => ({ ...f, mobile: e.target.value }))}
-                className="bp-input"
-              />
-            </div>
-            {error && (
-              <div style={{ fontSize: 12, color: "#B83A2A", marginBottom: 8 }}>{error}</div>
-            )}
-            <button
-              type="submit"
-              className="btn btn-primary"
-              style={{ width: "100%", fontSize: 13, padding: "9px 16px", minHeight: 40 }}
-              disabled={submitting}
-            >
+            <input
+              type="text"
+              placeholder="Your name"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+            />
+            <input
+              type="tel"
+              placeholder="Mobile number"
+              value={form.mobile}
+              onChange={(e) => setForm((f) => ({ ...f, mobile: e.target.value }))}
+            />
+            {error && <div className="err">{error}</div>}
+            <button type="submit" className="btn btn--primary" disabled={submitting}>
               {submitting ? "Sending…" : "Get Free Guidance"}
             </button>
           </form>

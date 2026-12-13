@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { client, sanityFetch } from "@/sanity/lib/client";
 import { allAuthorSlugsQuery, authorBySlugQuery, blogsByAuthorRefQuery } from "@/sanity/lib/queries";
 import { urlFor } from "@/sanity/lib/image";
+import "@/components/atlas/atlas-theme.css";
+import "@/components/atlas/blog/blog-theme.css";
+import SubHero from "@/components/atlas/blog/SubHero";
+import PostGrid from "@/components/atlas/blog/PostGrid";
+import FinalCta from "@/components/atlas/blog/FinalCta";
+import type { BlogPost } from "@/components/atlas/blog/blogLogic";
 
 /* ── Types ──────────────────────────────────────────────────────────── */
 
@@ -20,7 +25,7 @@ interface Author {
   twitter?: string;
 }
 
-interface PostCard {
+interface RawPost {
   _id: string;
   title: string;
   slug: { current: string };
@@ -67,14 +72,27 @@ export default async function AuthorPage(
   const author = await sanityFetch<Author>({ query: authorBySlugQuery, params: { slug }, revalidate: 3600 });
   if (!author) notFound();
 
-  const posts = await sanityFetch<PostCard[]>({
+  const raw = await sanityFetch<RawPost[]>({
     query: blogsByAuthorRefQuery,
     params: { authorId: author._id },
     revalidate: 3600,
   });
 
+  const posts: BlogPost[] = raw.map((p) => ({
+    _id: p._id,
+    title: p.title,
+    slug: p.slug.current,
+    excerpt: p.excerpt,
+    tag: p.tag,
+    readTime: p.readTime,
+    publishedAt: p.publishedAt,
+    author: p.author,
+    imageUrl: p.coverImage ? urlFor(p.coverImage).width(800).height(450).url() : undefined,
+  }));
+
   const BASE = "https://collegencourses.com";
   const initials = author.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const avatarUrl = author.avatar ? urlFor(author.avatar).width(160).height(160).url() : undefined;
 
   const personLd = {
     "@context": "https://schema.org",
@@ -103,245 +121,51 @@ export default async function AuthorPage(
         ],
       }) }} />
 
-      <main>
-        {/* Hero */}
-        <div className="au-hero">
-          <div className="container">
-            <nav className="au-breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span> / </span>
-              <Link href="/blog">Blog</Link>
-              <span> / </span>
-              <span>{author.name}</span>
-            </nav>
-
-            <div className="au-profile">
-              <div className="au-avatar" aria-hidden="true">
-                {author.avatar ? (
-                  <Image
-                    src={urlFor(author.avatar).width(160).height(160).url()}
-                    alt={author.name}
-                    width={80}
-                    height={80}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }}
-                  />
-                ) : (
-                  <span>{initials}</span>
+      <div className="atlas-theme blog-page">
+        <main id="atlas-main">
+          <SubHero
+            crumbs={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: author.name }]}
+            eyebrow="AUTHOR"
+            eyebrowIcon="i-users"
+            title={author.name}
+          >
+            <div className="author-card">
+              <span className="author-avatar" aria-hidden="true">
+                {avatarUrl ? <Image src={avatarUrl} alt="" width={80} height={80} /> : initials}
+              </span>
+              <div>
+                {author.jobTitle && <p className="author-role">{author.jobTitle}</p>}
+                {author.qualifications && <p className="author-quals">{author.qualifications}</p>}
+                {(author.linkedIn || author.twitter) && (
+                  <div className="author-social">
+                    {author.linkedIn && (
+                      <a className="chip" href={author.linkedIn} target="_blank" rel="noopener noreferrer">
+                        <svg className="ico"><use href="#i-linkedin" /></svg> LinkedIn
+                      </a>
+                    )}
+                    {author.twitter && (
+                      <a className="chip" href={`https://x.com/${author.twitter}`} target="_blank" rel="noopener noreferrer">
+                        @{author.twitter}
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
-              <div className="au-meta">
-                <h1 className="h-display h2" style={{ color: "var(--ivory)", marginBottom: 4 }}>
-                  {author.name}
-                </h1>
-                {author.jobTitle && <p className="au-job-title">{author.jobTitle}</p>}
-                {author.qualifications && <p className="au-quals">{author.qualifications}</p>}
-                <div className="au-social">
-                  {author.linkedIn && (
-                    <a href={author.linkedIn} target="_blank" rel="noopener noreferrer" className="au-social-link">
-                      LinkedIn ↗
-                    </a>
-                  )}
-                  {author.twitter && (
-                    <a href={`https://x.com/${author.twitter}`} target="_blank" rel="noopener noreferrer" className="au-social-link">
-                      @{author.twitter} ↗
-                    </a>
-                  )}
-                </div>
-              </div>
             </div>
-
-            {author.bio && <p className="au-bio">{author.bio}</p>}
-          </div>
-        </div>
-
-        {/* Posts grid */}
-        <div style={{ background: "var(--ivory)", padding: "40px 0 72px" }}>
-          <div className="container">
-            <p className="au-post-count">
-              {posts.length} article{posts.length !== 1 ? "s" : ""}
-            </p>
-
-            {posts.length === 0 ? (
-              <p style={{ color: "var(--grey)", fontSize: 15 }}>No published articles yet.</p>
-            ) : (
-              <div className="au-grid">
-                {posts.map((p) => {
-                  const imageUrl = p.coverImage
-                    ? urlFor(p.coverImage).width(800).height(450).url()
-                    : undefined;
-                  const dateStr = p.publishedAt
-                    ? new Date(p.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
-                    : "";
-                  return (
-                    <Link key={p._id} href={`/blog/${p.slug.current}`} className="au-card">
-                      <div className="au-card-cover">
-                        {imageUrl ? (
-                          <Image
-                            src={imageUrl}
-                            alt={p.title}
-                            width={400}
-                            height={225}
-                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                          />
-                        ) : (
-                          <div className="au-card-cover-fallback" />
-                        )}
-                        {p.tag && <span className="au-tag">{p.tag}</span>}
-                      </div>
-                      <div className="au-card-body">
-                        <h3>{p.title}</h3>
-                        {p.excerpt && <p className="au-card-excerpt">{p.excerpt}</p>}
-                        <div className="au-card-meta">
-                          {p.readTime}{p.readTime && dateStr ? " · " : ""}{dateStr}
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-
-        <style>{`
-          .au-hero {
-            background: var(--navy);
-            padding: 28px 0 40px;
-          }
-          .au-breadcrumb {
-            font-size: 12px;
-            color: rgba(255,255,255,.45);
-            margin-bottom: 28px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-          }
-          .au-breadcrumb a { color: rgba(255,255,255,.45); text-decoration: none; }
-          .au-breadcrumb a:hover { color: var(--yellow); }
-          .au-profile {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-          }
-          .au-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            border: 3px solid var(--yellow);
-            flex: 0 0 80px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255,255,255,.08);
-          }
-          .au-avatar span {
-            font-family: var(--font-serif);
-            font-size: 26px;
-            color: var(--yellow);
-            font-weight: 700;
-          }
-          .au-meta { flex: 1; min-width: 200px; }
-          .au-job-title { font-size: 15px; color: var(--yellow); font-weight: 500; margin-bottom: 4px; }
-          .au-quals { font-size: 13px; color: rgba(255,255,255,.55); margin-bottom: 10px; }
-          .au-social { display: flex; gap: 10px; flex-wrap: wrap; }
-          .au-social-link {
-            font-size: 12px;
-            color: var(--yellow);
-            text-decoration: none;
-            border: 1px solid rgba(252,204,0,.35);
-            border-radius: 4px;
-            padding: 3px 10px;
-            transition: background .15s;
-          }
-          .au-social-link:hover { background: rgba(252,204,0,.1); }
-          .au-bio {
-            font-size: 15px;
-            color: rgba(255,255,255,.72);
-            line-height: 1.65;
-            max-width: 680px;
-          }
-          .au-post-count {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--grey);
-            margin-bottom: 22px;
-          }
-          .au-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-          }
-          @media (min-width: 640px)  { .au-grid { grid-template-columns: repeat(2, 1fr); } }
-          @media (min-width: 1024px) { .au-grid { grid-template-columns: repeat(3, 1fr); } }
-          .au-card {
-            background: var(--white);
-            border: 1px solid var(--mist);
-            border-radius: 8px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: inherit;
-            transition: transform .18s, box-shadow .18s;
-          }
-          .au-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(36,48,72,.10); }
-          .au-card-cover {
-            aspect-ratio: 16/9;
-            position: relative;
-            overflow: hidden;
-          }
-          .au-card-cover-fallback {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, var(--navy), #1A2336);
-          }
-          .au-tag {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            z-index: 1;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            padding: 3px 8px;
-            border-radius: 3px;
-            background: var(--yellow);
-            color: var(--navy);
-          }
-          .au-card-body {
-            padding: 18px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-          }
-          .au-card-body h3 {
-            font-family: var(--font-serif);
-            color: var(--navy);
-            font-size: 17px;
-            line-height: 1.3;
-            margin-bottom: 8px;
-          }
-          .au-card-excerpt {
-            font-size: 13px;
-            color: var(--grey);
-            line-height: 1.55;
-            flex: 1;
-            margin-bottom: 10px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-          }
-          .au-card-meta { font-size: 12px; color: var(--grey); margin-top: auto; }
-        `}</style>
-      </main>
+            {author.bio && <p className="lead" style={{ marginTop: "1.25rem" }}>{author.bio}</p>}
+          </SubHero>
+          <section className="bl-all" aria-labelledby="author-posts-title">
+            <div className="wrap">
+              <h2 className="sr-only" id="author-posts-title">Articles by {author.name}</h2>
+              <p className="count-line">
+                {posts.length} article{posts.length !== 1 ? "s" : ""}
+              </p>
+              <PostGrid posts={posts} emptyMessage="This author hasn't published an article yet — check back soon." />
+            </div>
+          </section>
+          <FinalCta />
+        </main>
+      </div>
     </>
   );
 }
