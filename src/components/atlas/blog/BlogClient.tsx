@@ -53,6 +53,12 @@ export default function BlogClient({ posts }: BlogClientProps) {
     scrollToArticles();
   }
 
+  function handleQueryChange(next: string) {
+    const wasEmpty = query.trim() === "";
+    setQuery(next);
+    if (wasEmpty && next.trim() !== "") scrollToArticles();
+  }
+
   function handleReset() {
     setActiveTopic(null);
     setQuery("");
@@ -64,7 +70,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
         <Hero
           posts={posts}
           query={query}
-          onQueryChange={setQuery}
+          onQueryChange={handleQueryChange}
           onPopularSearch={handlePopularSearch}
         />
         <AllArticles
