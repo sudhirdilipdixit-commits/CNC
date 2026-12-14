@@ -11,10 +11,18 @@ import LandingPagesClient, {
   type CourseCardItem,
   type UniversityCardItem,
 } from "./LandingPagesClient";
+import MbaMarketingClient from "@/components/atlas/mbaMarketing/MbaMarketingClient";
 
 export const revalidate = 60;
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://collegencourses.com").replace(/\/+$/, "");
+
+// This one slug gets the bespoke Atlas-design rebuild (MbaMarketingClient)
+// instead of the generic LandingPagesClient renderer. It still reads the
+// same Sanity landingPages document — courseItems and faqs.items — so
+// Studio content stays the single source of truth for both. See AGENTS.md
+// for why this project's Next.js APIs may differ from training data.
+const MBA_MARKETING_SLUG = "best-universities-for-distance-education-mba-marketing-in-india";
 
 const DEFAULT_AUTHOR = { name: "CollegeNCourses Editorial Team", role: "Content Lead, CollegeNCourses Editorial Desk" };
 const DEFAULT_REVIEWER = { name: "CollegeNCourses Senior Counsellor", role: "Senior Counsellor, CollegeNCourses" };
@@ -183,19 +191,26 @@ export default async function LandingPage({
   const data = await getLandingPage(slug);
   if (!data) notFound();
 
+  const jsonLd = buildLandingPagesJsonLd(data, slug);
+  const jsonLdScripts = jsonLd.map((block, index) => (
+    <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }} />
+  ));
+
+  if (slug === MBA_MARKETING_SLUG) {
+    return (
+      <>
+        {jsonLdScripts}
+        <MbaMarketingClient courseItems={data.courseItems ?? []} faqs={data.faqs?.items ?? []} />
+      </>
+    );
+  }
+
   // Footer is a server component — pass as ReactNode so the client component can place it
   const footer = data.showFooter ? <Footer /> : null;
-  const jsonLd = buildLandingPagesJsonLd(data, slug);
 
   return (
     <>
-      {jsonLd.map((block, index) => (
-        <script
-          key={index}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }}
-        />
-      ))}
+      {jsonLdScripts}
       <LandingPagesClient data={data} footer={footer} slug={slug} />
     </>
   );

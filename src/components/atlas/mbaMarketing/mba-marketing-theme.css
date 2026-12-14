@@ -1,0 +1,296 @@
+/* =========================================================================
+   DISTANCE MBA IN MARKETING — landing page, built on the shared Atlas theme.
+   Every selector is scoped under .atlas-theme.mba-marketing-page so nothing
+   here leaks onto, or is overridden by, any other Atlas page (several class
+   names below — .pick, .roles, .sem, .opt — are reused with different
+   meanings elsewhere in atlas-theme.css; scoping avoids both directions of
+   collision). Ported 1:1 from the approved V2 campaign-page mockup.
+   ====================================================================== */
+
+.atlas-theme.mba-marketing-page .ico { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.atlas-theme.mba-marketing-page .flag { display: inline-flex; align-items: center; gap: .3rem; vertical-align: middle; border: 1px dashed rgb(138 90 0 / .55); background: var(--flag-bg, #fff6dc); color: var(--flag, #8a5a00); border-radius: 4px; padding: .1rem .35rem; font: 500 .6875rem/1.2 var(--body); white-space: nowrap; }
+.atlas-theme.mba-marketing-page .flag::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: rgb(138 90 0 / .7); }
+.atlas-theme.mba-marketing-page .stop-n { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex: none; border: var(--line); border-radius: 50%; background: var(--paper); font: 800 .9375rem var(--display); color: var(--navy); }
+.atlas-theme.mba-marketing-page .section-head--row { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; }
+.atlas-theme.mba-marketing-page .section-head--row > div { max-width: 44rem; }
+.atlas-theme.mba-marketing-page .disclaimer { margin-top: 1rem; font-size: .8125rem; color: var(--muted); }
+
+/* ---- Mid CTA -------------------------------------------------------------- */
+.atlas-theme.mba-marketing-page .mid { background: var(--navy); color: var(--ivory); border-block: var(--line); }
+.atlas-theme.mba-marketing-page .mid .wrap { display: grid; gap: 1.5rem; padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+@media (min-width: 900px) { .atlas-theme.mba-marketing-page .mid .wrap { grid-template-columns: 1fr auto; align-items: center; } }
+.atlas-theme.mba-marketing-page .mid h2 { color: var(--ivory); font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.atlas-theme.mba-marketing-page .mid h2 em { font-style: normal; color: var(--yellow); }
+.atlas-theme.mba-marketing-page .mid p { margin-top: .6rem; color: var(--on-navy); }
+.atlas-theme.mba-marketing-page .mid .btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+.atlas-theme.mba-marketing-page .mid .btn { box-shadow: 3px 3px 0 var(--yellow); border-color: var(--ivory); }
+.atlas-theme.mba-marketing-page .mid .btn:hover { box-shadow: 5px 5px 0 var(--yellow); }
+
+/* ---- Explorer (budget slider + mode filter + results list) --------------- */
+.atlas-theme.mba-marketing-page .explore { background: var(--paper); border-block: var(--line); }
+.atlas-theme.mba-marketing-page .panel { margin-top: 2.5rem; padding: clamp(1.1rem, .8rem + 1.6vw, 2rem); border: var(--line); border-radius: var(--r-lg); background: var(--ivory); }
+.atlas-theme.mba-marketing-page .controls { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .atlas-theme.mba-marketing-page .controls { grid-template-columns: 1.4fr 1fr; align-items: end; gap: 2rem; } }
+.atlas-theme.mba-marketing-page .range { position: relative; margin-top: 1rem; height: 2.25rem; }
+.atlas-theme.mba-marketing-page .range__track { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; height: .8rem; border: var(--line); border-radius: 4px; background: repeating-linear-gradient(90deg, var(--navy) 0 calc(100% / 12), var(--paper) calc(100% / 12) calc(100% / 6)); overflow: hidden; }
+.atlas-theme.mba-marketing-page .range__fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 100%); background: var(--yellow); border-right: 2px solid var(--navy); }
+.atlas-theme.mba-marketing-page .range input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.atlas-theme.mba-marketing-page .range input:focus { outline: none; }
+.atlas-theme.mba-marketing-page .range input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.atlas-theme.mba-marketing-page .range input::-moz-range-track { height: 100%; background: transparent; }
+.atlas-theme.mba-marketing-page .range input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.9rem; height: 1.9rem; margin-top: .175rem; border: 3px solid var(--navy); border-radius: 50%; background: var(--yellow); box-shadow: 3px 3px 0 var(--navy); cursor: grab; }
+.atlas-theme.mba-marketing-page .range input::-moz-range-thumb { width: 1.7rem; height: 1.7rem; border: 3px solid var(--navy); border-radius: 50%; background: var(--yellow); box-shadow: 3px 3px 0 var(--navy); cursor: grab; }
+.atlas-theme.mba-marketing-page .range input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--navy); outline-offset: 3px; }
+.atlas-theme.mba-marketing-page .range__ends { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 600; color: var(--muted); margin-top: .2rem; }
+.atlas-theme.mba-marketing-page .ctl-row { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; justify-content: space-between; }
+.atlas-theme.mba-marketing-page .count { margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9375rem; color: var(--charcoal); }
+.atlas-theme.mba-marketing-page .count b { font-family: var(--display); font-size: 1.125rem; color: var(--navy); }
+.atlas-theme.mba-marketing-page .list { margin-top: 1rem; display: grid; gap: .55rem; }
+.atlas-theme.mba-marketing-page .row { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: center; padding: .85rem 1rem; border: var(--line-soft); border-radius: var(--r); background: var(--paper); transition: border-color .15s, box-shadow .15s; }
+.atlas-theme.mba-marketing-page .row:hover { border-color: var(--navy); box-shadow: var(--hard-sm); }
+.atlas-theme.mba-marketing-page .row__name b { display: block; font: 700 1rem/1.25 var(--display); color: var(--navy); letter-spacing: -0.01em; }
+.atlas-theme.mba-marketing-page .row__name span { font-size: .8125rem; color: var(--muted); }
+.atlas-theme.mba-marketing-page .row__name .chip { font-size: .6875rem; padding: .05rem .5rem; border-width: 1.5px; margin-right: .3rem; }
+.atlas-theme.mba-marketing-page .row__name .chip--d { background: var(--p-grad); } .atlas-theme.mba-marketing-page .row__name .chip--o { background: var(--p-biz); }
+.atlas-theme.mba-marketing-page .row__fee { grid-column: 1; display: flex; align-items: center; gap: .75rem; }
+.atlas-theme.mba-marketing-page .row__fee strong { font: 800 1.125rem var(--display); color: var(--navy); font-variant-numeric: tabular-nums; min-width: 6.5rem; }
+.atlas-theme.mba-marketing-page .feebar { flex: 1; max-width: 14rem; height: .55rem; border: 1.5px solid var(--navy); border-radius: 999px; background: var(--ivory); overflow: hidden; }
+.atlas-theme.mba-marketing-page .feebar i { display: block; height: 100%; background: var(--yellow); border-right: 1.5px solid var(--navy); }
+.atlas-theme.mba-marketing-page .row__name { grid-column: 1 / -1; }
+.atlas-theme.mba-marketing-page .row__fee { grid-row: 2; }
+.atlas-theme.mba-marketing-page .row .btn { grid-column: 2; grid-row: 2; }
+@media (min-width: 760px) {
+  .atlas-theme.mba-marketing-page .row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; }
+  .atlas-theme.mba-marketing-page .row__name { grid-column: 1; }
+  .atlas-theme.mba-marketing-page .row__fee { grid-column: 2; grid-row: 1; }
+  .atlas-theme.mba-marketing-page .row .btn { grid-column: 3; grid-row: 1; }
+}
+.atlas-theme.mba-marketing-page .empty { padding: 2rem 1rem; text-align: center; border: 2px dashed rgb(20 43 74 / .4); border-radius: var(--r); background: var(--paper); }
+.atlas-theme.mba-marketing-page .empty p { color: var(--muted); }
+.atlas-theme.mba-marketing-page .list-foot { margin-top: 1.25rem; display: flex; justify-content: center; }
+
+/* ---- Sticky campaign header --------------------------------------------- */
+.atlas-theme.mba-marketing-page .mba-header { position: sticky; top: 0; z-index: 40; background: var(--ivory); border-bottom: var(--line); }
+.atlas-theme.mba-marketing-page .mba-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4.25rem; }
+.atlas-theme.mba-marketing-page .mba-header .logo { display: inline-flex; line-height: 0; }
+.atlas-theme.mba-marketing-page .mba-header .logo img { height: 2.75rem; width: auto; }
+@media (min-width: 1024px) { .atlas-theme.mba-marketing-page .mba-header .logo img { height: 3.25rem; } .atlas-theme.mba-marketing-page .mba-header .wrap { height: 4.75rem; } }
+.atlas-theme.mba-marketing-page .mba-header-actions { display: flex; align-items: center; gap: .6rem; }
+.atlas-theme.mba-marketing-page .mba-header-phone { display: none; align-items: center; gap: .5rem; font-weight: 700; color: var(--navy); }
+.atlas-theme.mba-marketing-page .mba-header-phone small { display: block; font-weight: 500; font-size: .75rem; color: var(--muted); line-height: 1.1; }
+.atlas-theme.mba-marketing-page .mba-header-phone span { line-height: 1.2; }
+.atlas-theme.mba-marketing-page .mba-header-phone .ring { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border: var(--line); border-radius: 50%; background: var(--p-biz); }
+.atlas-theme.mba-marketing-page .mba-header-phone .ring svg { width: 1.1rem; height: 1.1rem; }
+@media (min-width: 900px) { .atlas-theme.mba-marketing-page .mba-header-phone { display: inline-flex; } }
+.atlas-theme.mba-marketing-page .mba-header-cta { display: none; }
+@media (min-width: 560px) { .atlas-theme.mba-marketing-page .mba-header-cta { display: inline-flex; } }
+.atlas-theme.mba-marketing-page .mba-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: var(--line); border-radius: .75rem; background: var(--paper); box-shadow: var(--hard-sm); color: var(--navy); }
+@media (min-width: 900px) { .atlas-theme.mba-marketing-page .mba-icon-btn.call-sm { display: none; } }
+.atlas-theme.mba-marketing-page .trip { position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; }
+.atlas-theme.mba-marketing-page .trip i { display: block; height: 100%; width: 0; background: var(--yellow); border-right: 2px solid var(--navy); }
+
+/* ---- Hero --------------------------------------------------------------- */
+.atlas-theme.mba-marketing-page .hero { position: relative; border-bottom: var(--line); background:
+  linear-gradient(to right, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem,
+  linear-gradient(to bottom, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem, var(--ivory); overflow: hidden; }
+.atlas-theme.mba-marketing-page .hero .wrap { display: grid; gap: 2rem; padding-block: 2rem 3rem; position: relative; z-index: 1; grid-template-areas: "intro" "form" "details"; }
+.atlas-theme.mba-marketing-page .hero__intro { grid-area: intro; } .atlas-theme.mba-marketing-page .hero__details { grid-area: details; } .atlas-theme.mba-marketing-page .hero .lead { grid-area: form; }
+.atlas-theme.mba-marketing-page .hero__details > :first-child { margin-top: 0; }
+@media (min-width: 1024px) { .atlas-theme.mba-marketing-page .hero .wrap { grid-template-columns: 1.08fr .92fr; grid-template-areas: "intro form" "details form"; align-items: start; column-gap: 3.5rem; row-gap: 0; padding-block: 3rem 3.75rem; } .atlas-theme.mba-marketing-page .hero__details { margin-top: 1.5rem; } }
+.atlas-theme.mba-marketing-page .crumbs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .8125rem; color: var(--muted); }
+.atlas-theme.mba-marketing-page .crumbs b { color: var(--navy); }
+.atlas-theme.mba-marketing-page .hero h1 { margin-top: 1rem; font-size: var(--fs-hero); line-height: .96; font-weight: 800; letter-spacing: -0.045em; }
+.atlas-theme.mba-marketing-page .hero h1 mark { background: none; color: inherit; position: relative; white-space: nowrap; z-index: 0; isolation: isolate; }
+.atlas-theme.mba-marketing-page .hero h1 mark::after { content: ""; position: absolute; left: -.05em; right: -.05em; bottom: .04em; height: .32em; background: var(--yellow); z-index: -1; border-radius: 3px; }
+.atlas-theme.mba-marketing-page .hero__sub { margin-top: 1.25rem; max-width: 36rem; font-size: var(--fs-lead); color: var(--charcoal); }
+.atlas-theme.mba-marketing-page .hero__sub b { color: var(--navy); }
+.atlas-theme.mba-marketing-page .ticks { margin-top: 1.5rem; display: grid; gap: .6rem; }
+.atlas-theme.mba-marketing-page .ticks li { display: flex; gap: .7rem; align-items: flex-start; font-weight: 600; color: var(--navy); }
+.atlas-theme.mba-marketing-page .tick { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; flex: none; border: var(--line); border-radius: 50%; background: var(--yellow); margin-top: .05rem; }
+.atlas-theme.mba-marketing-page .tick svg { width: .8rem; height: .8rem; stroke-width: 3.5; }
+.atlas-theme.mba-marketing-page .stats { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; max-width: 36rem; }
+@media (min-width: 560px) { .atlas-theme.mba-marketing-page .stats { grid-template-columns: repeat(4, 1fr); } }
+.atlas-theme.mba-marketing-page .stat { border: var(--line); border-radius: var(--r); background: var(--paper); padding: .65rem .75rem; }
+.atlas-theme.mba-marketing-page .stat b { display: block; font: 800 clamp(1.25rem, 1.1rem + .6vw, 1.5rem)/1.1 var(--display); color: var(--navy); letter-spacing: -0.03em; }
+.atlas-theme.mba-marketing-page .stat span { font-size: .75rem; color: var(--muted); line-height: 1.3; display: block; margin-top: .15rem; }
+.atlas-theme.mba-marketing-page .stat:nth-child(1) { background: var(--p-grad); } .atlas-theme.mba-marketing-page .stat:nth-child(2) { background: var(--p-biz); } .atlas-theme.mba-marketing-page .stat:nth-child(3) { background: var(--p-pro); } .atlas-theme.mba-marketing-page .stat:nth-child(4) { background: var(--p-unsure); }
+.atlas-theme.mba-marketing-page .proof { margin-top: 1.5rem; display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.atlas-theme.mba-marketing-page .faces { display: flex; }
+.atlas-theme.mba-marketing-page .face { width: 2.5rem; height: 2.5rem; border: var(--line); border-radius: 50%; margin-left: -.6rem; display: inline-flex; align-items: center; justify-content: center; font: 800 .8125rem var(--display); color: var(--navy); }
+.atlas-theme.mba-marketing-page .face:first-child { margin-left: 0; }
+.atlas-theme.mba-marketing-page .proof p { font-size: .875rem; color: var(--charcoal); line-height: 1.35; }
+.atlas-theme.mba-marketing-page .proof p b { color: var(--navy); }
+
+/* route strip (atlas DNA) */
+.atlas-theme.mba-marketing-page .route-strip { margin-top: 2rem; display: grid; gap: .75rem; position: relative; }
+@media (min-width: 640px) { .atlas-theme.mba-marketing-page .route-strip { grid-template-columns: repeat(3, 1fr); gap: 0; } }
+.atlas-theme.mba-marketing-page .route-strip li { position: relative; display: flex; gap: .65rem; align-items: center; font-size: .875rem; font-weight: 600; color: var(--navy); line-height: 1.25; padding-right: .75rem; }
+@media (min-width: 640px) {
+  .atlas-theme.mba-marketing-page .route-strip li::after { content: ""; position: absolute; left: 2.6rem; right: .25rem; top: 1.125rem; border-top: 2px dashed rgb(20 43 74 / .45); z-index: -1; }
+  .atlas-theme.mba-marketing-page .route-strip li:last-child::after { display: none; }
+  .atlas-theme.mba-marketing-page .route-strip li { flex-direction: column; align-items: flex-start; }
+}
+.atlas-theme.mba-marketing-page .route-strip li:nth-child(1) .stop-n { background: var(--p-grad); }
+.atlas-theme.mba-marketing-page .route-strip li:nth-child(2) .stop-n { background: var(--p-biz); }
+.atlas-theme.mba-marketing-page .route-strip li:nth-child(3) .stop-n { background: var(--yellow); }
+
+/* ---- Lead form (standard enquiry card) ---------------------------------- */
+.atlas-theme.mba-marketing-page .lead { position: relative; overflow: hidden; box-shadow: var(--hard-lg); }
+@media (min-width: 1024px) { .atlas-theme.mba-marketing-page .lead { position: sticky; top: 6.5rem; } }
+.atlas-theme.mba-marketing-page .enq { overflow: hidden; }
+.atlas-theme.mba-marketing-page .enq__head { background: var(--navy); color: var(--ivory); padding: 1.35rem 1.5rem 1.4rem; border-bottom: var(--line); }
+.atlas-theme.mba-marketing-page .enq__head h2 { color: var(--ivory); font: 600 clamp(1.5rem, 1.35rem + .6vw, 1.875rem)/1.15 var(--display); letter-spacing: -0.02em; }
+.atlas-theme.mba-marketing-page .enq__head p { margin-top: .35rem; font-size: .9375rem; font-weight: 600; color: var(--yellow); }
+.atlas-theme.mba-marketing-page .enq__body { padding: 1.25rem 1.5rem 1.5rem; }
+.atlas-theme.mba-marketing-page .secure { margin-top: .9rem; display: flex; align-items: center; justify-content: center; gap: .4rem; font-size: .8125rem; color: var(--muted); }
+.atlas-theme.mba-marketing-page .secure svg { width: 1rem; height: 1rem; }
+.atlas-theme.mba-marketing-page .done { text-align: left; }
+.atlas-theme.mba-marketing-page .done__icon { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; border: var(--line); border-radius: 50%; background: var(--p-biz); box-shadow: var(--hard-sm); }
+.atlas-theme.mba-marketing-page .done__icon svg { width: 1.5rem; height: 1.5rem; stroke-width: 3; }
+.atlas-theme.mba-marketing-page .done h2 { margin-top: 1rem; }
+.atlas-theme.mba-marketing-page .done p { margin-top: .5rem; color: var(--charcoal); }
+.atlas-theme.mba-marketing-page .reveal-in { animation: mba-rin .45s var(--ease); }
+@keyframes mba-rin { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---- University strip ---------------------------------------------------- */
+.atlas-theme.mba-marketing-page .unis { border-bottom: var(--line); background: var(--paper); padding-block: 1.25rem; overflow: hidden; }
+.atlas-theme.mba-marketing-page .unis .wrap { display: flex; align-items: center; gap: 1.25rem; }
+.atlas-theme.mba-marketing-page .unis h2 { flex: none; font: 600 .8125rem var(--body); color: var(--muted); max-width: 8.5rem; line-height: 1.3; display: none; }
+@media (min-width: 900px) { .atlas-theme.mba-marketing-page .unis h2 { display: block; } }
+.atlas-theme.mba-marketing-page .marquee { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.atlas-theme.mba-marketing-page .marquee__track { display: flex; gap: .6rem; width: max-content; animation: mba-slide 48s linear infinite; }
+.atlas-theme.mba-marketing-page .marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes mba-slide { to { transform: translateX(-50%); } }
+.atlas-theme.mba-marketing-page .wordmark { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem; border: var(--line-soft); border-radius: var(--r-sm); background: var(--ivory); font: 700 .9375rem var(--display); color: var(--navy); white-space: nowrap; letter-spacing: -0.01em; }
+.atlas-theme.mba-marketing-page .wordmark i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--yellow-2); }
+
+/* ---- Shortlist cards ------------------------------------------------------ */
+.atlas-theme.mba-marketing-page .mba-picks { margin-top: 2rem; display: grid; gap: 1.5rem; }
+@media (min-width: 720px) { .atlas-theme.mba-marketing-page .mba-picks { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .atlas-theme.mba-marketing-page .mba-picks { grid-template-columns: repeat(3, 1fr); } }
+.atlas-theme.mba-marketing-page .mba-pick { display: flex; flex-direction: column; overflow: hidden; background: var(--pc, var(--paper)); box-shadow: var(--hard); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.atlas-theme.mba-marketing-page .mba-pick:hover { transform: translate(-2px, -2px); box-shadow: var(--hard-lg); }
+.atlas-theme.mba-marketing-page .mba-pick__top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; border-bottom: var(--line); background: rgb(255 255 255 / .6); }
+.atlas-theme.mba-marketing-page .mba-pick__top .chip { font-size: .6875rem; padding: .1rem .55rem; border-width: 1.5px; }
+.atlas-theme.mba-marketing-page .mba-pick__top .chip--ink { background: var(--navy); color: var(--ivory); }
+.atlas-theme.mba-marketing-page .mba-pick__body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+.atlas-theme.mba-marketing-page .mba-mono[data-l='5'] { font-size: .8125rem; }
+.atlas-theme.mba-marketing-page .mba-mono { display: inline-flex; align-items: center; justify-content: center; min-width: 3rem; padding: 0 .4rem; flex: none; width: auto; height: 3rem; border: var(--line); border-radius: .75rem; background: var(--paper); font: 800 1rem var(--display); color: var(--navy); letter-spacing: -0.03em; }
+.atlas-theme.mba-marketing-page .mba-pick__head { display: flex; gap: .85rem; align-items: center; }
+.atlas-theme.mba-marketing-page .mba-pick h3 { font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+.atlas-theme.mba-marketing-page .mba-pick .prog-name { font-size: .875rem; color: var(--charcoal); margin-top: .15rem; }
+.atlas-theme.mba-marketing-page .mba-fee { margin-top: 1.1rem; padding: .85rem 1rem; border: var(--line); border-radius: var(--r); background: var(--paper); display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; }
+.atlas-theme.mba-marketing-page .mba-fee small { display: block; font-size: .75rem; color: var(--muted); }
+.atlas-theme.mba-marketing-page .mba-fee b { font: 800 1.625rem/1 var(--display); color: var(--navy); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.atlas-theme.mba-marketing-page .mba-fee .emi { text-align: right; font-size: .8125rem; color: var(--charcoal); line-height: 1.3; }
+.atlas-theme.mba-marketing-page .mba-fee .emi strong { display: block; font: 800 1rem var(--display); color: var(--navy); }
+.atlas-theme.mba-marketing-page .mba-facts { margin-top: .75rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+.atlas-theme.mba-marketing-page .mba-facts div { border: 1.5px solid var(--navy); border-radius: var(--r-sm); padding: .45rem .55rem; background: rgb(255 255 255 / .7); }
+.atlas-theme.mba-marketing-page .mba-facts dt { font-size: .6875rem; color: var(--muted); }
+.atlas-theme.mba-marketing-page .mba-facts dd { font-size: .8125rem; line-height: 1.25; font-weight: 700; color: var(--navy); }
+.atlas-theme.mba-marketing-page .mba-pick__why { margin-top: .9rem; font-size: .9rem; color: var(--charcoal); flex: 1; }
+.atlas-theme.mba-marketing-page .mba-pick__cta { margin-top: 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+.atlas-theme.mba-marketing-page .mba-pick__cta .btn { padding: 0 1rem; }
+
+/* ---- Route finder (quiz) -------------------------------------------------- */
+.atlas-theme.mba-marketing-page .mba-finder .mba-shell { display: grid; gap: 2rem; padding: clamp(1.25rem, .8rem + 3vw, 3rem); background: var(--p-unsure); border: var(--line); border-radius: var(--r-xl); }
+@media (min-width: 1024px) { .atlas-theme.mba-marketing-page .mba-finder .mba-shell { grid-template-columns: .85fr 1.15fr; gap: 3rem; align-items: start; } }
+.atlas-theme.mba-marketing-page .mba-finder h2 { margin-top: .75rem; font-size: clamp(1.875rem, 1.4rem + 2vw, 2.875rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; }
+.atlas-theme.mba-marketing-page .mba-finder .lead-p { margin-top: 1rem; font-size: var(--fs-lead); }
+.atlas-theme.mba-marketing-page .mba-finder .note { margin-top: 1.5rem; display: flex; gap: .6rem; align-items: center; font-weight: 700; color: var(--navy); font-size: .9375rem; }
+.atlas-theme.mba-marketing-page .mba-quiz { overflow: hidden; box-shadow: var(--hard-lg); }
+.atlas-theme.mba-marketing-page .mba-quiz__bar { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1.25rem; background: var(--navy); color: var(--ivory); font-size: .8125rem; font-weight: 700; }
+.atlas-theme.mba-marketing-page .mba-quiz__bar span:last-child { background: var(--yellow); color: var(--navy); border-radius: 999px; padding: .05rem .6rem; border: 2px solid var(--ivory); }
+.atlas-theme.mba-marketing-page .mba-quiz__body { padding: 1.25rem; }
+@media (min-width: 640px) { .atlas-theme.mba-marketing-page .mba-quiz__body { padding: 1.5rem; } }
+.atlas-theme.mba-marketing-page .mba-qprog { height: .7rem; border: var(--line); border-radius: 999px; background: var(--ivory); overflow: hidden; }
+.atlas-theme.mba-marketing-page .mba-qprog i { display: block; height: 100%; background: var(--yellow); border-right: 2px solid var(--navy); transition: width .5s var(--ease); }
+.atlas-theme.mba-marketing-page .mba-quiz h3 { margin-top: 1.25rem; font-size: var(--fs-h3); }
+.atlas-theme.mba-marketing-page .mba-opts { margin-top: 1rem; display: grid; gap: .55rem; }
+@media (min-width: 560px) { .atlas-theme.mba-marketing-page .mba-opts { grid-template-columns: 1fr 1fr; } }
+.atlas-theme.mba-marketing-page .mba-opt { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 3.25rem; padding: .6rem .9rem; border: var(--line); border-radius: var(--r-sm); background: var(--paper); text-align: left; font-size: .9375rem; font-weight: 600; color: var(--navy); transition: background-color .2s, transform .15s var(--ease), box-shadow .15s var(--ease); }
+.atlas-theme.mba-marketing-page .mba-opt:hover { background: var(--ivory); box-shadow: var(--hard-sm); transform: translate(-1px, -1px); }
+.atlas-theme.mba-marketing-page .mba-opt .radio { width: 1.125rem; height: 1.125rem; flex: none; border: var(--line); border-radius: 50%; background: var(--paper); }
+.atlas-theme.mba-marketing-page .mba-opt[aria-checked="true"] { background: var(--p-biz); }
+.atlas-theme.mba-marketing-page .mba-result h3 { margin-top: 0; }
+.atlas-theme.mba-marketing-page .mba-result__list { margin-top: 1rem; display: grid; gap: .6rem; }
+.atlas-theme.mba-marketing-page .mba-rcard { display: grid; grid-template-columns: auto 1fr auto; gap: .8rem; align-items: center; padding: .75rem .9rem; border: var(--line); border-radius: var(--r); background: var(--paper); }
+.atlas-theme.mba-marketing-page .mba-rcard:first-child { background: var(--p-pro); box-shadow: var(--hard-sm); }
+.atlas-theme.mba-marketing-page .mba-rcard .mba-mono { min-width: 2.5rem; height: 2.5rem; font-size: .875rem; }
+.atlas-theme.mba-marketing-page .mba-rcard b { display: block; font: 800 1rem/1.2 var(--display); color: var(--navy); }
+.atlas-theme.mba-marketing-page .mba-rcard span { font-size: .8125rem; color: var(--muted); }
+.atlas-theme.mba-marketing-page .mba-rcard .rfee { text-align: right; font: 800 1.0625rem var(--display); color: var(--navy); white-space: nowrap; }
+.atlas-theme.mba-marketing-page .mba-rnotes { margin-top: 1rem; display: grid; gap: .5rem; }
+.atlas-theme.mba-marketing-page .mba-rnotes li { display: flex; gap: .55rem; align-items: flex-start; padding: .65rem .8rem; border: 1.5px dashed rgb(20 43 74 / .4); border-radius: var(--r-sm); background: var(--ivory); font-size: .875rem; color: var(--charcoal); line-height: 1.45; }
+.atlas-theme.mba-marketing-page .mba-rnotes svg { width: 1rem; height: 1rem; margin-top: .15rem; color: var(--yellow-2); }
+.atlas-theme.mba-marketing-page .mba-result .actions { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.atlas-theme.mba-marketing-page .mba-result .redo { font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: var(--muted); background: none; border: 0; cursor: pointer; }
+.atlas-theme.mba-marketing-page .mba-back { margin-top: .9rem; font-size: .875rem; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; cursor: pointer; }
+
+/* ---- Outcomes -------------------------------------------------------------- */
+.atlas-theme.mba-marketing-page .outcomes { background: var(--p-grad); border-block: var(--line); }
+.atlas-theme.mba-marketing-page .out-grid { margin-top: 2.5rem; display: grid; gap: 1.25rem; }
+@media (min-width: 960px) { .atlas-theme.mba-marketing-page .out-grid { grid-template-columns: 1fr 1fr; } }
+.atlas-theme.mba-marketing-page .out-card { padding: clamp(1.25rem, 1rem + 1.2vw, 2rem); }
+.atlas-theme.mba-marketing-page .out-card h3 { font-size: var(--fs-h3); }
+.atlas-theme.mba-marketing-page .mba-sal { margin-top: 1.25rem; display: grid; gap: .9rem; }
+.atlas-theme.mba-marketing-page .mba-sal li { display: grid; grid-template-columns: 6.5rem 1fr auto; gap: .75rem; align-items: center; font-size: .875rem; }
+.atlas-theme.mba-marketing-page .mba-sal .yrs { font-weight: 700; color: var(--navy); }
+.atlas-theme.mba-marketing-page .mba-sal .bar { height: 1.5rem; border: var(--line); border-radius: 4px; background: var(--ivory); overflow: hidden; }
+.atlas-theme.mba-marketing-page .mba-sal .bar i { display: block; height: 100%; background: var(--yellow); border-right: 2px solid var(--navy); width: 0; transition: width 1s var(--ease); }
+.atlas-theme.mba-marketing-page .mba-sal b { font: 800 1.125rem var(--display); color: var(--navy); white-space: nowrap; }
+.atlas-theme.mba-marketing-page .src { margin-top: 1rem; font-size: .75rem; color: var(--muted); }
+.atlas-theme.mba-marketing-page .mba-roles { margin-top: 1.25rem; display: grid; gap: .6rem; }
+@media (min-width: 560px) { .atlas-theme.mba-marketing-page .mba-roles { grid-template-columns: 1fr 1fr; } }
+.atlas-theme.mba-marketing-page .mba-role { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem; border: 1.5px solid var(--navy); border-radius: var(--r); background: var(--ivory); }
+.atlas-theme.mba-marketing-page .mba-role .ri { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; flex: none; border: var(--line); border-radius: .6rem; background: var(--c, var(--paper)); }
+.atlas-theme.mba-marketing-page .mba-role .ri svg { width: 1.1rem; height: 1.1rem; }
+.atlas-theme.mba-marketing-page .mba-role b { display: block; font: 700 .9375rem/1.2 var(--display); color: var(--navy); }
+.atlas-theme.mba-marketing-page .mba-role span { font-size: .8125rem; color: var(--muted); line-height: 1.35; display: block; margin-top: .15rem; }
+.atlas-theme.mba-marketing-page .mba-sems { margin-top: 1.25rem; display: grid; gap: .6rem; grid-template-columns: 1fr 1fr; }
+@media (min-width: 960px) { .atlas-theme.mba-marketing-page .out-card--wide { grid-column: 1 / -1; } .atlas-theme.mba-marketing-page .mba-sems { grid-template-columns: repeat(4, 1fr); } }
+.atlas-theme.mba-marketing-page .mba-sem { padding: .9rem; border: 1.5px solid var(--navy); border-radius: var(--r); background: var(--ivory); }
+.atlas-theme.mba-marketing-page .mba-sem small { font-size: .6875rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.atlas-theme.mba-marketing-page .mba-sem b { display: block; font: 800 1rem var(--display); color: var(--navy); margin-top: .1rem; }
+.atlas-theme.mba-marketing-page .mba-sem p { margin-top: .4rem; font-size: .8125rem; color: var(--charcoal); line-height: 1.45; }
+.atlas-theme.mba-marketing-page .mba-sem:nth-child(4) { background: var(--p-pro); }
+
+/* ---- Final CTA (two-column variant, with rose decoration) ---------------- */
+.atlas-theme.mba-marketing-page .final { position: relative; background: var(--yellow); border-block: var(--line); overflow: hidden; padding: 0; }
+.atlas-theme.mba-marketing-page .final .wrap { position: relative; display: grid; gap: 2rem; padding-block: clamp(3rem, 2.2rem + 3vw, 4.5rem); }
+@media (min-width: 960px) { .atlas-theme.mba-marketing-page .final .wrap { grid-template-columns: 1.4fr auto; align-items: center; gap: 3rem; } }
+.atlas-theme.mba-marketing-page .final h2 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem); line-height: .95; font-weight: 800; letter-spacing: -0.05em; }
+.atlas-theme.mba-marketing-page .final p { margin-top: 1rem; font-size: var(--fs-lead); color: var(--navy); max-width: 34rem; }
+.atlas-theme.mba-marketing-page .final .rose { position: absolute; right: -7rem; top: 50%; translate: 0 -50%; width: 30rem; height: 30rem; opacity: .14; pointer-events: none; }
+.atlas-theme.mba-marketing-page .final__cta { display: flex; flex-wrap: wrap; gap: .75rem; position: relative; z-index: 1; }
+@media (min-width: 960px) { .atlas-theme.mba-marketing-page .final__cta { justify-content: flex-end; } }
+
+/* ---- Sticky mobile bar + floating WhatsApp -------------------------------- */
+.atlas-theme.mba-marketing-page .mbar a, .atlas-theme.mba-marketing-page .mbar button { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 3rem; border: var(--line); border-radius: .75rem; background: var(--paper); font-weight: 700; font-size: .875rem; color: var(--navy); white-space: nowrap; }
+.atlas-theme.mba-marketing-page .mbar .ic { width: 3rem; flex: none; }
+.atlas-theme.mba-marketing-page .mbar .ic.wa { background: #d9f7e3; }
+.atlas-theme.mba-marketing-page .mbar .go { flex: 1; background: var(--yellow); box-shadow: var(--hard-sm); }
+.atlas-theme.mba-marketing-page .wa-float { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 34; display: none; align-items: center; gap: .6rem; }
+@media (min-width: 768px) { .atlas-theme.mba-marketing-page .wa-float { display: flex; } }
+.atlas-theme.mba-marketing-page .wa-float a { display: inline-flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border: var(--line); border-radius: 50%; background: #d9f7e3; color: var(--navy); box-shadow: var(--hard-sm); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.atlas-theme.mba-marketing-page .wa-float a:hover { transform: translate(-2px, -2px); box-shadow: var(--hard); }
+.atlas-theme.mba-marketing-page .wa-float a svg { width: 1.6rem; height: 1.6rem; }
+.atlas-theme.mba-marketing-page .wa-float span { border: var(--line); border-radius: 999px; background: var(--paper); padding: .35rem .85rem; font-size: .8125rem; font-weight: 700; color: var(--navy); box-shadow: var(--hard-sm); opacity: 0; translate: 8px 0; transition: opacity .3s, translate .3s var(--ease); pointer-events: none; }
+.atlas-theme.mba-marketing-page .wa-float:hover span { opacity: 1; translate: 0 0; }
+
+/* ---- Campaign footer (slim: logo, address, legal links — no nav columns) - */
+.atlas-theme.mba-marketing-page .mba-footer { background: var(--navy); color: var(--on-navy); font-size: .875rem; }
+.atlas-theme.mba-marketing-page .mba-footer .top { display: grid; gap: 1.75rem; padding-block: 2.5rem; }
+@media (min-width: 900px) { .atlas-theme.mba-marketing-page .mba-footer .top { grid-template-columns: auto 1fr auto; align-items: center; gap: 2.5rem; } }
+.atlas-theme.mba-marketing-page .mba-footer .logo { padding: .5rem .75rem; background: var(--paper); border: 2px solid var(--ivory); border-radius: var(--r); box-shadow: 4px 4px 0 var(--yellow); width: fit-content; display: inline-flex; }
+.atlas-theme.mba-marketing-page .mba-footer .logo img { height: 2.5rem; }
+.atlas-theme.mba-marketing-page .mba-footer address { font-style: normal; display: grid; gap: .35rem; }
+.atlas-theme.mba-marketing-page .mba-footer address a { color: var(--ivory); font-weight: 600; }
+.atlas-theme.mba-marketing-page .mba-footer .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.atlas-theme.mba-marketing-page .mba-footer .links a:hover { color: var(--ivory); }
+.atlas-theme.mba-marketing-page .mba-legal { border-top: 2px solid var(--yellow); padding-block: 1.25rem; display: grid; gap: .5rem; font-size: .75rem; }
+@media (min-width: 900px) { .atlas-theme.mba-marketing-page .mba-legal { grid-template-columns: auto 1fr; gap: 2rem; } .atlas-theme.mba-marketing-page .mba-legal p:last-child { text-align: right; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-theme.mba-marketing-page *, .atlas-theme.mba-marketing-page *::before, .atlas-theme.mba-marketing-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,49 @@
+"use client";
+
+import { useMemo } from "react";
+import AtlasIcons from "@/components/atlas/AtlasIcons";
+import "./mba-marketing-theme.css";
+import Header from "./Header";
+import Hero from "./Hero";
+import UniMarquee from "./UniMarquee";
+import Picks from "./Picks";
+import Finder from "./Finder";
+import Explorer from "./Explorer";
+import MidCta from "./MidCta";
+import WhyUs from "./WhyUs";
+import Outcomes from "./Outcomes";
+import Faq, { type FaqItem } from "./Faq";
+import FinalCta from "./FinalCta";
+import Footer from "./Footer";
+import MobileBar from "./MobileBar";
+import { buildUniverse, type CourseCardItem } from "./mbaMarketingLogic";
+
+export interface MbaMarketingClientProps {
+  courseItems: CourseCardItem[];
+  faqs: FaqItem[];
+}
+
+export default function MbaMarketingClient({ courseItems, faqs }: MbaMarketingClientProps) {
+  const universe = useMemo(() => buildUniverse(courseItems), [courseItems]);
+
+  return (
+    <div className="atlas-theme mba-marketing-page">
+      <AtlasIcons />
+      <Header />
+      <main id="top">
+        <Hero />
+        <UniMarquee />
+        <Picks />
+        <Finder universe={universe} />
+        <Explorer universe={universe} />
+        <MidCta />
+        <WhyUs />
+        <Outcomes />
+        <Faq faqs={faqs} />
+        <FinalCta />
+      </main>
+      <Footer />
+      <MobileBar />
+    </div>
+  );
+}
