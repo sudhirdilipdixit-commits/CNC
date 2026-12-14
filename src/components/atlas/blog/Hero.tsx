@@ -1,33 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { PERSONAS, pickPathPosts, type BlogPost } from "./blogLogic";
 
-const POPULAR_SEARCHES = ["accreditation", "working professionals", "employers"];
-
 export interface HeroProps {
   posts: BlogPost[];
-  query: string;
-  onQueryChange: (q: string) => void;
-  onPopularSearch: (q: string) => void;
 }
 
-export default function Hero({ posts, query, onQueryChange, onPopularSearch }: HeroProps) {
+export default function Hero({ posts }: HeroProps) {
   const [activePersona, setActivePersona] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      const tag = (document.activeElement?.tagName ?? "").toLowerCase();
-      if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") {
-        e.preventDefault();
-        inputRef.current?.focus();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
 
   const persona = PERSONAS.find((p) => p.key === activePersona);
   const routePosts = persona ? pickPathPosts(persona, posts) : [];
@@ -54,48 +36,6 @@ export default function Hero({ posts, query, onQueryChange, onPopularSearch }: H
             Plain-English guides to Online, Distance and Executive MBAs: what they cost, who they
             suit, and the questions worth asking before you enrol.
           </p>
-
-          <form className="bl-search" role="search" onSubmit={(e) => e.preventDefault()}>
-            <label htmlFor="q">Search the blog</label>
-            <div className="bl-search__box">
-              <svg className="ico"><use href="#i-search" /></svg>
-              <input
-                id="q"
-                ref={inputRef}
-                type="search"
-                placeholder="Try “accreditation” or “working professionals”"
-                autoComplete="off"
-                aria-describedby="result-status"
-                value={query}
-                onChange={(e) => onQueryChange(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") onQueryChange("");
-                }}
-              />
-              {query && (
-                <button
-                  type="button"
-                  className="bl-search__clear"
-                  aria-label="Clear search"
-                  onClick={() => {
-                    onQueryChange("");
-                    inputRef.current?.focus();
-                  }}
-                >
-                  <svg className="ico"><use href="#i-x" /></svg>
-                </button>
-              )}
-              <kbd aria-hidden="true">/</kbd>
-            </div>
-          </form>
-          <div className="bl-popular">
-            <span>Popular:</span>
-            {POPULAR_SEARCHES.map((term) => (
-              <button key={term} type="button" onClick={() => onPopularSearch(term)}>
-                {term.charAt(0).toUpperCase() + term.slice(1)}
-              </button>
-            ))}
-          </div>
         </div>
 
         <aside className="paths" aria-labelledby="paths-title">

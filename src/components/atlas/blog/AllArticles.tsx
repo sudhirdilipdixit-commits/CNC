@@ -6,10 +6,14 @@ import LeadCTAButton from "@/components/forms/LeadCTAButton";
 import PostCard from "./PostCard";
 import type { BlogPost, SortKey, Topic } from "./blogLogic";
 
+const POPULAR_SEARCHES = ["accreditation", "working professionals", "employers"];
+
 export interface AllArticlesProps {
   topics: Topic[];
   activeTopic: string | null;
   query: string;
+  onQueryChange: (q: string) => void;
+  onPopularSearch: (q: string) => void;
   sort: SortKey;
   visiblePosts: BlogPost[];
   matchedCount: number;
@@ -40,6 +44,8 @@ export default function AllArticles({
   topics,
   activeTopic,
   query,
+  onQueryChange,
+  onPopularSearch,
   sort,
   visiblePosts,
   matchedCount,
@@ -55,6 +61,7 @@ export default function AllArticles({
   const cols = useColumns();
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [stuck, setStuck] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -64,6 +71,18 @@ export default function AllArticles({
     });
     io.observe(sentinel);
     return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      const tag = (document.activeElement?.tagName ?? "").toLowerCase();
+      if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const topicByKey = new Map(topics.map((t) => [t.key, t]));
@@ -99,6 +118,48 @@ export default function AllArticles({
     <section className="bl-all" id="articles" aria-labelledby="all-title">
       <div className="wrap">
         <h2 className="bl-label" id="all-title">All articles</h2>
+
+        <form className="bl-search" role="search" onSubmit={(e) => e.preventDefault()}>
+          <label htmlFor="q">Search the blog</label>
+          <div className="bl-search__box">
+            <svg className="ico"><use href="#i-search" /></svg>
+            <input
+              id="q"
+              ref={inputRef}
+              type="search"
+              placeholder="Try “accreditation” or “working professionals”"
+              autoComplete="off"
+              aria-describedby="result-status"
+              value={query}
+              onChange={(e) => onQueryChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") onQueryChange("");
+              }}
+            />
+            {query && (
+              <button
+                type="button"
+                className="bl-search__clear"
+                aria-label="Clear search"
+                onClick={() => {
+                  onQueryChange("");
+                  inputRef.current?.focus();
+                }}
+              >
+                <svg className="ico"><use href="#i-x" /></svg>
+              </button>
+            )}
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+        </form>
+        <div className="bl-popular">
+          <span>Popular:</span>
+          {POPULAR_SEARCHES.map((term) => (
+            <button key={term} type="button" onClick={() => onPopularSearch(term)}>
+              {term.charAt(0).toUpperCase() + term.slice(1)}
+            </button>
+          ))}
+        </div>
 
         <div ref={sentinelRef} style={{ height: 1 }} />
         <div className={`toolbar${stuck ? " stuck" : ""}`}>

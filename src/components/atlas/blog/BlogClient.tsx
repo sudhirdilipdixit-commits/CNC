@@ -50,13 +50,6 @@ export default function BlogClient({ posts }: BlogClientProps) {
   function handlePopularSearch(term: string) {
     setQuery(term);
     setActiveTopic(null);
-    scrollToArticles();
-  }
-
-  function handleQueryChange(next: string) {
-    const wasEmpty = query.trim() === "";
-    setQuery(next);
-    if (wasEmpty && next.trim() !== "") scrollToArticles();
   }
 
   function handleReset() {
@@ -67,16 +60,13 @@ export default function BlogClient({ posts }: BlogClientProps) {
   return (
     <div className="atlas-theme blog-page">
       <main id="atlas-main">
-        <Hero
-          posts={posts}
-          query={query}
-          onQueryChange={handleQueryChange}
-          onPopularSearch={handlePopularSearch}
-        />
+        <Hero posts={posts} />
         <AllArticles
           topics={topics}
           activeTopic={activeTopic}
           query={query}
+          onQueryChange={setQuery}
+          onPopularSearch={handlePopularSearch}
           sort={sort}
           visiblePosts={visiblePosts}
           matchedCount={sorted.length}
