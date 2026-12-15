@@ -74,7 +74,7 @@
   linear-gradient(to right, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem,
   linear-gradient(to bottom, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem, var(--ivory); overflow: hidden; }
 .atlas-theme.mba-marketing-page .hero .wrap { display: grid; gap: 2rem; padding-block: 2rem 3rem; position: relative; z-index: 1; grid-template-areas: "intro" "form" "details"; }
-.atlas-theme.mba-marketing-page .hero__intro { grid-area: intro; } .atlas-theme.mba-marketing-page .hero__details { grid-area: details; } .atlas-theme.mba-marketing-page .hero .lead { grid-area: form; }
+.atlas-theme.mba-marketing-page .hero__intro { grid-area: intro; } .atlas-theme.mba-marketing-page .hero__details { grid-area: details; } .atlas-theme.mba-marketing-page .hero .lead { grid-area: form; width: 100%; max-height: none; margin: 0; }
 .atlas-theme.mba-marketing-page .hero__details > :first-child { margin-top: 0; }
 @media (min-width: 1024px) { .atlas-theme.mba-marketing-page .hero .wrap { grid-template-columns: 1.08fr .92fr; grid-template-areas: "intro form" "details form"; align-items: start; column-gap: 3.5rem; row-gap: 0; padding-block: 3rem 3.75rem; } .atlas-theme.mba-marketing-page .hero__details { margin-top: 1.5rem; } }
 .atlas-theme.mba-marketing-page .crumbs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .8125rem; color: var(--muted); }

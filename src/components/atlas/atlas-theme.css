@@ -1916,6 +1916,9 @@
 }
 .atlas-theme.east-zone-page .hero .lead {
   grid-area: form;
+  width: 100%;
+  max-height: none;
+  margin: 0;
 }
 .atlas-theme.east-zone-page .hero__details > :first-child {
   margin-top: 0;
