@@ -123,6 +123,7 @@ export default defineType({
       description:
         "ON (default) = full site navigation. OFF = stripped header with logo + phone + CTA only.",
       initialValue: true,
+      hidden: hiddenForCoursePage,
     }),
 
     // ── Scrolling Notification ─────────────────────────────────────────
@@ -943,6 +944,7 @@ export default defineType({
       title: "Show Footer",
       type: "boolean",
       initialValue: false,
+      hidden: hiddenForCoursePage,
     }),
 
     // ── SEO ──────────────────────────────────────────────────────────

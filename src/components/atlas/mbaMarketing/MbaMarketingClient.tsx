@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState, useCallback } from "react";
 import AtlasIcons from "@/components/atlas/AtlasIcons";
 import "./mba-marketing-theme.css";
-import Header from "./Header";
+import Header from "@/components/layout/Header";
+import LeadModal from "@/components/forms/LeadModal";
 import Hero from "./Hero";
 import UniMarquee from "./UniMarquee";
 import Picks from "./Picks";
@@ -25,11 +26,14 @@ export interface MbaMarketingClientProps {
 
 export default function MbaMarketingClient({ courseItems, faqs }: MbaMarketingClientProps) {
   const universe = useMemo(() => buildUniverse(courseItems), [courseItems]);
+  const [headerModalOpen, setHeaderModalOpen] = useState(false);
+  const openHeaderLeadForm = useCallback(() => setHeaderModalOpen(true), []);
 
   return (
     <div className="atlas-theme mba-marketing-page">
       <AtlasIcons />
-      <Header />
+      <Header onOpenLeadForm={openHeaderLeadForm} />
+      <LeadModal open={headerModalOpen} onClose={() => setHeaderModalOpen(false)} source="mba-marketing-header" />
       <main id="top">
         <Hero />
         <UniMarquee />
