@@ -120,7 +120,8 @@ export function pastelFor(index: number): string {
 // Sanity's Course Card fields don't include a hand-written marketing blurb,
 // so generate a short generic one from the data that does exist.
 export function genericWhy(u: UniEntry): string {
-  return `A ${u.mode.toLowerCase()} ${u.programme} in Marketing at ${feeShort(u.fee)} total fee, open to ${u.eligibility.toLowerCase()}.`;
+  const eligibility = u.eligibility.toLowerCase().replace(/^open (to|for)\s+/, "");
+  return `A ${u.mode.toLowerCase()} ${u.programme} in Marketing at ${feeShort(u.fee)} total fee, open to ${eligibility}.`;
 }
 
 // The shortlist shows every Course Card added on this page in Sanity —

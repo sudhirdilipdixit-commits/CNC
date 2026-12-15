@@ -58,14 +58,10 @@ export default function Picks({ universe }: { universe: UniEntry[] }) {
                     <strong>&asymp; {perMonth(p.fee)}/mo</strong>over 24 months
                   </div>
                 </div>
-                <dl className="mba-facts">
+                <dl className="mba-facts mba-facts--2col">
                   <div>
                     <dt>Duration</dt>
                     <dd>{p.duration}</dd>
-                  </div>
-                  <div>
-                    <dt>Eligibility</dt>
-                    <dd>{p.eligibility}</dd>
                   </div>
                   <div>
                     <dt>Approval</dt>
