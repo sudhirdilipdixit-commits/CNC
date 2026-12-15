@@ -123,10 +123,10 @@ export function genericWhy(u: UniEntry): string {
   return `A ${u.mode.toLowerCase()} ${u.programme} in Marketing at ${feeShort(u.fee)} total fee, open to ${u.eligibility.toLowerCase()}.`;
 }
 
-// The shortlist shows exactly the Course Cards marked "Featured" in Sanity —
-// nothing hardcoded, and no fallback list if none are marked.
+// The shortlist shows every Course Card added on this page in Sanity —
+// nothing hardcoded, no featured/fallback filtering.
 export function buildPicks(universe: UniEntry[]): UniEntry[] {
-  return universe.filter((u) => u.isFeatured);
+  return universe;
 }
 
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
