@@ -7,6 +7,11 @@
    collision). Ported 1:1 from the approved V2 campaign-page mockup.
    ====================================================================== */
 
+/* The shared --fs-hero default is sized for a full-width hero; this page's
+   hero shares its row with a sticky "Enquire Now" card (like East Zone's),
+   so the headline needs a smaller clamp or it overflows that column. */
+.atlas-theme.mba-marketing-page { --fs-hero: clamp(2.375rem, 1.6rem + 2.9vw, 4rem); }
+
 .atlas-theme.mba-marketing-page .ico { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .atlas-theme.mba-marketing-page .flag { display: inline-flex; align-items: center; gap: .3rem; vertical-align: middle; border: 1px dashed rgb(138 90 0 / .55); background: var(--flag-bg, #fff6dc); color: var(--flag, #8a5a00); border-radius: 4px; padding: .1rem .35rem; font: 500 .6875rem/1.2 var(--body); white-space: nowrap; }
 .atlas-theme.mba-marketing-page .flag::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: rgb(138 90 0 / .7); }
@@ -74,9 +79,9 @@
   linear-gradient(to right, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem,
   linear-gradient(to bottom, rgb(20 43 74 / .06) 1px, transparent 1px) 0 0 / 2.25rem 2.25rem, var(--ivory); overflow: hidden; }
 .atlas-theme.mba-marketing-page .hero .wrap { display: grid; gap: 2rem; padding-block: 2rem 3rem; position: relative; z-index: 1; grid-template-areas: "intro" "form" "details"; }
-.atlas-theme.mba-marketing-page .hero__intro { grid-area: intro; } .atlas-theme.mba-marketing-page .hero__details { grid-area: details; } .atlas-theme.mba-marketing-page .hero .lead { grid-area: form; width: 100%; max-height: none; margin: 0; }
+.atlas-theme.mba-marketing-page .hero__intro { grid-area: intro; } .atlas-theme.mba-marketing-page .hero__details { grid-area: details; } .atlas-theme.mba-marketing-page .hero .lead { grid-area: form; width: 100%; min-width: 0; max-height: none; margin: 0; }
 .atlas-theme.mba-marketing-page .hero__details > :first-child { margin-top: 0; }
-@media (min-width: 1024px) { .atlas-theme.mba-marketing-page .hero .wrap { grid-template-columns: 1.08fr .92fr; grid-template-areas: "intro form" "details form"; align-items: start; column-gap: 3.5rem; row-gap: 0; padding-block: 3rem 3.75rem; } .atlas-theme.mba-marketing-page .hero__details { margin-top: 1.5rem; } }
+@media (min-width: 1024px) { .atlas-theme.mba-marketing-page .hero .wrap { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); grid-template-areas: "intro form" "details form"; align-items: start; column-gap: 3.5rem; row-gap: 0; padding-block: 3rem 3.75rem; } .atlas-theme.mba-marketing-page .hero__details { margin-top: 1.5rem; } }
 .atlas-theme.mba-marketing-page .crumbs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .8125rem; color: var(--muted); }
 .atlas-theme.mba-marketing-page .crumbs b { color: var(--navy); }
 .atlas-theme.mba-marketing-page .hero h1 { margin-top: 1rem; font-size: var(--fs-hero); line-height: .96; font-weight: 800; letter-spacing: -0.045em; }

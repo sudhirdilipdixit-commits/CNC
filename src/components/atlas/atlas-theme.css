@@ -1917,6 +1917,7 @@
 .atlas-theme.east-zone-page .hero .lead {
   grid-area: form;
   width: 100%;
+  min-width: 0;
   max-height: none;
   margin: 0;
 }
@@ -1925,7 +1926,7 @@
 }
 @media (min-width: 1024px) {
   .atlas-theme.east-zone-page .hero .wrap {
-    grid-template-columns: 1.08fr 0.92fr;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     grid-template-areas: "intro form" "details form";
     align-items: start;
     column-gap: 3.5rem;
