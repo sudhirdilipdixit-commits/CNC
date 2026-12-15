@@ -1,8 +1,10 @@
 import LeadCTAButton from "@/components/forms/LeadCTAButton";
-import { PICKS, WA_LINK } from "./mbaMarketingData";
-import { inr, perMonth } from "./mbaMarketingLogic";
+import { WA_LINK } from "./mbaMarketingData";
+import { buildPicks, genericWhy, inr, pastelFor, perMonth, type UniEntry } from "./mbaMarketingLogic";
 
-export default function Picks() {
+export default function Picks({ universe }: { universe: UniEntry[] }) {
+  const picks = buildPicks(universe);
+
   return (
     <section className="section" id="picks" aria-labelledby="picks-h">
       <div className="wrap">
@@ -12,7 +14,7 @@ export default function Picks() {
               <i />
               Counsellors&apos; shortlist
             </span>
-            <h2 id="picks-h">Six universities students ask us about most.</h2>
+            <h2 id="picks-h">Universities students ask us about most.</h2>
             <p>
               Well-known names across budgets. Fees are total programme fees; monthly figures spread the fee over 24
               months to help you compare.
@@ -26,13 +28,13 @@ export default function Picks() {
           </a>
         </div>
         <ul className="mba-picks">
-          {PICKS.map((p) => (
-            <li className="card mba-pick" key={p.abbr} style={{ "--pc": p.pastelVar } as React.CSSProperties}>
+          {picks.map((p, i) => (
+            <li className="card mba-pick" key={p.id} style={{ "--pc": pastelFor(i) } as React.CSSProperties}>
               <div className="mba-pick__top">
                 <span className="chip">
                   {p.mode} {p.programme}
                 </span>
-                <span className="chip chip--ink">{p.tag}</span>
+                {p.badge && <span className="chip chip--ink">{p.badge}</span>}
               </div>
               <div className="mba-pick__body">
                 <div className="mba-pick__head">
@@ -58,18 +60,18 @@ export default function Picks() {
                 <dl className="mba-facts">
                   <div>
                     <dt>Duration</dt>
-                    <dd>2 years</dd>
+                    <dd>{p.duration}</dd>
                   </div>
                   <div>
                     <dt>Eligibility</dt>
-                    <dd>Grad, 50%</dd>
+                    <dd>{p.eligibility}</dd>
                   </div>
                   <div>
                     <dt>Approval</dt>
                     <dd>We verify</dd>
                   </div>
                 </dl>
-                <p className="mba-pick__why">{p.why}</p>
+                <p className="mba-pick__why">{genericWhy(p)}</p>
                 <div className="mba-pick__cta">
                   <LeadCTAButton label="Get Free Counselling" className="btn btn--primary" source={`mba-marketing-pick-${p.abbr}`} />
                   <a

@@ -22,6 +22,8 @@ export interface UniEntry {
   fee: number;
   duration: string;
   eligibility: string;
+  badge?: string;
+  isFeatured: boolean;
   order: number;
 }
 
@@ -100,9 +102,32 @@ export function buildUniverse(courseItems: CourseCardItem[]): UniEntry[] {
         fee: parseFeeAmount(c.fees),
         duration: c.duration ?? "2 years",
         eligibility: c.eligibility || "Grad, 50%",
+        badge: c.badge,
+        isFeatured: !!c.isFeatured,
         order: i,
       };
     });
+}
+
+/* ===== Counsellors' shortlist (Picks) ===== */
+// Pastel CSS variables already defined by the Atlas theme, cycled by index.
+const PASTEL_VARS = ["var(--p-grad)", "var(--p-pro)", "var(--p-biz)", "var(--p-unsure)", "var(--peach)"];
+
+export function pastelFor(index: number): string {
+  return PASTEL_VARS[index % PASTEL_VARS.length];
+}
+
+// Sanity's Course Card fields don't include a hand-written marketing blurb,
+// so generate a short generic one from the data that does exist.
+export function genericWhy(u: UniEntry): string {
+  return `A ${u.mode.toLowerCase()} ${u.programme} in Marketing at ${feeShort(u.fee)} total fee, open to ${u.eligibility.toLowerCase()}.`;
+}
+
+// Cards marked "Featured" in Sanity drive the shortlist; if none are marked,
+// fall back to the first few by display order so the section is never empty.
+export function buildPicks(universe: UniEntry[], fallbackCount = 6): UniEntry[] {
+  const featured = universe.filter((u) => u.isFeatured);
+  return featured.length ? featured : universe.slice(0, fallbackCount);
 }
 
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");

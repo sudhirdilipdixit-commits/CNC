@@ -37,7 +37,7 @@ export default function MbaMarketingClient({ courseItems, faqs }: MbaMarketingCl
       <main id="top">
         <Hero />
         <UniMarquee />
-        <Picks />
+        <Picks universe={universe} />
         <Finder universe={universe} />
         <Explorer universe={universe} />
         <MidCta />
