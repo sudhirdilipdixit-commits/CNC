@@ -65,7 +65,7 @@ export default function Picks({ universe }: { universe: UniEntry[] }) {
                   </div>
                   <div>
                     <dt>Approval</dt>
-                    <dd>We verify</dd>
+                    <dd>{p.approval}</dd>
                   </div>
                 </dl>
                 <p className="mba-pick__why">{genericWhy(p)}</p>

@@ -332,7 +332,7 @@ export const landingPagesQuery = groq`*[_type == "landingPages" && slug.current 
     "universityLogoUrl": universityLogo.asset->url,
     "universityLogoAlt": universityLogo.alt,
     "universityLogoTitle": universityLogo.title,
-    duration, fees, eligibility, badge, isFeatured,
+    duration, fees, eligibility, badge, isFeatured, approvedBy,
   },
   "universityItems": universityItems[]->{
     "_id": _id,

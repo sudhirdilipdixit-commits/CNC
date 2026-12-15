@@ -61,6 +61,13 @@ export default defineType({
       description: "e.g. 'Top Pick' or 'Most Popular'",
     }),
     defineField({
+      name: "approvedBy",
+      title: "Approved / Accredited By",
+      type: "array",
+      of: [{ type: "string" }],
+      description: "e.g. UGC-DEB, AICTE, NAAC A++",
+    }),
+    defineField({
       name: "isFeatured",
       title: "Featured (highlighted card)",
       type: "boolean",
