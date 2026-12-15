@@ -10,7 +10,6 @@ export interface CourseCardItem {
   fees?: string;
   eligibility?: string;
   badge?: string;
-  isFeatured?: boolean;
   approvedBy?: string[];
 }
 
@@ -24,7 +23,6 @@ export interface UniEntry {
   duration: string;
   eligibility: string;
   badge?: string;
-  isFeatured: boolean;
   approval: string;
   order: number;
 }
@@ -105,7 +103,6 @@ export function buildUniverse(courseItems: CourseCardItem[]): UniEntry[] {
         duration: c.duration ?? "2 years",
         eligibility: c.eligibility || "Grad, 50%",
         badge: c.badge,
-        isFeatured: !!c.isFeatured,
         approval: c.approvedBy?.length ? c.approvedBy.join(", ") : "We verify",
         order: i,
       };

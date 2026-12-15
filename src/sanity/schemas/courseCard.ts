@@ -67,12 +67,6 @@ export default defineType({
       of: [{ type: "string" }],
       description: "e.g. UGC-DEB, AICTE, NAAC A++",
     }),
-    defineField({
-      name: "isFeatured",
-      title: "Featured (highlighted card)",
-      type: "boolean",
-      initialValue: false,
-    }),
   ],
   preview: {
     select: { title: "courseName", subtitle: "universityName", media: "universityLogo" },
