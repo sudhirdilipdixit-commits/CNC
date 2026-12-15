@@ -89,8 +89,6 @@ export interface SimpleHeroData {
 export interface LandingPagesData {
   title: string;
   pageType?: "course" | "university";
-  showFullHeader?: boolean;
-  showFooter?: boolean;
   urgencyBanner?: { show?: boolean; text?: string };
   scrollingNotification?: { show?: boolean; text?: string; speed?: "slow" | "normal" | "fast" };
   hero: {
@@ -165,31 +163,6 @@ export interface LandingPagesData {
     approvedBy?: { name?: string; role?: string; bio?: string };
   };
   seo?: { title?: string; description?: string; noIndex?: boolean; dateModified?: string };
-}
-
-// ── Stripped header ────────────────────────────────────────────────────────
-
-function LpHeader({ onOpenModal }: { onOpenModal: () => void }) {
-  return (
-    <header className="lp-header">
-      <div className="container lp-header-inner">
-        <a href="/" className="lp-logo" aria-label="CollegeNCourses Home">
-          <Image src="/logo.webp" alt="CollegeNCourses" width={140} height={36} priority />
-        </a>
-        <div className="lp-header-right">
-          <a href="tel:+917350460393" className="lp-phone" aria-label="Call us">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z" />
-            </svg>
-            +91 7350 460 393
-          </a>
-          <button className="btn btn-primary btn-sm" onClick={onOpenModal}>
-            Get Free Counselling
-          </button>
-        </div>
-      </div>
-    </header>
-  );
 }
 
 // ── Simple hero (Option 2) ─────────────────────────────────────────────────
@@ -471,11 +444,7 @@ export default function LandingPagesClient({
       )}
 
       {/* Header */}
-      {data.showFullHeader ? (
-        <Header onOpenLeadForm={() => openModal()} />
-      ) : (
-        <LpHeader onOpenModal={() => openModal()} />
-      )}
+      <Header onOpenLeadForm={() => openModal()} />
 
       {/* Scrolling Notification */}
       {data.scrollingNotification?.show && data.scrollingNotification.text && (

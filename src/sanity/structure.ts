@@ -28,7 +28,10 @@ export const structure: StructureResolver = (S) =>
                 .child(
                   S.documentList()
                     .title("Course Landing Pages")
-                    .filter('_type == "landingPages" && pageType == "course"')
+                    // pageType is no longer an editable field — new documents never
+                    // get one set, so treat anything that isn't explicitly the
+                    // legacy "university" value as a Course page.
+                    .filter('_type == "landingPages" && pageType != "university"')
                 ),
             ])
         ),

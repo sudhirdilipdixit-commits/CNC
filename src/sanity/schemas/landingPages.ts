@@ -22,8 +22,11 @@ const simpleRichTextBlock = {
 // Course pages are now hand-built one-off Atlas rebuilds (hardcoded React +
 // just Course Cards/FAQs from Sanity) — these generic template sections only
 // apply to University pages, which still render through the generic renderer.
-const hiddenForCoursePage = ({ document }: { document?: Record<string, unknown> }) =>
-  (document as { pageType?: string } | undefined)?.pageType === "course";
+// "pageType" is no longer an editable field (new documents are always Course
+// pages by convention), so anything other than an explicit legacy
+// pageType: "university" value counts as a Course page here.
+const hiddenUnlessUniversityPage = ({ document }: { document?: Record<string, unknown> }) =>
+  (document as { pageType?: string } | undefined)?.pageType !== "university";
 
 const subheadlineAlignField = () =>
   defineField({
@@ -48,24 +51,6 @@ export default defineType({
   title: "Landing Pages",
   type: "document",
   fields: [
-    // ── Page Type ──────────────────────────────────────────────────────
-    defineField({
-      name: "pageType",
-      title: "Page Type",
-      type: "string",
-      description: "Controls which card type is shown.",
-      options: {
-        list: [
-          { title: "Course / Programme Grid", value: "course" },
-          { title: "University Grid", value: "university" },
-        ],
-        layout: "radio",
-        direction: "horizontal",
-      },
-      initialValue: "course",
-      validation: (R) => R.required(),
-    }),
-
     // ── Internal ─────────────────────────────────────────────────────
     defineField({
       name: "title",
@@ -96,7 +81,7 @@ export default defineType({
       name: "urgencyBanner",
       title: "Urgency Banner (optional)",
       type: "object",
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -115,24 +100,13 @@ export default defineType({
       ],
     }),
 
-    // ── Show Full Site Header ──────────────────────────────────────────
-    defineField({
-      name: "showFullHeader",
-      title: "Show Full Site Header",
-      type: "boolean",
-      description:
-        "ON (default) = full site navigation. OFF = stripped header with logo + phone + CTA only.",
-      initialValue: true,
-      hidden: hiddenForCoursePage,
-    }),
-
     // ── Scrolling Notification ─────────────────────────────────────────
     defineField({
       name: "scrollingNotification",
       title: "Scrolling Notification (below Main Menu)",
       type: "object",
       description: "Scrolling text strip shown right below the header.",
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -173,7 +147,7 @@ export default defineType({
       type: "object",
       description: "Eyebrow + headline + highlight callout + byline, with an optional sidebar goal card.",
       components: { field: withFieldPreview("/studio-previews/hero-option-1.png", "Preview of Hero Section — Option 1") },
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -204,7 +178,7 @@ export default defineType({
           validation: (R) =>
             R.custom((value, context) => {
               const doc = context.document as { pageType?: string } | undefined;
-              if (doc?.pageType === "course") return true;
+              if (doc?.pageType !== "university") return true;
               const parent = context.parent as { show?: boolean } | undefined;
               if (parent?.show === false) return true;
               return value ? true : "Required";
@@ -329,7 +303,7 @@ export default defineType({
       type: "object",
       description: "Simple full-bleed banner: eyebrow badge, headline, subheadline, dual CTA, optional right-side image.",
       components: { field: withFieldPreview("/studio-previews/hero-option-2.png", "Preview of Hero Section — Option 2") },
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -496,7 +470,7 @@ export default defineType({
       type: "object",
       description: "Full-width banner with a headline, two-tone sub-text, two-column bullet points, and a CTA button.",
       components: { field: withFieldPreview("/studio-previews/highlight-banner.png", "Preview of Highlight Banner") },
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -588,7 +562,7 @@ export default defineType({
       name: "iconStrip",
       title: "Icon Feature Strip",
       type: "object",
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -622,7 +596,7 @@ export default defineType({
       type: "object",
       description: "Headline + grid of university logos + CTA button.",
       components: { field: withFieldPreview("/studio-previews/university-logos.png", "Preview of University Logos") },
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -692,7 +666,7 @@ export default defineType({
       name: "placementStats",
       title: "Placement Stats Section",
       type: "object",
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -727,7 +701,7 @@ export default defineType({
       name: "howWeHelp",
       title: "How We Help Section",
       type: "object",
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -826,7 +800,7 @@ export default defineType({
       title: "About This Page",
       type: "object",
       description: "E-E-A-T credibility card shown near the bottom of the page — who wrote, reviewed, and approved it.",
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -907,7 +881,7 @@ export default defineType({
       name: "ctaBand",
       title: "Bottom CTA Band",
       type: "object",
-      hidden: hiddenForCoursePage,
+      hidden: hiddenUnlessUniversityPage,
       fields: [
         defineField({
           name: "show",
@@ -936,15 +910,6 @@ export default defineType({
           hidden: ({ parent }) => parent?.show === false,
         }),
       ],
-    }),
-
-    // ── Show Footer ─────────────────────────────────────────────────
-    defineField({
-      name: "showFooter",
-      title: "Show Footer",
-      type: "boolean",
-      initialValue: false,
-      hidden: hiddenForCoursePage,
     }),
 
     // ── SEO ──────────────────────────────────────────────────────────

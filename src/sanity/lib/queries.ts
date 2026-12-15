@@ -295,7 +295,6 @@ export const allLandingPagesForSitemapQuery = groq`*[_type == "landingPages" && 
 
 export const landingPagesQuery = groq`*[_type == "landingPages" && slug.current == $slug][0]{
   title, pageType,
-  showFullHeader, showFooter,
   urgencyBanner { show, text },
   scrollingNotification { show, text, speed },
   hero {

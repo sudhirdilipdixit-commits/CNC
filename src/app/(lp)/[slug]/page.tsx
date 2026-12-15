@@ -113,8 +113,13 @@ function buildLandingPagesJsonLd(data: LandingPagesData, slug: string): Record<s
     });
   }
 
+  // pageType is no longer an editable field; new documents never have it set,
+  // so fall back to whichever card list is actually populated (mirrors the
+  // same fallback in LandingPagesClient).
+  const effectivePageType: "course" | "university" =
+    data.pageType ?? (data.courseItems?.length ? "course" : "university");
   const items: (CourseCardItem | UniversityCardItem)[] =
-    data.pageType === "university" ? data.universityItems ?? [] : data.courseItems ?? [];
+    effectivePageType === "university" ? data.universityItems ?? [] : data.courseItems ?? [];
 
   if (items.length) {
     jsonLd.push({
@@ -206,7 +211,7 @@ export default async function LandingPage({
   }
 
   // Footer is a server component — pass as ReactNode so the client component can place it
-  const footer = data.showFooter ? <Footer /> : null;
+  const footer = <Footer />;
 
   return (
     <>
