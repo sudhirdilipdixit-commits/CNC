@@ -173,6 +173,7 @@ const UNIVERSITY_CARD_PROJECTION = `
 `;
 
 export const eastZoneLandingPageQuery = groq`*[_type == "eastZoneLandingPage"][0]{
+  pageTitle, "slug": slug.current,
   topTen[]{
     _key, why,
     "university": university->{${UNIVERSITY_CARD_PROJECTION}}

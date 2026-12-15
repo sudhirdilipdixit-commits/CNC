@@ -13,6 +13,21 @@ export default defineType({
       initialValue: "East Zone Distance MBA Landing Page",
     }),
     defineField({
+      name: "pageTitle",
+      title: "Page Title",
+      type: "string",
+      description:
+        "On-page/SEO title shown in the browser tab, search results and social previews. Leave blank to use the default title hardcoded in the page.",
+    }),
+    defineField({
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      options: { source: "pageTitle" },
+      description:
+        "Drives this page's canonical URL and structured data. The page is currently always served at the fixed route /top-10-distance-mba-universities-east-zone/ — changing this does not move the live page, only the canonical/Open Graph URL referenced in its metadata.",
+    }),
+    defineField({
       name: "topTen",
       title: "Top 10 Leaderboard",
       type: "array",
