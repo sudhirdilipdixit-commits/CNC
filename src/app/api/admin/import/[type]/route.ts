@@ -225,7 +225,6 @@ export async function POST(
           fees: row.fees?.trim() || "",
           eligibility: row.eligibility?.trim() || "",
           badge: row.badge?.trim() || "",
-          isFeatured: row.isFeatured?.trim().toUpperCase() === "TRUE",
         };
       } else {
         if (!row.universityName?.trim()) {
@@ -241,7 +240,6 @@ export async function POST(
           fees: row.fees?.trim() || "",
           eligibility: row.eligibility?.trim() || "",
           badge: row.badge?.trim() || "",
-          isFeatured: row.isFeatured?.trim().toUpperCase() === "TRUE",
         };
       }
 

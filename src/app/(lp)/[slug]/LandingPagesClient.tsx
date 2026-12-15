@@ -23,7 +23,6 @@ export interface CourseCardItem {
   fees?: string;
   eligibility?: string;
   badge?: string;
-  isFeatured?: boolean;
 }
 
 export interface UniversityCardItem {
@@ -35,7 +34,6 @@ export interface UniversityCardItem {
   fees?: string;
   eligibility?: string;
   badge?: string;
-  isFeatured?: boolean;
 }
 
 type AnyCardItem = CourseCardItem | UniversityCardItem;
@@ -238,7 +236,7 @@ function CourseCard({
   onCta: (name: string) => void;
 }) {
   return (
-    <article className={`lp-card${item.isFeatured ? " lp-card--featured" : ""}`}>
+    <article className="lp-card">
       {item.badge && <span className="lp-card-badge">{item.badge}</span>}
       <div className="lp-card-head">
         {item.universityLogoUrl ? (
@@ -301,7 +299,7 @@ function UniversityCard({
   onCta: (name: string) => void;
 }) {
   return (
-    <article className={`lp-card${item.isFeatured ? " lp-card--featured" : ""}`}>
+    <article className="lp-card">
       {item.badge && <span className="lp-card-badge">{item.badge}</span>}
       <div className="lp-card-head">
         {item.universityLogoUrl ? (
@@ -984,7 +982,6 @@ export default function LandingPagesClient({
         /* ── Card ── */
         .lp-card { background: var(--white); border: 1px solid var(--mist); border-top: 4px solid var(--mist); border-radius: 10px; display: flex; flex-direction: column; gap: 12px; padding: 16px; position: relative; transition: box-shadow .18s, transform .18s; }
         .lp-card:hover { box-shadow: 0 4px 18px rgba(36,48,72,.1); transform: translateY(-2px); }
-        .lp-card--featured { border-top-color: var(--yellow); }
         .lp-card-badge { position: absolute; top: 12px; right: 12px; background: var(--yellow); color: var(--navy); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; }
         .lp-card-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding-bottom: 4px; }
         .lp-card-logo { width: 400px; max-width: 100%; height: 200px; object-fit: contain; border: 1px solid var(--mist); border-radius: 10px; background: var(--ivory); padding: 8px; }

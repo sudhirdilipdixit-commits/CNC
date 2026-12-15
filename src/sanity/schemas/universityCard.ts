@@ -62,12 +62,6 @@ export default defineType({
       description: "e.g. 'NAAC A++' or 'Top Ranked'",
     }),
     defineField({
-      name: "isFeatured",
-      title: "Featured (highlighted card)",
-      type: "boolean",
-      initialValue: false,
-    }),
-    defineField({
       name: "studyMode",
       title: "Study Mode",
       type: "string",

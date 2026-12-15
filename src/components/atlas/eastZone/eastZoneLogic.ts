@@ -9,7 +9,6 @@ export interface EastZoneUniversity {
   fees?: string;
   eligibility?: string;
   badge?: string | null;
-  isFeatured?: boolean;
   studyMode?: "online" | "distance" | "exec";
   feeAmount?: number;
   popularityOrder?: number;

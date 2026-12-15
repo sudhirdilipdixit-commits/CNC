@@ -74,7 +74,7 @@ export const programmesBlock = defineType({
       title: "Featured Courses (max 3)",
       type: "array",
       of: [{ type: "reference", to: [{ type: "courseCard" }] }],
-      description: "Pick up to 3 isFeatured course cards to show here. Falls back to placeholder data if empty.",
+      description: "Pick up to 3 course cards to show here. Falls back to placeholder data if empty.",
       validation: (R) => R.max(3),
     }),
     defineField({

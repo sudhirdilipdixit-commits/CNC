@@ -166,7 +166,7 @@ export const specializationDetailQuery = groq`*[_type == "specializationDetail" 
 }`;
 
 const UNIVERSITY_CARD_PROJECTION = `
-  _id, universityName, duration, approvedBy, fees, eligibility, badge, isFeatured,
+  _id, universityName, duration, approvedBy, fees, eligibility, badge,
   studyMode, feeAmount, popularityOrder, isEastZone, eastZoneCity,
   "universityLogoUrl": universityLogo.asset->url,
   "universityLogoAlt": universityLogo.alt
@@ -340,7 +340,7 @@ export const landingPagesQuery = groq`*[_type == "landingPages" && slug.current 
     "universityLogoUrl": universityLogo.asset->url,
     "universityLogoAlt": universityLogo.alt,
     "universityLogoTitle": universityLogo.title,
-    duration, approvedBy, fees, eligibility, badge, isFeatured,
+    duration, approvedBy, fees, eligibility, badge,
   },
   iconStrip { show, "items": items[] { "iconUrl": icon.asset->url, label } },
   placementStats { show, eyebrow, heading, description, "stats": stats[] { value, label } },
