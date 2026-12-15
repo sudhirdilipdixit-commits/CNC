@@ -4,6 +4,7 @@ import { buildPicks, genericWhy, inr, pastelFor, perMonth, type UniEntry } from 
 
 export default function Picks({ universe }: { universe: UniEntry[] }) {
   const picks = buildPicks(universe);
+  if (!picks.length) return null;
 
   return (
     <section className="section" id="picks" aria-labelledby="picks-h">
