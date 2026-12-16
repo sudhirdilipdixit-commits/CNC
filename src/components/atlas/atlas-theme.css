@@ -85,6 +85,9 @@
 .atlas-theme .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--hard); }
 .atlas-theme .btn:active { transform: translate(3px, 3px); box-shadow: none; }
 .atlas-theme .btn--primary { background: var(--yellow); }
+/* LeadFormFields (shared with the non-Atlas lead modal) uses the legacy
+   .btn-primary name — bridge it to the same yellow look inside Atlas pages. */
+.atlas-theme .btn-primary { background: var(--yellow); }
 .atlas-theme .btn--ink { background: var(--navy); color: var(--ivory); box-shadow: 3px 3px 0 var(--paper); }
 .atlas-theme .btn--ink:hover { box-shadow: 5px 5px 0 var(--paper); }
 .atlas-theme .btn--sm { min-height: 2.75rem; padding: 0 1.125rem; font-size: .9375rem; }
