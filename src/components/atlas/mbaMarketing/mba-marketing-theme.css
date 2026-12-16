@@ -10,7 +10,11 @@
 /* The shared --fs-hero default is sized for a full-width hero; this page's
    hero shares its row with a sticky "Enquire Now" card (like East Zone's),
    so the headline needs a smaller clamp or it overflows that column. */
-.atlas-theme.mba-marketing-page { --fs-hero: clamp(2.375rem, 1.6rem + 2.9vw, 4rem); }
+/* Same story for --section: the shared default (up to 8rem top+bottom) is
+   sized for a spacious marketing page, leaving huge gaps between this
+   page's tightly-packed sections. East Zone already scopes a smaller
+   clamp for the same reason. */
+.atlas-theme.mba-marketing-page { --fs-hero: clamp(2.375rem, 1.6rem + 2.9vw, 4rem); --section: clamp(2.75rem, 2rem + 2.4vw, 4.25rem); }
 
 .atlas-theme.mba-marketing-page .ico { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .atlas-theme.mba-marketing-page .flag { display: inline-flex; align-items: center; gap: .3rem; vertical-align: middle; border: 1px dashed rgb(138 90 0 / .55); background: var(--flag-bg, #fff6dc); color: var(--flag, #8a5a00); border-radius: 4px; padding: .1rem .35rem; font: 500 .6875rem/1.2 var(--body); white-space: nowrap; }
