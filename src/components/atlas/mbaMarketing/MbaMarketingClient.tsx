@@ -15,7 +15,7 @@ import WhyUs from "./WhyUs";
 import Outcomes from "./Outcomes";
 import Faq, { type FaqItem } from "./Faq";
 import FinalCta from "./FinalCta";
-import Footer from "./Footer";
+import Footer from "@/components/layout/Footer";
 import MobileBar from "./MobileBar";
 import { buildUniverse, type CourseCardItem } from "./mbaMarketingLogic";
 

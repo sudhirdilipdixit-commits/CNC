@@ -266,19 +266,6 @@
 .atlas-theme.mba-marketing-page .wa-float span { border: var(--line); border-radius: 999px; background: var(--paper); padding: .35rem .85rem; font-size: .8125rem; font-weight: 700; color: var(--navy); box-shadow: var(--hard-sm); opacity: 0; translate: 8px 0; transition: opacity .3s, translate .3s var(--ease); pointer-events: none; }
 .atlas-theme.mba-marketing-page .wa-float:hover span { opacity: 1; translate: 0 0; }
 
-/* ---- Campaign footer (slim: logo, address, legal links — no nav columns) - */
-.atlas-theme.mba-marketing-page .mba-footer { background: var(--navy); color: var(--on-navy); font-size: .875rem; }
-.atlas-theme.mba-marketing-page .mba-footer .top { display: grid; gap: 1.75rem; padding-block: 2.5rem; }
-@media (min-width: 900px) { .atlas-theme.mba-marketing-page .mba-footer .top { grid-template-columns: auto 1fr auto; align-items: center; gap: 2.5rem; } }
-.atlas-theme.mba-marketing-page .mba-footer .logo { padding: .5rem .75rem; background: var(--paper); border: 2px solid var(--ivory); border-radius: var(--r); box-shadow: 4px 4px 0 var(--yellow); width: fit-content; display: inline-flex; }
-.atlas-theme.mba-marketing-page .mba-footer .logo img { height: 2.5rem; }
-.atlas-theme.mba-marketing-page .mba-footer address { font-style: normal; display: grid; gap: .35rem; }
-.atlas-theme.mba-marketing-page .mba-footer address a { color: var(--ivory); font-weight: 600; }
-.atlas-theme.mba-marketing-page .mba-footer .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
-.atlas-theme.mba-marketing-page .mba-footer .links a:hover { color: var(--ivory); }
-.atlas-theme.mba-marketing-page .mba-legal { border-top: 2px solid var(--yellow); padding-block: 1.25rem; display: grid; gap: .5rem; font-size: .75rem; }
-@media (min-width: 900px) { .atlas-theme.mba-marketing-page .mba-legal { grid-template-columns: auto 1fr; gap: 2rem; } .atlas-theme.mba-marketing-page .mba-legal p:last-child { text-align: right; } }
-
 @media (prefers-reduced-motion: reduce) {
   .atlas-theme.mba-marketing-page *, .atlas-theme.mba-marketing-page *::before, .atlas-theme.mba-marketing-page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

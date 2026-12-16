@@ -3,7 +3,6 @@
 // referenced by this page) — see mbaMarketingLogic.ts and the page's data fetch.
 
 export const PHONE_TEL = "tel:+917350460393";
-export const PHONE_DISPLAY = "+91 7350 460 393";
 export const WA_LINK = "https://wa.me/917350460393";
 export const WA_LINK_MID =
   "https://wa.me/917350460393?text=Hi%2C%20I%27d%20like%20help%20choosing%20a%20Distance%20MBA%20in%20Marketing.";
