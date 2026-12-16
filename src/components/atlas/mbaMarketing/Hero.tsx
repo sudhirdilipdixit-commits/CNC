@@ -10,13 +10,6 @@ export default function Hero() {
     <section className="hero" aria-labelledby="h1">
       <div className="wrap">
         <div className="hero__intro">
-          <p className="crumbs">
-            <span>Distance &amp; Online MBA</span>
-            <span aria-hidden="true">&rsaquo;</span>
-            <b>Marketing specialisation</b>
-            <span aria-hidden="true">&rsaquo;</span>
-            <span>India 2026&ndash;27</span>
-          </p>
           <h1 id="h1">
             Best universities for a <mark>Distance MBA</mark> in Marketing, compared for you.
           </h1>

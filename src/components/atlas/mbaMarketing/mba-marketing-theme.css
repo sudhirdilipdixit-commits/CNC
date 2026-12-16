@@ -86,9 +86,7 @@
 .atlas-theme.mba-marketing-page .hero__intro { grid-area: intro; } .atlas-theme.mba-marketing-page .hero__details { grid-area: details; } .atlas-theme.mba-marketing-page .hero .lead { grid-area: form; width: 100%; min-width: 0; max-height: none; margin: 0; }
 .atlas-theme.mba-marketing-page .hero__details > :first-child { margin-top: 0; }
 @media (min-width: 1024px) { .atlas-theme.mba-marketing-page .hero .wrap { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); grid-template-areas: "intro form" "details form"; align-items: start; column-gap: 3.5rem; row-gap: 0; padding-block: 3rem 3.75rem; } .atlas-theme.mba-marketing-page .hero__details { margin-top: 1.5rem; } }
-.atlas-theme.mba-marketing-page .crumbs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .8125rem; color: var(--muted); }
-.atlas-theme.mba-marketing-page .crumbs b { color: var(--navy); }
-.atlas-theme.mba-marketing-page .hero h1 { margin-top: 1rem; font-size: var(--fs-hero); line-height: .96; font-weight: 800; letter-spacing: -0.045em; }
+.atlas-theme.mba-marketing-page .hero h1 { margin-top: 0; font-size: var(--fs-hero); line-height: .96; font-weight: 800; letter-spacing: -0.045em; }
 .atlas-theme.mba-marketing-page .hero h1 mark { background: none; color: inherit; position: relative; white-space: nowrap; z-index: 0; isolation: isolate; }
 .atlas-theme.mba-marketing-page .hero h1 mark::after { content: ""; position: absolute; left: -.05em; right: -.05em; bottom: .04em; height: .32em; background: var(--yellow); z-index: -1; border-radius: 3px; }
 .atlas-theme.mba-marketing-page .hero__sub { margin-top: 1.25rem; max-width: 36rem; font-size: var(--fs-lead); color: var(--charcoal); }
